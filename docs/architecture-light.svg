@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1136" width="920" height="1136" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1156" width="920" height="1156" role="img" aria-labelledby="title desc">
   <title id="title">TVMaze-plus architecture</title>
-  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. App uses Screens and the Local store. Screens use Components, the ViewModel and the Local store. The ViewModel uses the Transformer and the Service. The Service uses the Session. The Session uses the Web API.</desc>
+  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. App starts Screens and the Local store, and sizes the cache the Session uses. Screens use Components, the ViewModel and the Local store. The ViewModel uses the Transformer and the Service. The Service uses the Session. The Session uses the Web API.</desc>
   <style>
     .bg { fill: #ffffff; }
     .band { fill: #f3f5f8; }
@@ -21,7 +21,7 @@
     .link.c0 { stroke: #0b7f86; } .h-c0 { fill: #0b7f86; } .link.c1 { stroke: #b3243b; } .h-c1 { fill: #b3243b; } .link.c3 { stroke: #c2359b; } .h-c3 { fill: #c2359b; } .link.c5 { stroke: #4a5568; } .h-c5 { fill: #4a5568; } .link.c6 { stroke: #5746af; } .h-c6 { fill: #5746af; }
   </style>
   <defs><marker id="a-c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c5" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c6" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
-  <rect class="bg" x="0" y="0" width="920" height="1136" rx="14"/>
+  <rect class="bg" x="0" y="0" width="920" height="1156" rx="14"/>
   <path class="link c3" d="M16,30 L64,30" marker-end="url(#a-c3)"/><text class="lg" x="74" y="34">A uses B, in the colour of A's card</text>
   <rect class="pill p-kg" x="340.0" y="22.5" width="43.4" height="16" rx="8"/><text class="k kg" x="347.0" y="34" textLength="29.4">TOOL</text><text class="lg" x="391.4" y="34">builds the app</text>
   <rect class="pill p-kn" x="509.0" y="22.5" width="71.8" height="16" rx="8"/><text class="k kn" x="516.0" y="34" textLength="57.8">EXTERNAL</text><text class="lg" x="588.8" y="34">outside the app</text>
@@ -32,89 +32,92 @@
   <rect class="band" x="100" y="92" width="340" height="120" rx="14"/>
   <text class="layer" x="116" y="114">ENTRY</text>
   <text class="sub" x="179.0" y="114">starts the app</text>
-  <rect class="band" x="100" y="252" width="340" height="264" rx="14"/>
+  <rect class="band" x="100" y="252" width="340" height="284" rx="14"/>
   <text class="layer" x="116" y="274">PRESENTATION</text>
   <text class="sub" x="250.4" y="274">what the user sees</text>
-  <rect class="band" x="100" y="556" width="340" height="244" rx="14"/>
-  <text class="layer" x="116" y="578">LOGIC</text>
-  <text class="sub" x="179.0" y="578">the work behind each screen</text>
+  <rect class="band" x="100" y="576" width="340" height="264" rx="14"/>
+  <text class="layer" x="116" y="598">LOGIC</text>
+  <text class="sub" x="179.0" y="598">the work behind each screen</text>
   <rect class="band" x="560" y="92" width="340" height="120" rx="14"/>
   <text class="layer" x="576" y="114">PERSISTENCE</text>
   <text class="sub" x="700.2" y="114">saved on the device</text>
-  <rect class="band" x="560" y="556" width="340" height="244" rx="14"/>
-  <text class="layer" x="576" y="578">NETWORKING</text>
-  <text class="sub" x="690.0" y="578">talking to the server</text>
-  <rect class="band" x="560" y="840" width="340" height="120" rx="14"/>
-  <text class="layer" x="576" y="862">SERVER</text>
-  <text class="sub" x="649.2" y="862">outside the app</text>
+  <rect class="band" x="560" y="576" width="340" height="244" rx="14"/>
+  <text class="layer" x="576" y="598">NETWORKING</text>
+  <text class="sub" x="690.0" y="598">talking to the server</text>
+  <rect class="band" x="560" y="860" width="340" height="120" rx="14"/>
+  <text class="layer" x="576" y="882">SERVER</text>
+  <text class="sub" x="649.2" y="882">outside the app</text>
   <rect class="card" x="108" y="126" width="324" height="76" rx="10" filter="url(#sh)"/>
   <rect class="h-c1" x="108" y="129" width="4" height="70" rx="2"/>
   <text class="nm" x="124" y="148">App</text>
   <rect class="go" x="368" y="134" width="54" height="18" rx="9"/><text class="go-t" x="395" y="146.8" text-anchor="middle" textLength="36">START</text>
-  <text class="ds" x="124" y="168">Starts the app and hands out its services.</text>
+  <text class="ds" x="124" y="168">Starts the app, its local store and its cache.</text>
   <rect class="pill p-kb" x="124" y="177.5" width="43.4" height="16" rx="8"/><text class="k kb" x="131" y="189" textLength="29.4">FILE</text><text class="tn" x="175.4" y="189">App/TVMazeAppApp.swift</text>
-  <rect class="card" x="108" y="286" width="324" height="96" rx="10" filter="url(#sh)"/>
-  <rect class="h-c3" x="108" y="289" width="4" height="90" rx="2"/>
+  <rect class="card" x="108" y="286" width="324" height="116" rx="10" filter="url(#sh)"/>
+  <rect class="h-c3" x="108" y="289" width="4" height="110" rx="2"/>
   <text class="nm" x="124" y="308">Screens</text>
   <text class="ds" x="124" y="328">Show content and open the next screen.</text>
   <rect class="pill p-kb" x="124" y="337.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="349" textLength="36.5">FILES</text><text class="tn" x="182.5" y="349">Features/*/NameView.swift</text>
   <rect class="pill p-kp" x="124" y="357.5" width="78.9" height="16" rx="8"/><text class="k kp" x="131" y="369" textLength="64.9">FRAMEWORK</text><text class="tn" x="210.9" y="369">SwiftUI, NavigationStack</text>
-  <rect class="card" x="108" y="410" width="324" height="96" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="124" y="432">Components</text>
-  <text class="ds" x="124" y="452">Pieces that several screens reuse.</text>
-  <rect class="pill p-kb" x="124" y="461.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="473" textLength="36.5">FILES</text><text class="tn" x="182.5" y="473">Shared/Components/Name.swift</text>
-  <rect class="pill p-kp" x="124" y="481.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="493" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="493">NeumorphicSwiftUI, ParallaxKit</text>
-  <rect class="card" x="108" y="590" width="324" height="96" rx="10" filter="url(#sh)"/>
-  <rect class="h-c6" x="108" y="593" width="4" height="90" rx="2"/>
-  <text class="nm" x="124" y="612">ViewModel</text>
-  <text class="ds" x="124" y="632">Holds one screen's logic and state.</text>
-  <rect class="pill p-kb" x="124" y="641.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="653" textLength="36.5">FILES</text><text class="tn" x="182.5" y="653">Features/*/NameViewModel.swift</text>
-  <rect class="pill p-kp" x="124" y="661.5" width="78.9" height="16" rx="8"/><text class="k kp" x="131" y="673" textLength="64.9">FRAMEWORK</text><text class="tn" x="210.9" y="673">Observation (@Observable)</text>
-  <rect class="card" x="108" y="714" width="324" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="124" y="736">Transformer</text>
-  <text class="ds" x="124" y="756">Turns raw API data into display models.</text>
-  <rect class="pill p-kb" x="124" y="765.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="777" textLength="36.5">FILES</text><text class="tn" x="182.5" y="777">Features/*/NameTransformer.swift</text>
+  <rect class="pill p-kp" x="124" y="377.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="389" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="389">NeumorphicSwiftUI, ParallaxKit</text>
+  <rect class="card" x="108" y="430" width="324" height="96" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="124" y="452">Components</text>
+  <text class="ds" x="124" y="472">Pieces that several screens reuse.</text>
+  <rect class="pill p-kb" x="124" y="481.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="493" textLength="36.5">FILES</text><text class="tn" x="182.5" y="493">Shared/Components/Name.swift</text>
+  <rect class="pill p-kp" x="124" y="501.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="513" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="513">NeumorphicSwiftUI, ParallaxKit</text>
+  <rect class="card" x="108" y="610" width="324" height="96" rx="10" filter="url(#sh)"/>
+  <rect class="h-c6" x="108" y="613" width="4" height="90" rx="2"/>
+  <text class="nm" x="124" y="632">ViewModel</text>
+  <text class="ds" x="124" y="652">Holds one screen's logic and state.</text>
+  <rect class="pill p-kb" x="124" y="661.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="673" textLength="36.5">FILES</text><text class="tn" x="182.5" y="673">Features/*/NameViewModel.swift</text>
+  <rect class="pill p-kp" x="124" y="681.5" width="78.9" height="16" rx="8"/><text class="k kp" x="131" y="693" textLength="64.9">FRAMEWORK</text><text class="tn" x="210.9" y="693">Observation (@Observable)</text>
+  <rect class="card" x="108" y="734" width="324" height="96" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="124" y="756">Transformer</text>
+  <text class="ds" x="124" y="776">Turns raw API data into display models.</text>
+  <rect class="pill p-kb" x="124" y="785.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="797" textLength="36.5">FILES</text><text class="tn" x="182.5" y="797">Features/*/NameTransformer.swift</text>
+  <rect class="pill p-kb" x="124" y="805.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="817" textLength="36.5">FILES</text><text class="tn" x="182.5" y="817">Shared/NameTransformer.swift</text>
   <rect class="card" x="568" y="126" width="324" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="584" y="148">Local store</text>
   <text class="ds" x="584" y="168">Keeps saved data on the device.</text>
   <rect class="pill p-kp" x="584" y="177.5" width="78.9" height="16" rx="8"/><text class="k kp" x="591" y="189" textLength="64.9">FRAMEWORK</text><text class="tn" x="670.9" y="189">SwiftData (@Model, @Query)</text>
-  <rect class="card" x="568" y="590" width="324" height="76" rx="10" filter="url(#sh)"/>
-  <rect class="h-c0" x="568" y="593" width="4" height="70" rx="2"/>
-  <text class="nm" x="584" y="612">Service</text>
-  <text class="ds" x="584" y="632">Calls the API and decodes its answers.</text>
-  <rect class="pill p-kb" x="584" y="641.5" width="50.5" height="16" rx="8"/><text class="k kb" x="591" y="653" textLength="36.5">FILES</text><text class="tn" x="642.5" y="653">Networking/TVMazeAPI*.swift</text>
-  <rect class="card" x="568" y="694" width="324" height="96" rx="10" filter="url(#sh)"/>
-  <rect class="h-c5" x="568" y="697" width="4" height="90" rx="2"/>
-  <text class="nm" x="584" y="716">Session</text>
-  <text class="ds" x="584" y="736">Sends requests and caches the answers.</text>
-  <rect class="pill p-kp" x="584" y="745.5" width="78.9" height="16" rx="8"/><text class="k kp" x="591" y="757" textLength="64.9">FRAMEWORK</text><text class="tn" x="670.9" y="757">URLSession, URLCache</text>
-  <rect class="pill p-kb" x="584" y="765.5" width="43.4" height="16" rx="8"/><text class="k kb" x="591" y="777" textLength="29.4">FILE</text><text class="tn" x="635.4" y="777">Networking/DataSession.swift</text>
-  <rect class="card" x="568" y="874" width="324" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="584" y="896">Web API</text>
-  <text class="ds" x="584" y="916">Provides the data, as JSON over HTTPS.</text>
-  <rect class="pill p-kn" x="584" y="925.5" width="71.8" height="16" rx="8"/><text class="k kn" x="591" y="937" textLength="57.8">EXTERNAL</text><text class="tn" x="663.8" y="937">api.tvmaze.com</text>
+  <rect class="card" x="568" y="610" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <rect class="h-c0" x="568" y="613" width="4" height="70" rx="2"/>
+  <text class="nm" x="584" y="632">Service</text>
+  <text class="ds" x="584" y="652">Calls the API and decodes its answers.</text>
+  <rect class="pill p-kb" x="584" y="661.5" width="50.5" height="16" rx="8"/><text class="k kb" x="591" y="673" textLength="36.5">FILES</text><text class="tn" x="642.5" y="673">Networking/TVMazeAPI*.swift</text>
+  <rect class="card" x="568" y="714" width="324" height="96" rx="10" filter="url(#sh)"/>
+  <rect class="h-c5" x="568" y="717" width="4" height="90" rx="2"/>
+  <text class="nm" x="584" y="736">Session</text>
+  <text class="ds" x="584" y="756">Sends requests and caches the answers.</text>
+  <rect class="pill p-kp" x="584" y="765.5" width="78.9" height="16" rx="8"/><text class="k kp" x="591" y="777" textLength="64.9">FRAMEWORK</text><text class="tn" x="670.9" y="777">URLSession, URLCache</text>
+  <rect class="pill p-kb" x="584" y="785.5" width="43.4" height="16" rx="8"/><text class="k kb" x="591" y="797" textLength="29.4">FILE</text><text class="tn" x="635.4" y="797">Networking/DataSession.swift</text>
+  <rect class="card" x="568" y="894" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="584" y="916">Web API</text>
+  <text class="ds" x="584" y="936">Provides the data, as JSON over HTTPS.</text>
+  <rect class="pill p-kn" x="584" y="945.5" width="71.8" height="16" rx="8"/><text class="k kn" x="591" y="957" textLength="57.8">EXTERNAL</text><text class="tn" x="663.8" y="957">api.tvmaze.com</text>
   <path class="link c1" d="M383.4,202.0 L383.4,286.0" marker-end="url(#a-c1)"/><circle class="h-c1" cx="383.4" cy="202.0" r="3"/>
   <path class="link c1" d="M432.0,164.0 C500.0,164.0 500.0,152.6 568.0,152.6" marker-end="url(#a-c1)"/><circle class="h-c1" cx="432.0" cy="164.0" r="3"/>
-  <path class="link c3" d="M270.0,382.0 L270.0,410.0" marker-end="url(#a-c3)"/><circle class="h-c3" cx="270.0" cy="382.0" r="3"/>
-  <path class="link c3" d="M432.0,314.8 C500.0,314.8 500.0,179.2 568.0,179.2" marker-end="url(#a-c3)"/><circle class="h-c3" cx="432.0" cy="314.8" r="3"/>
-  <path class="link c3" d="M108.0,334.0 C40.0,334.0 40.0,638.0 108.0,638.0" marker-end="url(#a-c3)"/><circle class="h-c3" cx="108.0" cy="334.0" r="3"/>
-  <path class="link c6" d="M270.0,686.0 L270.0,714.0" marker-end="url(#a-c6)"/><circle class="h-c6" cx="270.0" cy="686.0" r="3"/>
-  <path class="link c6" d="M432.0,638.0 C500.0,638.0 500.0,628.0 568.0,628.0" marker-end="url(#a-c6)"/><circle class="h-c6" cx="432.0" cy="638.0" r="3"/>
-  <path class="link c0" d="M730.0,666.0 L730.0,694.0" marker-end="url(#a-c0)"/><circle class="h-c0" cx="730.0" cy="666.0" r="3"/>
-  <path class="link c5" d="M843.4,790.0 L843.4,874.0" marker-end="url(#a-c5)"/><circle class="h-c5" cx="843.4" cy="790.0" r="3"/>
-  <rect class="band" x="16" y="1000" width="888" height="120" rx="14"/>
-  <text class="layer" x="32" y="1022">PLATFORM</text>
-  <text class="sub" x="125.6" y="1022">what everything above is written in and runs on</text>
-  <rect class="card" x="24.0" y="1034" width="282.7" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="40.0" y="1056">Language</text>
-  <text class="ds" x="40.0" y="1076">All the code is Swift 6.</text>
-  <rect class="pill p-ko" x="40.0" y="1085.5" width="71.8" height="16" rx="8"/><text class="k ko" x="47.0" y="1097" textLength="57.8">LANGUAGE</text><text class="tn" x="119.8" y="1097">Swift</text>
-  <rect class="card" x="318.7" y="1034" width="282.7" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="334.7" y="1056">SwiftUI</text>
-  <text class="ds" x="334.7" y="1076">Builds the iPhone and iPad screens.</text>
-  <rect class="pill p-kp" x="334.7" y="1085.5" width="78.9" height="16" rx="8"/><text class="k kp" x="341.7" y="1097" textLength="64.9">FRAMEWORK</text><text class="tn" x="421.6" y="1097">SwiftUI</text>
-  <rect class="card" x="613.3" y="1034" width="282.7" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="629.3" y="1056">Xcode</text>
-  <text class="ds" x="629.3" y="1076">Builds, runs and tests the app.</text>
-  <rect class="pill p-kg" x="629.3" y="1085.5" width="43.4" height="16" rx="8"/><text class="k kg" x="636.3" y="1097" textLength="29.4">TOOL</text><text class="tn" x="680.7" y="1097">Xcode 26.5, iOS 26.5 SDK</text>
+  <path class="link c1" d="M432.0,183.0 C500.0,183.0 500.0,757.2 568.0,757.2" marker-end="url(#a-c1)"/><circle class="h-c1" cx="432.0" cy="183.0" r="3"/>
+  <path class="link c3" d="M270.0,402.0 L270.0,430.0" marker-end="url(#a-c3)"/><circle class="h-c3" cx="270.0" cy="402.0" r="3"/>
+  <path class="link c3" d="M432.0,320.8 C500.0,320.8 500.0,179.2 568.0,179.2" marker-end="url(#a-c3)"/><circle class="h-c3" cx="432.0" cy="320.8" r="3"/>
+  <path class="link c3" d="M108.0,344.0 C40.0,344.0 40.0,658.0 108.0,658.0" marker-end="url(#a-c3)"/><circle class="h-c3" cx="108.0" cy="344.0" r="3"/>
+  <path class="link c6" d="M270.0,706.0 L270.0,734.0" marker-end="url(#a-c6)"/><circle class="h-c6" cx="270.0" cy="706.0" r="3"/>
+  <path class="link c6" d="M432.0,658.0 C500.0,658.0 500.0,648.0 568.0,648.0" marker-end="url(#a-c6)"/><circle class="h-c6" cx="432.0" cy="658.0" r="3"/>
+  <path class="link c0" d="M730.0,686.0 L730.0,714.0" marker-end="url(#a-c0)"/><circle class="h-c0" cx="730.0" cy="686.0" r="3"/>
+  <path class="link c5" d="M843.4,810.0 L843.4,894.0" marker-end="url(#a-c5)"/><circle class="h-c5" cx="843.4" cy="810.0" r="3"/>
+  <rect class="band" x="16" y="1020" width="888" height="120" rx="14"/>
+  <text class="layer" x="32" y="1042">PLATFORM</text>
+  <text class="sub" x="125.6" y="1042">what everything above is written in and runs on</text>
+  <rect class="card" x="24.0" y="1054" width="282.7" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="40.0" y="1076">Language</text>
+  <text class="ds" x="40.0" y="1096">All the code is Swift 6.</text>
+  <rect class="pill p-ko" x="40.0" y="1105.5" width="71.8" height="16" rx="8"/><text class="k ko" x="47.0" y="1117" textLength="57.8">LANGUAGE</text><text class="tn" x="119.8" y="1117">Swift</text>
+  <rect class="card" x="318.7" y="1054" width="282.7" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="334.7" y="1076">SwiftUI</text>
+  <text class="ds" x="334.7" y="1096">Builds the iPhone and iPad screens.</text>
+  <rect class="pill p-kp" x="334.7" y="1105.5" width="78.9" height="16" rx="8"/><text class="k kp" x="341.7" y="1117" textLength="64.9">FRAMEWORK</text><text class="tn" x="421.6" y="1117">SwiftUI</text>
+  <rect class="card" x="613.3" y="1054" width="282.7" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="629.3" y="1076">Xcode</text>
+  <text class="ds" x="629.3" y="1096">Builds, runs and tests the app.</text>
+  <rect class="pill p-kg" x="629.3" y="1105.5" width="43.4" height="16" rx="8"/><text class="k kg" x="636.3" y="1117" textLength="29.4">TOOL</text><text class="tn" x="680.7" y="1117">Xcode 26.5, iOS 26.5 SDK</text>
 </svg>

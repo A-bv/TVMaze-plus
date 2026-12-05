@@ -45,7 +45,7 @@ Screens that only save or list data use SwiftData directly, since it refreshes t
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the App starts the Screens and the Local store. Screens use Components, their ViewModel and the Local store. The ViewModel uses the Transformer and the Service, which uses the Session to reach the Web API.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the App starts the Screens and the Local store, and sizes the Session's cache. Screens use Components, their ViewModel and the Local store. The ViewModel uses the Transformer and the Service, which uses the Session to reach the Web API.">
     </picture>
   </a>
   <br>
@@ -69,8 +69,9 @@ Screens that only save or list data use SwiftData directly, since it refreshes t
 
 | From | To | What for |
 | --- | --- | --- |
-| App | Screens | Shows the first screens and hands them the service through the SwiftUI environment. |
+| App | Screens | Shows the first screens; the service reaches them through the SwiftUI environment. |
 | App | Local store | Creates the store that keeps saved data. |
+| App | Session | Sizes the cache that keeps answers and pictures for offline use. |
 | Screens | Components | Reuse shared pieces. |
 | Screens | ViewModel | Send what the user does, and show the state that comes back. |
 | Screens | Local store | Read and save simple data directly, since SwiftData refreshes them by itself. |
