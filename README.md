@@ -39,11 +39,51 @@ The app follows MVVM (Model–View–ViewModel), which splits the code into thre
 - **Views** are what the user sees and taps, and SwiftUI updates them when their data changes.
 - **The ViewModel** holds a screen's logic, like loading results or handling an error, so it can be tested without the UI.
 
-Simple SwiftData reads and writes stay in the views, since SwiftData keeps the screen up to date by itself: the hearts and the poster grid use it directly, and only the Up next row, which calls the API, has a ViewModel.
+Screens that only save or list data use SwiftData directly, since it refreshes them by itself; a screen gets a ViewModel when it calls the API.
 
 <p align="center">
-  <a href="docs/architecture.svg"><img src="docs/architecture.svg" width="100%" alt="The App (@main) shows the tab bar and creates the SwiftData store. The tab bar, a TabView, has one tab per feature. In a feature, here search: the main view sends the search to the ViewModel and gets its state back, and opens the detail view with a NavigationLink. The ViewModel fetches from the service and gets networking models back, then passes them to the Transformer and gets domain models back. The service calls the TVmaze API over HTTPS with URLSession, behind the DataSession protocol that tests replace with a fake. Favorites: the favorite button, on the main and detail views, and the favorite list save, delete and read favorites directly in SwiftData, the persistence layer, at the same level as networking."></a>
+  <a href="docs/architecture-light.png">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/blank.png">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the App starts the Screens and the Local store. Screens use Components, their ViewModel and the Local store. The ViewModel uses the Transformer and the Service, which uses the Session to reach the Web API.">
+    </picture>
+  </a>
+  <a href="docs/architecture-dark.png">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset="docs/blank.png">
+      <img src="docs/architecture-dark.png" width="100%" alt="">
+    </picture>
+  </a>
 </p>
+
+<details>
+<summary><b>Vocabulary</b></summary>
+
+- `FILE`: code written for this app.
+- `LIBRARY`: code from others that the app uses for one job.
+- `FRAMEWORK`: code from Apple that the app is built on.
+- `TOOL`: what builds, runs and tests the app.
+- `EXTERNAL`: a service outside the app.
+- `LANGUAGE`: the language the code is written in.
+
+</details>
+
+<details>
+<summary><b>Arrows</b></summary>
+
+| From | To | What for |
+| --- | --- | --- |
+| App | Screens | Shows the first screens and hands them the service through the SwiftUI environment. |
+| App | Local store | Creates the store that keeps saved data. |
+| Screens | Components | Reuse shared pieces. |
+| Screens | ViewModel | Send what the user does, and show the state that comes back. |
+| Screens | Local store | Read and save simple data directly, since SwiftData refreshes them by itself. |
+| ViewModel | Transformer | Turns networking models into display models. |
+| ViewModel | Service | Asks for data. No screen calls the network itself. |
+| Service | Session | Sends each request and gets the JSON back. |
+| Session | Web API | Calls the server, or returns the cached answer when the network is down. |
+
+</details>
 
 
 ### Views (UI)
