@@ -33,52 +33,53 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 
 ## Architecture
 
-The app follows the MVVM architecture (Model–View–ViewModel), which splits the code into three roles:
+The app follows MVVM (Model–View–ViewModel), which splits the code into three roles:
 
-- **Models** are types that hold data, like a show with its name, poster and rating. The app has three kinds, one per layer: networking, domain and persistence models.
-- **Views** are what the user sees and taps, like a list of shows or a search bar. In SwiftUI, they update automatically when their data changes.
-- **The ViewModel** holds the logic behind a screen, like loading search results or handling an error. It gives the views what to display, and since it has no UI, it can be tested without one.
+- **Models** hold data, like a show with its name, poster and rating, with one kind per layer: networking, domain and persistence.
+- **Views** are what the user sees and taps, and SwiftUI updates them when their data changes.
+- **The ViewModel** holds a screen's logic, like loading results or handling an error, so it can be tested without the UI.
 
-With SwiftData, simple reads and writes can stay in the views, since SwiftData keeps the screen up to date by itself. Favorites work this way: the hearts and the poster grid read and write SwiftData directly, and only the Up next row, which calls the API, has a ViewModel.
+Simple SwiftData reads and writes stay in the views, since SwiftData keeps the screen up to date by itself: the hearts and the poster grid use it directly, and only the Up next row, which calls the API, has a ViewModel.
 
 <p align="center">
   <a href="docs/architecture.svg"><img src="docs/architecture.svg" width="100%" alt="The App (@main) shows the tab bar and creates the SwiftData store. The tab bar, a TabView, has one tab per feature. In a feature, here search: the main view sends the search to the ViewModel and gets its state back, and opens the detail view with a NavigationLink. The ViewModel fetches from the service and gets networking models back, then passes them to the Transformer and gets domain models back. The service calls the TVmaze API over HTTPS with URLSession, behind the DataSession protocol that tests replace with a fake. Favorites: the favorite button, on the main and detail views, and the favorite list save, delete and read favorites directly in SwiftData, the persistence layer, at the same level as networking."></a>
 </p>
 
+
 ### Views (UI)
 
-- **Screen updates:** when data changes, SwiftUI redraws only the parts that show it. A view that has a ViewModel declares it with `@State`, so SwiftUI creates it only once.
-- **Navigation:** screens open the next one themselves. Tapping a result follows a `NavigationLink` to the detail screen, inside a `NavigationStack`. UIKit apps often needed a separate coordinator object to move between screens.
-- **Soft Cinema design:** content sits on one soft surface. NeumorphicSwiftUI's button and toggle styles make what can be tapped look raised, and what is selected look pressed in. ParallaxKit's stretchy header and carousel make pictures move as the user scrolls. Text uses SF Pro Rounded, whose soft letters match the soft surfaces, including the navigation titles. The [design prototype](docs/design-prototype.pdf) shows the screens as first drawn, before the build.
-- **Liquid Glass (iOS 26):** Apple's new see-through design, used only for what floats above the content. iOS 26 gives it to the back button and the tab bar by default, and the app adds it to the small labels over pictures and to the season buttons.
-- **Search:** `.searchable` adds the standard iOS search bar, and `.onSubmit(of: .search)` asks the ViewModel for results when the user presses Search on the keyboard.
-- **Empty states (iOS 17):** `ContentUnavailableView` shows a message before the first search or when a search fails, and Apple's standard "No Results" view when nothing is found.
-- **Accessibility:** VoiceOver labels describe what buttons do and what values mean, and text adapts to the user's chosen size.
-- **Localization (Xcode 15):** a String Catalog holds the app's text in English and French.
-- **Tabs (iOS 18):** each tab is declared with the new `Tab` API. The Search tab has the search role, which iOS 26 shows as its own round button beside the tab bar.
+- **Screen updates:** each view keeps its ViewModel in `@State`, so SwiftUI creates it once and redraws only what changes.
+- **Navigation:** a `NavigationLink` inside a `NavigationStack` opens each screen, so no coordinator is needed, unlike in many UIKit apps.
+- **Soft Cinema design:** NeumorphicSwiftUI makes tappable controls look raised and selected ones pressed in, ParallaxKit makes pictures move on scroll, and SF Pro Rounded matches the soft surfaces, as in the [design prototype](docs/design-prototype.pdf).
+- **Liquid Glass (iOS 26):** used only for what floats over the content: the back button, the tab bar, labels over pictures and the season buttons.
+- **Search:** `.searchable` adds the iOS search bar, and `.onSubmit(of: .search)` starts the search.
+- **Empty states (iOS 17):** `ContentUnavailableView` says what to do before a search, after an error or when nothing is found.
+- **Accessibility:** VoiceOver labels describe every control, and text follows the user's chosen size.
+- **Localization (Xcode 15):** a String Catalog holds the English and French text.
+- **Tabs (iOS 18):** the `Tab` API declares each tab, and Search appears as iOS 26's round search button.
 
 ### ViewModel (logic)
 
-- **Observation (iOS 17):** marking the ViewModel `@Observable` lets the view observe its changes, with no extra code. It replaces the older `ObservableObject` and works with `@State` in the view.
-- **Concurrency (Xcode 26):** with the new `MainActor` default isolation, all code runs on the main thread, the one that updates the screen, unless marked otherwise. So the ViewModel needs no `@MainActor`, and the app passes Swift 6's strict concurrency checks.
-- **Loading and errors:** the ViewModel tracks loading and errors, so the screen shows a spinner while waiting and an error message when something fails.
-- **Transformer:** the API sends raw data, such as dates like "2016-07-15" and summaries with HTML tags. The Transformer turns it into the domain models the screens use: years like "2016 – 2025", a rating like "8.4", the summary as plain text, and a default when a field is missing. Dates stay dates until they're shown, so they always appear in the user's language and format. When the API changes, the screens don't have to.
-- **Dependency injection:** the service goes through a protocol. The app hands it to the screens through the SwiftUI environment, and each screen passes it to its ViewModel, so tests can give a fake one, called a mock.
+- **Observation (iOS 17):** `@Observable` lets the view follow the ViewModel's changes with no extra code, replacing the older `ObservableObject`.
+- **Concurrency (Xcode 26):** with `MainActor` default isolation, code runs on the main thread unless marked otherwise, so ViewModels need no `@MainActor` and the app passes Swift 6's strict concurrency checks.
+- **Loading and errors:** the ViewModel tracks both, so the screen shows a spinner while waiting and a message when something fails.
+- **Transformer:** turns raw API data into the models the screens use, like "2016 – 2025" for years or plain text for HTML summaries, so an API change stays out of the screens. Dates stay dates until shown, so they appear in the user's language.
+- **Dependency injection:** the service goes through a protocol and comes from the SwiftUI environment, and each screen passes it to its ViewModel, so tests can give a fake one.
 
 ### Networking
 
-- **`async/await`:** the app waits for the API's answer without freezing the screen.
-- **`Decodable`:** turns the API's JSON text into networking models automatically. Fields the API sometimes leaves out are optional, so a missing one doesn't cause an error. Only the fields the app uses are decoded, so changes to the others can't break a search.
-- **Typed errors:** API failures use their own error type, so each failure is clear and easy to test.
-- **Offline cache:** `URLCache` keeps the API's answers and the pictures on the device. When a request fails because the network is down, the service asks again for the cached answer only, so screens already seen still open.
-- **DataSession:** a protocol that exists only for tests. In the app the service uses `URLSession`, but for tests we give it a fake session instead. Both follow `DataSession`, so the service accepts either one and is tested without internet.
+- **`async/await`:** the app waits for the API without freezing the screen.
+- **`Decodable`:** decodes only the fields the app uses, with optional ones for what the API sometimes leaves out, so a missing or changed field doesn't break a screen.
+- **Typed errors:** each API failure has its own error case, so it's clear and easy to test.
+- **Offline cache:** `URLCache` keeps answers and pictures, and the service falls back to them when the network is down, so screens already seen still open.
+- **DataSession:** a protocol over `URLSession`, so tests give the service a fake session and run without internet.
 
 ### Persistence
 
-- **SwiftData (iOS 17):** Apple's tool for saving data on the device, newer than Core Data. Marking a class `@Model` is enough for SwiftData to save it, here the favorites.
-- **Reads:** `@Query` loads the favorites into a view and refreshes it by itself whenever one is added or removed. A heart asks only for its own show, with a `#Predicate` filter, instead of loading every favorite.
-- **Writes:** views save and delete favorites through the model context, SwiftData's object for changes, which they reach with `@Environment`. For example, the favorite button turns the show on screen into a saved favorite.
-- **Privacy manifest:** `PrivacyInfo.xcprivacy` tells the App Store that the app reads `UserDefaults` only for its own settings (reason CA92.1), and that it collects no data and doesn't track.
+- **SwiftData (iOS 17):** marking the favorites class `@Model` is enough to save it on the device, with less setup than Core Data.
+- **Reads:** `@Query` loads the favorites and refreshes the view when one changes, and each heart filters on its own show with `#Predicate`.
+- **Writes:** views save and delete favorites through the model context they get from `@Environment`.
+- **Privacy manifest:** `PrivacyInfo.xcprivacy` declares that the app reads `UserDefaults` only for its own settings (reason CA92.1), and that it collects no data and doesn't track.
 
 ## Build & run
 
@@ -99,11 +100,11 @@ xcodebuild test -project TVMazeApp/TVMazeApp.xcodeproj -scheme TVMazeApp \
 
 ## Tests
 
-- **Swift Testing:** Apple's testing framework. `@Test` marks a test, `#expect` checks a result or an error, and `#require` stops a test early when something it needs is missing.
-- **Coverage:** the service, the ViewModel and the Transformer are tested with mocks, and the saved favorites with an in-memory database, all without internet.
-- **UI tests:** `XCUIAutomation` drives a test version of the app through the Guide, search, favorites, empty results and errors, and `performAccessibilityAudit` checks the results screen, apart from what sits under the floating search bar. The test version gives the real service a fake session that answers with recorded JSON, so the tests need no network and the app holds no test code. They're written in XCTest because Swift Testing doesn't support UI tests.
-- **Continuous integration:** GitHub Actions runs the unit and UI tests on every push and pull request, and the Tests badge at the top shows the latest result.
-- **Real API data:** a JSON file recorded from the real API, with one show fully filled and one with every optional field empty or missing, so decoding is checked against what the API really sends.
+- **Swift Testing:** `@Test` marks a test, `#expect` checks a result or an error, and `#require` stops a test early when something it needs is missing.
+- **Coverage:** the service, the ViewModels and the Transformers run against mocks, and the saved favorites against an in-memory database, all without internet.
+- **Real API data:** recorded JSON has one show fully filled and one with every optional field empty or missing, so decoding is checked against what the API really sends.
+- **UI tests:** `XCUIAutomation` drives a test version of the app on recorded JSON through the Guide, search, favorites, empty results and errors, so they need no network and the app holds no test code. `performAccessibilityAudit` checks the results screen, apart from what sits under the floating search bar, and the tests use XCTest since Swift Testing can't drive the UI.
+- **Continuous integration:** GitHub Actions runs the unit and UI tests on every push and pull request, and the Tests badge shows the result.
 
 ## Author
 
