@@ -59,7 +59,7 @@ Screens that only save or list data use SwiftData directly, since it refreshes t
 <details>
 <summary><b>Vocabulary</b></summary>
 
-- `FILE`: code written for this app.
+- `FILE` / `FILES`: code written for this app.
 - `LIBRARY`: code from others that the app uses for one job.
 - `FRAMEWORK`: code from Apple that the app is built on.
 - `TOOL`: what builds, runs and tests the app.
@@ -84,7 +84,6 @@ Screens that only save or list data use SwiftData directly, since it refreshes t
 | Session | Web API | Calls the server, or returns the cached answer when the network is down. |
 
 </details>
-
 
 ### Views (UI)
 
@@ -119,6 +118,9 @@ Screens that only save or list data use SwiftData directly, since it refreshes t
 - **SwiftData (iOS 17):** marking the favorites class `@Model` is enough to save it on the device, with less setup than Core Data.
 - **Reads:** `@Query` loads the favorites and refreshes the view when one changes, and each heart filters on its own show with `#Predicate`.
 - **Writes:** views save and delete favorites through the model context they get from `@Environment`.
+
+### Privacy
+
 - **Privacy manifest:** `PrivacyInfo.xcprivacy` declares that the app reads `UserDefaults` only for its own settings (reason CA92.1), and that it collects no data and doesn't track.
 
 ## Build & run
@@ -141,9 +143,10 @@ xcodebuild test -project TVMazeApp/TVMazeApp.xcodeproj -scheme TVMazeApp \
 ## Tests
 
 - **Swift Testing:** `@Test` marks a test, `#expect` checks a result or an error, and `#require` stops a test early when something it needs is missing.
-- **Coverage:** the service, the ViewModels and the Transformers run against mocks, and the saved favorites against an in-memory database, all without internet.
+- **Coverage:** the service, the ViewModels, the Transformers and the models run against mocks, and the saved favorites against an in-memory database, all without internet.
 - **Real API data:** recorded JSON has one show fully filled and one with every optional field empty or missing, so decoding is checked against what the API really sends.
-- **UI tests:** `XCUIAutomation` drives a test version of the app on recorded JSON through the Guide, search, favorites, empty results and errors, so they need no network and the app holds no test code. `performAccessibilityAudit` checks the results screen, apart from what sits under the floating search bar, and the tests use XCTest since Swift Testing can't drive the UI.
+- **UI tests:** `XCUIAutomation`, in XCTest since Swift Testing can't drive the UI, runs a test version of the app on recorded JSON through the Guide, search, favorites, empty results and errors, so the tests need no network and the app holds no test code.
+- **Accessibility audit:** `performAccessibilityAudit` checks the results screen, apart from what sits under the floating search bar.
 - **Continuous integration:** GitHub Actions runs the unit and UI tests on every push and pull request, and the Tests badge shows the result.
 
 ## Author
