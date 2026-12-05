@@ -42,18 +42,14 @@ The app follows MVVM (Model–View–ViewModel), which splits the code into thre
 Screens that only save or list data use SwiftData directly, since it refreshes them by itself; a screen gets a ViewModel when it calls the API.
 
 <p align="center">
-  <a href="docs/architecture-light.png">
+  <a href="docs/architecture-dark.png">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/blank.png">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
       <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the App starts the Screens and the Local store. Screens use Components, their ViewModel and the Local store. The ViewModel uses the Transformer and the Service, which uses the Session to reach the Web API.">
     </picture>
   </a>
-  <a href="docs/architecture-dark.png">
-    <picture>
-      <source media="(prefers-color-scheme: light)" srcset="docs/blank.png">
-      <img src="docs/architecture-dark.png" width="100%" alt="">
-    </picture>
-  </a>
+  <br>
+  <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
 
 <details>
