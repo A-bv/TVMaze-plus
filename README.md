@@ -41,19 +41,19 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 
 ## Architecture
 
-The app follows MVVM (Model–View–ViewModel), which splits the code into three roles:
+The app follows MVVM (Model, View, ViewModel), which splits the code into three roles:
 
-- **Models** hold data, like a show with its name, poster and rating, with one kind per layer: networking, domain and persistence.
+- **Models** are plain data, like a show with its name, poster and rating, with one kind per layer (networking, domain, persistence); the Transformer turns one kind into another.
 - **Views** are what the user sees and taps, and SwiftUI updates them when their data changes.
 - **The ViewModel** holds a screen's logic, like loading results or handling an error, so it can be tested without the UI.
 
-Screens that only save or list data use SwiftData directly, since it refreshes them by itself; a screen gets a ViewModel when it calls the API.
+Screens that only save or list data use SwiftData directly, since it refreshes them by itself; a screen gets a ViewModel when it calls the API, so no screen calls the network itself.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the App starts the Screens and the Local store, and sizes the Session's cache. Screens use Components, their ViewModel and the Local store. The ViewModel uses the Transformer and the Service, which uses the Session to reach the Web API.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: when the app starts, the App starts the Screens, creates the Local store and sizes the Session's cache. Screens reuse Components, read and save in the Local store, and send actions to their ViewModel. The ViewModel maps data with the Transformer and asks the Service for data, which sends requests through the Session to the Web API over HTTPS.">
     </picture>
   </a>
   <br>
@@ -61,32 +61,14 @@ Screens that only save or list data use SwiftData directly, since it refreshes t
 </p>
 
 <details>
-<summary><b>Vocabulary</b></summary>
+<summary><b>Architecture alternatives</b></summary>
 
-- `FILE` / `FILES`: code written for this app.
-- `LIBRARY`: code from others that the app uses for one job.
-- `FRAMEWORK`: code from Apple that the app is built on.
-- `TOOL`: what builds, runs and tests the app.
-- `EXTERNAL`: a service outside the app.
-- `LANGUAGE`: the language the code is written in.
+Each common alternative for a SwiftUI app solves a problem this app does not have:
 
-</details>
-
-<details>
-<summary><b>Arrows</b></summary>
-
-| From | To | What for |
-| --- | --- | --- |
-| App | Screens | Shows the first screens; the service reaches them through the SwiftUI environment. |
-| App | Local store | Creates the store that keeps saved data. |
-| App | Session | Sizes the cache that keeps answers and pictures for offline use. |
-| Screens | Components | Reuse shared pieces. |
-| Screens | ViewModel | Send what the user does, and show the state that comes back. |
-| Screens | Local store | Read and save simple data directly, since SwiftData refreshes them by itself. |
-| ViewModel | Transformer | Turns networking models into display models. |
-| ViewModel | Service | Asks for data. No screen calls the network itself. |
-| Service | Session | Sends each request and gets the JSON back. |
-| Session | Web API | Calls the server, or returns the cached answer when the network is down. |
+- **MVC** puts the logic in view controllers. Here SwiftUI has none, and logic kept in views could not be tested without the UI.
+- **TCA** (The Composable Architecture) sends every change through one store and its reducers. Here each screen's state stays local, so a shared store would add code without solving anything.
+- **VIPER** splits each screen into five parts. Here the screens are small, so most parts would hold a few lines.
+- **Clean Architecture** adds use-case layers between the screens and the data. Here there is one API and one local store, so the extra layers would only pass calls through.
 
 </details>
 
@@ -95,12 +77,7 @@ Screens that only save or list data use SwiftData directly, since it refreshes t
 - **Screen updates:** each view keeps its ViewModel in `@State`, so SwiftUI creates it once and redraws only what changes.
 - **Navigation:** a `NavigationLink` inside a `NavigationStack` opens each screen, so no coordinator is needed, unlike in many UIKit apps.
 - **Soft Cinema design:** NeumorphicSwiftUI makes tappable controls look raised and selected ones pressed in, ParallaxKit makes pictures move on scroll, and SF Pro Rounded matches the soft surfaces, as in the [design prototype](docs/design-prototype.pdf).
-- **Liquid Glass (iOS 26):** used only for what floats over the content: the back button, the tab bar, labels over pictures and the season buttons.
-- **Search:** `.searchable` adds the iOS search bar, and `.onSubmit(of: .search)` starts the search.
-- **Empty states (iOS 17):** `ContentUnavailableView` says what to do before a search, after an error or when nothing is found.
 - **Accessibility:** VoiceOver labels describe every control, and text follows the user's chosen size.
-- **Localization (Xcode 15):** a String Catalog holds the English and French text.
-- **Tabs (iOS 18):** the `Tab` API declares each tab, and Search appears as iOS 26's round search button.
 
 ### ViewModel (logic)
 
