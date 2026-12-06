@@ -61,6 +61,15 @@ Screens that only save or list data use SwiftData directly, since it refreshes t
 </p>
 
 <details>
+<summary><b>Built with</b></summary>
+
+| Role | Libraries |
+| --- | --- |
+| Screens, Components | [NeumorphicSwiftUI](https://github.com/A-bv/NeumorphicSwiftUI) and [ParallaxKit](https://github.com/A-bv/ParallaxKit), both by the author |
+
+</details>
+
+<details>
 <summary><b>Architecture alternatives</b></summary>
 
 Each common alternative for a SwiftUI app solves a problem this app does not have:
