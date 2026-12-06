@@ -28,14 +28,14 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 - Open a person for the shows they're known for.
 - Save shows to your favorites, and browse them as a grid or a list.
 - See the next episode of each favorite.
-- Reopen screens already seen, even offline.
+- Reopen screens you've already seen, even offline.
 - Use the app in English or French, in light or dark mode.
 
 ## Interface
 
-- **Liquid Glass (iOS 26):** only what floats over the content uses it: the back button, the tab bar, labels over pictures and the season buttons.
-- **Tabs (iOS 18):** the `Tab` API declares each tab, and Search shows as iOS 26's round search button.
-- **Search:** `.searchable` adds the iOS search bar, and `.onSubmit(of: .search)` starts the search.
+- **Liquid Glass (iOS 26):** Apple's see-through material, used only on what floats over the content: the back button, the tab bar, labels over pictures and the season buttons.
+- **Tabs (iOS 18):** the `Tab` API declares each tab, and the Search tab appears as the round button iOS 26 shows beside the tab bar.
+- **Search:** `.searchable` adds the iOS search bar, and `.onSubmit(of: .search)` runs the search when the user taps Search on the keyboard.
 - **Empty states (iOS 17):** `ContentUnavailableView` says what to do before a search, after an error or when nothing is found.
 - **Localization (Xcode 15):** a String Catalog holds the English and French text.
 
@@ -111,7 +111,7 @@ cd TVMaze-plus
 open TVMazeApp/TVMazeApp.xcodeproj
 ```
 
-Run the **TVMazeApp** scheme with **⌘R**, and the tests with **⌘U** or:
+Press **⌘R** to run the **TVMazeApp** scheme and **⌘U** to run the tests, or from the terminal:
 
 ```sh
 xcodebuild test -project TVMazeApp/TVMazeApp.xcodeproj -scheme TVMazeApp \
@@ -121,9 +121,9 @@ xcodebuild test -project TVMazeApp/TVMazeApp.xcodeproj -scheme TVMazeApp \
 ## Tests
 
 - **Swift Testing:** `@Test` marks a test, `#expect` checks a result or an error, and `#require` stops a test early when something it needs is missing.
-- **Coverage:** the service, the ViewModels, the Transformers and the models run against mocks, and the saved favorites against an in-memory database, all without internet.
-- **Real API data:** recorded JSON has one show fully filled and one with every optional field empty or missing, so decoding is checked against what the API really sends.
-- **UI tests:** `XCUIAutomation`, in XCTest since Swift Testing can't drive the UI, runs a test version of the app on recorded JSON through the Guide, search, favorites, empty results and errors, so the tests need no network and the app holds no test code.
+- **Coverage:** unit tests cover the service, the ViewModels, the Transformers and the models with mocks, and the saved favorites with an in-memory database, all without internet.
+- **Real API data:** the tests decode JSON recorded from the real API, including a show with every optional field empty or missing, so decoding is checked against what the API really sends.
+- **UI tests:** `XCUIAutomation` runs a test version of the app on recorded JSON through the Guide, search, favorites, empty results and errors, so the tests need no network and the app holds no test code. They use XCTest, since Swift Testing can't drive the UI.
 - **Accessibility audit:** `performAccessibilityAudit` checks the results screen, apart from what sits under the floating search bar.
 - **Continuous integration:** GitHub Actions runs the unit and UI tests on every push and pull request, and the Tests badge shows the result.
 
