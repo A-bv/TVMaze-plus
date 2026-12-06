@@ -43,11 +43,11 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 
 The app follows MVVM (Model, View, ViewModel), which splits the code into three roles:
 
-- **Models** are plain data, with one kind per layer (networking, domain, persistence) and a conversion between them, e.g. Transformers turn networking models into domain models, and `SavedShowModel` converts itself to and from a domain model.
+- **Models** are plain data, with one kind per layer (networking, domain, persistence) and a conversion between them. For example, Transformers turn networking models into domain models, and `SavedShowModel` converts itself to and from a domain model.
 - **Views** are what the user sees and taps (the Screens and Components in the diagram), and SwiftUI updates them when their data changes.
 - **The ViewModel** holds a screen's logic, like loading results or handling an error, so it can be tested without the UI.
 
-Screens that only save or list data use SwiftData directly, since it refreshes them by itself; a screen gets a ViewModel when it calls the API, so no screen calls the network itself.
+Screens that only save or list data use SwiftData directly, since it refreshes them by itself. A screen that needs the API gets a ViewModel, so no screen calls the network itself.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
@@ -65,9 +65,9 @@ Screens that only save or list data use SwiftData directly, since it refreshes t
 
 Each common alternative for a SwiftUI app solves a problem this app does not have:
 
-- **MVC** puts the logic in view controllers. Here SwiftUI has none, and logic kept in views could not be tested without the UI.
+- **MVC** puts the logic in view controllers. Here SwiftUI has no view controllers, and logic kept in views could not be tested without the UI.
 - **TCA** (The Composable Architecture) sends every change through one store and its reducers. Here each screen's state stays local, so a shared store would add code without solving anything.
-- **VIPER** splits each screen into five parts. Here the screens are small, so most parts would hold a few lines.
+- **VIPER** splits each screen into five parts. Here the screens are small, so most parts would hold only a few lines.
 - **Clean Architecture** adds use-case layers between the screens and the data. Here there is one API and one local store, so the extra layers would only pass calls through.
 
 </details>
@@ -97,7 +97,7 @@ Each common alternative for a SwiftUI app solves a problem this app does not hav
 
 ### Persistence
 
-- **SwiftData (iOS 17):** marking the favorites class `@Model` is enough to save it on the device, with less setup than Core Data.
+- **SwiftData (iOS 17):** a single `@Model` class saves the favorites on the device, with less setup than Core Data.
 - **Reads:** `@Query` loads the favorites and refreshes the view when one changes, and each heart filters on its own show with `#Predicate`.
 - **Writes:** views save and delete favorites through the model context they get from `@Environment`.
 
