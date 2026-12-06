@@ -43,7 +43,7 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 
 The app follows MVVM (Model, View, ViewModel), which splits the code into three roles:
 
-- **Models** are plain data, like a show with its name, poster and rating, with one kind per layer (networking, domain, persistence); the Transformer turns one kind into another.
+- **Models** are plain data, with one kind per layer (networking, domain, persistence) and a conversion between them, e.g. Transformers turn networking models into domain models, and `SavedShowModel` converts itself to and from a domain model.
 - **Views** are what the user sees and taps, and SwiftUI updates them when their data changes.
 - **The ViewModel** holds a screen's logic, like loading results or handling an error, so it can be tested without the UI.
 
