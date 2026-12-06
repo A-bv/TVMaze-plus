@@ -101,10 +101,6 @@ Each common alternative for a SwiftUI app solves a problem this app does not hav
 - **Reads:** `@Query` loads the favorites and refreshes the view when one changes, and each heart filters on its own show with `#Predicate`.
 - **Writes:** views save and delete favorites through the model context they get from `@Environment`.
 
-### Privacy
-
-- **Privacy manifest:** `PrivacyInfo.xcprivacy` declares that the app reads `UserDefaults` only for its own settings (reason CA92.1), and that it collects no data and doesn't track.
-
 ## Build & run
 
 Requires Xcode 26.5 or later.
