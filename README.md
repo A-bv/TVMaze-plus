@@ -44,7 +44,7 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 The app follows MVVM (Model, View, ViewModel), which splits the code into three roles:
 
 - **Models** are plain data, with one kind per layer (networking, domain, persistence) and a conversion between them, e.g. Transformers turn networking models into domain models, and `SavedShowModel` converts itself to and from a domain model.
-- **Views** are what the user sees and taps, and SwiftUI updates them when their data changes.
+- **Views** are what the user sees and taps (the Screens and Components in the diagram), and SwiftUI updates them when their data changes.
 - **The ViewModel** holds a screen's logic, like loading results or handling an error, so it can be tested without the UI.
 
 Screens that only save or list data use SwiftData directly, since it refreshes them by itself; a screen gets a ViewModel when it calls the API, so no screen calls the network itself.
@@ -72,14 +72,14 @@ Each common alternative for a SwiftUI app solves a problem this app does not hav
 
 </details>
 
-### Views (UI)
+### Presentation
 
 - **Screen updates:** each view keeps its ViewModel in `@State`, so SwiftUI creates it once and redraws only what changes.
 - **Navigation:** a `NavigationLink` inside a `NavigationStack` opens each screen, so no coordinator is needed, unlike in many UIKit apps.
 - **Soft Cinema design:** NeumorphicSwiftUI makes tappable controls look raised and selected ones pressed in, ParallaxKit makes pictures move on scroll, and SF Pro Rounded matches the soft surfaces, as in the [design prototype](docs/design-prototype.pdf).
 - **Accessibility:** VoiceOver labels describe every control, and text follows the user's chosen size.
 
-### ViewModel (logic)
+### Logic
 
 - **Observation (iOS 17):** `@Observable` lets the view follow the ViewModel's changes with no extra code, replacing the older `ObservableObject`.
 - **Concurrency (Xcode 26):** with `MainActor` default isolation, code runs on the main thread unless marked otherwise, so ViewModels need no `@MainActor` and the app passes Swift 6's strict concurrency checks.
