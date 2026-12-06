@@ -31,6 +31,14 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 - Reopen screens already seen, even offline.
 - Use the app in English or French, in light or dark mode.
 
+## Interface
+
+- **Liquid Glass (iOS 26):** only what floats over the content uses it: the back button, the tab bar, labels over pictures and the season buttons.
+- **Tabs (iOS 18):** the `Tab` API declares each tab, and Search shows as iOS 26's round search button.
+- **Search:** `.searchable` adds the iOS search bar, and `.onSubmit(of: .search)` starts the search.
+- **Empty states (iOS 17):** `ContentUnavailableView` says what to do before a search, after an error or when nothing is found.
+- **Localization (Xcode 15):** a String Catalog holds the English and French text.
+
 ## Architecture
 
 The app follows MVVM (Model–View–ViewModel), which splits the code into three roles:
