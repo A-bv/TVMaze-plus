@@ -80,7 +80,7 @@
   <text class="nm" x="124" y="704">ViewModel</text>
   <text class="ds" x="124" y="724">Holds one screen's logic and state.</text>
   <rect class="pill p-kb" x="124" y="733.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="745" textLength="36.5">FILES</text><text class="tn" x="182.5" y="745">Features/*/NameViewModel.swift</text>
-  <rect class="pill p-kp" x="124" y="753.5" width="78.9" height="16" rx="8"/><text class="k kp" x="131" y="765" textLength="64.9">FRAMEWORK</text><text class="tn" x="210.9" y="765">Observation (@Observable)</text>
+  <rect class="pill p-kp" x="124" y="753.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="765" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="765">Observation (@Observable)</text>
   <rect class="card" x="108" y="826" width="324" height="96" rx="10" filter="url(#sh)"/>
   <text class="nm" x="124" y="848">Transformer</text>
   <text class="ds" x="124" y="868">Turns raw API data into display models.</text>
@@ -90,7 +90,7 @@
   <ellipse class="store-top" cx="730.0" cy="230" rx="162.0" ry="12"/>
   <text class="nm" x="584" y="254">Local store</text>
   <text class="ds" x="584" y="274">Keeps saved data on the device.</text>
-  <rect class="pill p-kp" x="584" y="283.5" width="78.9" height="16" rx="8"/><text class="k kp" x="591" y="295" textLength="64.9">FRAMEWORK</text><text class="tn" x="670.9" y="295">SwiftData (@Model, @Query)</text>
+  <rect class="pill p-kp" x="584" y="283.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="295" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="295">SwiftData (@Model, @Query)</text>
   <rect class="card" x="568" y="682" width="324" height="76" rx="10" filter="url(#sh)"/>
   <rect class="h-c0" x="568" y="685" width="4" height="70" rx="2"/>
   <text class="nm" x="584" y="704">Service</text>

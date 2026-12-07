@@ -47,7 +47,7 @@ The app follows MVVM (Model, View, ViewModel), which splits the code into three 
 - **Views** are what the user sees and taps (the Screens and Components in the diagram), and SwiftUI updates them when their data changes.
 - **The ViewModel** holds a screen's logic, like loading results or handling an error, so it can be tested without the UI.
 
-Screens that only save or list data use SwiftData directly, since it refreshes them by itself. A screen that needs the API gets a ViewModel, so no screen calls the network itself.
+Screens that only save or list data use SwiftData directly (the MV pattern), since it refreshes them by itself. A screen that needs the API gets a ViewModel, so no screen calls the API itself; only pictures load directly, through the same `URLSession` and its cache.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
@@ -108,7 +108,7 @@ Each common alternative for a SwiftUI app solves a problem this app does not hav
 
 - **SwiftData (iOS 17):** a single `@Model` class saves the favorites on the device, with less setup than Core Data.
 - **Reads:** `@Query` loads the favorites and refreshes the view when one changes, and each heart filters on its own show with `#Predicate`.
-- **Writes:** views save and delete favorites through the model context they get from `@Environment`.
+- **Writes:** views save and delete favorites through the model context they get from `@Environment`, and the Favorites ViewModel brings saved shows up to date with the API.
 
 ## Build & run
 
