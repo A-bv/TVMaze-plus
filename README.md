@@ -1,4 +1,4 @@
-# TVMazeApp
+# TVMaze-plus
 
 **See what's on TV tonight, search shows and people, and keep favorites on device.**
 
