@@ -83,7 +83,7 @@ Each common alternative for a SwiftUI app solves a problem this app does not hav
 
 ### Presentation
 
-- **Screen updates:** each view keeps its ViewModel in `@State`, so SwiftUI creates it once and redraws only what changes.
+- **Screen updates:** each view keeps its ViewModel in `@State`, so SwiftUI keeps the same one across redraws and updates only what changes.
 - **Navigation:** a `NavigationLink` inside a `NavigationStack` opens each screen, so no coordinator is needed, unlike in many UIKit apps.
 - **Soft Cinema design:** NeumorphicSwiftUI makes tappable controls look raised and selected ones pressed in, ParallaxKit makes pictures move on scroll, and SF Pro Rounded matches the soft surfaces, as in the [design prototype](docs/design-prototype.pdf).
 - **Accessibility:** VoiceOver labels describe every control, and text follows the user's chosen size.
@@ -100,7 +100,7 @@ Each common alternative for a SwiftUI app solves a problem this app does not hav
 
 - **`async/await`:** the app waits for the API without freezing the screen.
 - **`Decodable`:** decodes only the fields the app uses, with optional ones for what the API sometimes leaves out, so a missing or changed field doesn't break a screen.
-- **Typed errors:** each API failure has its own error case, so it's clear and easy to test.
+- **Typed errors:** a bad URL, a bad status and bad JSON each have their own error case, so they're clear and easy to test.
 - **Offline cache:** `URLCache` keeps answers and pictures, and the service falls back to them when the network is down, so screens already seen still open.
 - **DataSession:** a protocol over `URLSession`, so tests give the service a fake session and run without internet.
 
