@@ -128,6 +128,8 @@ xcodebuild test -project TVMazeApp/TVMazeApp.xcodeproj -scheme TVMazeApp \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
+Replace `iPhone 17 Pro` with any simulator listed by `xcrun simctl list devices available`.
+
 ## Tests
 
 - **Swift Testing:** `@Test` marks a test, `#expect` checks a result or an error, and `#require` stops a test early when something it needs is missing.
