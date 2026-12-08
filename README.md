@@ -47,7 +47,7 @@ The app follows MVVM (Model, View, ViewModel), which splits the code into three 
 - **Views** are what the user sees and taps (the Screens and Components in the diagram), and SwiftUI updates them when their data changes.
 - **The ViewModel** holds a screen's logic, like loading results or handling an error, so it can be tested without the UI.
 
-Screens that only save or list data use SwiftData directly (the MV pattern), since it refreshes them by itself. A screen that needs the API gets a ViewModel, so no screen calls the API itself; only pictures load directly, through the same `URLSession` and its cache.
+Screens that only save or list data use SwiftData directly (the MV pattern), since it refreshes them by itself. A screen that needs the API gets a ViewModel, so no screen calls the API itself.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
@@ -81,6 +81,22 @@ Each common alternative for a SwiftUI app solves a problem this app does not hav
 - **Clean Architecture** adds use-case layers between the screens and the data. Here there is one API and one local store, so the extra layers would only pass calls through.
 
 </details>
+
+### Workflow
+
+Opening a show, from launch to a saved favorite:
+
+1. **Launch.** The *App* (`TVMazeAppApp.swift`) starts the first *Screen*, creates the SwiftData *Local store* and sizes the cache of the *Session*.
+2. **Display.** The screen builds what you see from *Components*, e.g. a poster or a raised button.
+3. **Interaction.** Tapping a show in the search results opens its screen through a `NavigationLink`, and that screen asks its *ViewModel* to load, e.g. `ShowDetailViewModel.loadDetail`.
+4. **Loading.** The ViewModel asks the *Service*, which sends the request through the Session to the *Web API* and decodes the answer. When the network is down, the service falls back to the cached answer.
+5. **Mapping.** A *Transformer*, e.g. `ShowDetailTransformer`, turns the answer into the models the screen shows.
+6. **Saving.** Tapping the heart saves the show in the Local store straight from the screen (`FavoriteButton`), and `@Query` refreshes the favorites.
+
+Left out of the diagram:
+
+- **Pictures.** `PosterView` loads them directly through the same `URLSession` and its cache, not through the Service.
+- **Favorites refresh.** The Favorites ViewModel brings saved shows up to date with the API.
 
 ### Presentation
 
