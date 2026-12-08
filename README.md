@@ -63,7 +63,7 @@ Screens that only save or list data use SwiftData directly (the MV pattern), sin
 <details>
 <summary><b>Built with</b></summary>
 
-| Role | Libraries |
+| Role | Name |
 | --- | --- |
 | Screens, Components | [NeumorphicSwiftUI](https://github.com/A-bv/NeumorphicSwiftUI) and [ParallaxKit](https://github.com/A-bv/ParallaxKit), both by the author |
 | Web API | the [TVmaze API](https://www.tvmaze.com/api), at `api.tvmaze.com` |
