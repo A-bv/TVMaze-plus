@@ -21,4 +21,19 @@ jobs:
             -project TVMazeApp.xcodeproj \
             -scheme TVMazeApp \
             -destination "id=$SIMULATOR_ID" \
+            -resultBundlePath TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO
+      - name: Name the failing tests
+        if: failure()
+        working-directory: TVMazeApp
+        run: |
+          echo "### Failing tests" >> "$GITHUB_STEP_SUMMARY"
+          xcrun xcresulttool get test-results summary --path TestResults.xcresult \
+            | jq -r '.testFailures[] | "- `\(.testName)`: \(.failureText)"' >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestResults
+          path: TVMazeApp/TestResults.xcresult
+          retention-days: 14
