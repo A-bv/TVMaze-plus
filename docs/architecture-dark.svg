@@ -53,7 +53,7 @@
   <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the colour of A's card</text>
   <path class="link dash c2" d="M318,98 L366,98" marker-end="url(#a-c2)"/><text class="lg" x="376" y="102">A sets up B when the app starts</text>
   <path class="card" d="M618,94 V103 A13,5 0 0 0 644,103 V94"/><ellipse class="store-top" cx="631" cy="94" rx="13" ry="5"/><text class="lg" x="654" y="102">keeps data</text>
-  <rect class="pill p-kb" x="16.0" y="114.5" width="43.4" height="16" rx="8"/><text class="k kb" x="23.0" y="126" textLength="29.4">FILE</text><text class="lg" x="67.4" y="126">the app's own code</text>
+  <rect class="pill p-kb" x="16.0" y="114.5" width="50.5" height="16" rx="8"/><text class="k kb" x="23.0" y="126" textLength="36.5">FILES</text><text class="lg" x="74.5" y="126">the app's own code</text>
   <rect class="pill p-kp" x="318.0" y="114.5" width="64.7" height="16" rx="8"/><text class="k kp" x="325.0" y="126" textLength="50.7">LIBRARY</text><text class="lg" x="390.7" y="126">imported code the app calls</text>
   <rect class="pill p-kp" x="618.0" y="114.5" width="78.9" height="16" rx="8"/><text class="k kp" x="625.0" y="126" textLength="64.9">FRAMEWORK</text><text class="lg" x="704.9" y="126">imported code that calls the app</text>
   <rect class="pill p-ko" x="16.0" y="138.5" width="71.8" height="16" rx="8"/><text class="k ko" x="23.0" y="150" textLength="57.8">LANGUAGE</text><text class="lg" x="95.8" y="150">the language of the code</text>
@@ -82,7 +82,7 @@
   <text class="nm" x="124" y="240">App</text>
   <rect class="go" x="368" y="226" width="54" height="18" rx="9"/><text class="go-t" x="395" y="238.8" text-anchor="middle" textLength="36">START</text>
   <text class="ds" x="124" y="260">Starts the app, its local store and its cache.</text>
-  <rect class="pill p-kb" x="124" y="269.5" width="43.4" height="16" rx="8"/><text class="k kb" x="131" y="281" textLength="29.4">FILE</text><text class="tn" x="175.4" y="281">App/NameApp.swift</text>
+  <rect class="pill p-kb" x="124" y="269.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="281" textLength="36.5">FILES</text><text class="tn" x="182.5" y="281">App/NameApp.swift</text>
   <rect class="card" x="108" y="378" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c3" x="108" y="381" width="4" height="90" rx="2"/>
   <text class="nm" x="124" y="400">Screens</text>
@@ -119,11 +119,11 @@
   <text class="nm" x="584" y="828">Session</text>
   <text class="ds" x="584" y="848">Sends requests and caches the answers.</text>
   <rect class="pill p-kp" x="584" y="857.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="869" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="869">URLSession, URLCache</text>
-  <rect class="pill p-kb" x="584" y="877.5" width="43.4" height="16" rx="8"/><text class="k kb" x="591" y="889" textLength="29.4">FILE</text><text class="tn" x="635.4" y="889">Networking/DataSession.swift</text>
+  <rect class="pill p-kb" x="584" y="877.5" width="50.5" height="16" rx="8"/><text class="k kb" x="591" y="889" textLength="36.5">FILES</text><text class="tn" x="642.5" y="889">Networking/NameSession.swift</text>
   <rect class="card" x="568" y="986" width="324" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="584" y="1008">Web API</text>
   <text class="ds" x="584" y="1028">Provides the data, as JSON over HTTPS.</text>
-  <rect class="pill p-kn" x="584" y="1037.5" width="71.8" height="16" rx="8"/><text class="k kn" x="591" y="1049" textLength="57.8">EXTERNAL</text><text class="tn" x="663.8" y="1049">api.tvmaze.com</text>
+  <rect class="pill p-kn" x="584" y="1037.5" width="71.8" height="16" rx="8"/><text class="k kn" x="591" y="1049" textLength="57.8">EXTERNAL</text><text class="tn" x="663.8" y="1049">remote server</text>
   <path class="link dash c2" d="M383.4,294.0 L383.4,314.0 M383.4,334.0 L383.4,378.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="383.4" cy="294.0" r="3.2"/>
   <path class="link dash c2" d="M432.0,256.0 L471.0,256.0 M529.0,256.0 L568.0,256.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="256.0" r="3.2"/>
   <path class="link dash c2" d="M432.0,275.0 C540.8,275.0 540.8,350.9 540.8,426.8 M540.8,446.8 C540.8,648.0 540.8,849.2 568.0,849.2" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="275.0" r="3.2"/>
@@ -158,5 +158,5 @@
   <rect class="card" x="613.3" y="1146" width="282.7" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="629.3" y="1168">Xcode</text>
   <text class="ds" x="629.3" y="1188">Builds, runs and tests the app.</text>
-  <rect class="pill p-kg" x="629.3" y="1197.5" width="43.4" height="16" rx="8"/><text class="k kg" x="636.3" y="1209" textLength="29.4">TOOL</text><text class="tn" x="680.7" y="1209">Xcode 26.5, iOS 26.5 SDK</text>
+  <rect class="pill p-kg" x="629.3" y="1197.5" width="43.4" height="16" rx="8"/><text class="k kg" x="636.3" y="1209" textLength="29.4">TOOL</text><text class="tn" x="680.7" y="1209">Xcode</text>
 </svg>
