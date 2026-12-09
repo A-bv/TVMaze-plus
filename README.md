@@ -43,9 +43,11 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 
 The app follows MVVM (Model, View, ViewModel), which splits the code into three roles:
 
-- **Models** are plain data, with one kind per layer (networking, domain, persistence) and a conversion between them. For example, Transformers turn networking models into domain models, and `SavedShowModel` converts itself to and from a domain model.
+- **Models** are plain data, with one kind per layer (networking, domain, persistence) and a conversion between them.
+  - e.g. a Transformer turns a networking model into a domain model.
 - **Views** are what the user sees and taps (the Screens and the Design system in the diagram), and SwiftUI updates them when their data changes.
-- **The ViewModel** holds a screen's logic, like loading results or handling an error, so it can be tested without the UI.
+- **The ViewModel** holds a screen's logic, so it can be tested without the UI.
+  - e.g. loading results, handling an error.
 
 Screens that only save or list data use SwiftData directly (the MV pattern), since it refreshes them by itself. A screen that needs the API gets a ViewModel, so no screen calls the API itself.
 
@@ -108,7 +110,8 @@ Each common alternative for a SwiftUI app solves a problem this app does not hav
 - **Observation (iOS 17):** `@Observable` lets the view follow the ViewModel's changes with no extra code, replacing the older `ObservableObject`.
 - **Concurrency (Xcode 26):** with `MainActor` default isolation, code runs on the main thread unless marked otherwise, so ViewModels need no `@MainActor` and the app passes Swift 6's strict concurrency checks.
 - **Loading and errors:** the ViewModel tracks both, so the screen shows a spinner while waiting and a message when something fails.
-- **Transformer:** turns raw API data into the models the screens use, like "2016 – 2025" for years or plain text for HTML summaries, so an API change stays out of the screens. Dates stay dates until shown, so they appear in the user's language.
+- **Transformer:** turns raw API data into the models the screens use, so an API change stays out of the screens.
+  - e.g. an HTML summary becomes plain text.
 - **Dependency injection:** the service goes through a protocol and comes from the SwiftUI environment, and each screen passes it to its ViewModel, so tests can give a fake one.
 
 ### Networking
@@ -117,7 +120,7 @@ Each common alternative for a SwiftUI app solves a problem this app does not hav
 - **`Decodable`:** decodes only the fields the app uses, with optional ones for what the API sometimes leaves out, so a missing or changed field doesn't break a screen.
 - **Typed errors:** a bad URL, a bad status and bad JSON each have their own error case, so they're clear and easy to test.
 - **Offline cache:** `URLCache` keeps answers and pictures, and the service falls back to them when the network is down, so screens already seen still open.
-- **Pictures:** `PosterView` loads them through the same `URLSession` and its cache, without the Service.
+- **Pictures:** the screens load them through the same Session and its cache, without the Service.
 - **DataSession:** a protocol over `URLSession`, so tests give the service a fake session and run without internet.
 
 ### Persistence
