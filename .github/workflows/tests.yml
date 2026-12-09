@@ -30,8 +30,9 @@ jobs:
         working-directory: TVMazeApp
         run: |
           echo "### Failing tests" >> "$GITHUB_STEP_SUMMARY"
-          xcrun xcresulttool get test-results summary --path TestResults.xcresult \
-            | jq -r '.testFailures[] | "- `\(.testName)`: \(.failureText)"' >> "$GITHUB_STEP_SUMMARY"
+          xcrun xcresulttool get test-results summary --path TestResults.xcresult > summary.json
+          jq -r '.testFailures[] | "- `\(.testName)`: \(.failureText)"' summary.json >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.testFailures[] | "::error title=\(.testName)::\(.failureText | gsub("%"; "%25") | gsub("\r"; "%0D") | gsub("\n"; "%0A"))"' summary.json
       - name: Keep the test results
         if: failure()
         uses: actions/upload-artifact@v4
