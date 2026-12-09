@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1268" width="920" height="1268" role="img" aria-labelledby="title desc">
   <title id="title">TVMaze-plus architecture</title>
-  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. App starts Screens and the Local store, and sizes the cache the Session uses. Screens use Components, the ViewModel and the Local store. The ViewModel uses the Transformer and the Service. The Service uses the Session. The Session uses the Web API.</desc>
+  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. App starts Screens and the Local store, and sizes the cache the Session uses. Screens use the Design system, the ViewModel and the Local store. The ViewModel uses the Transformer and the Service. The Service uses the Session. The Session uses the Web API.</desc>
   <style>
     .bg { fill: #ffffff; }
     .band { fill: #f3f5f8; }
@@ -47,7 +47,7 @@
     .link.c0 { stroke: #39c5cf; } .h-c0 { fill: #39c5cf; } .t-c0 { fill: #39c5cf; } .link.c2 { stroke: #b8c34a; } .h-c2 { fill: #b8c34a; } .t-c2 { fill: #b8c34a; } .link.c3 { stroke: #f778ba; } .h-c3 { fill: #f778ba; } .t-c3 { fill: #f778ba; } .link.c5 { stroke: #a3b1c6; } .h-c5 { fill: #a3b1c6; } .t-c5 { fill: #a3b1c6; } .link.c6 { stroke: #b1a9ff; } .h-c6 { fill: #b1a9ff; } .t-c6 { fill: #b1a9ff; }
   </style>
   <defs><marker id="a-c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c5" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c6" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
-  <rect class="bg" x="0" y="0" width="920" height="1268" rx="14"/>
+  <rect class="bg" x="0" y="0" width="920" height="1268"/>
   <text class="hl" x="16" y="38">TVMaze-plus · MVVM architecture</text>
   <text class="story" x="16" y="62">Each screen sends what the user does to its ViewModel, which asks the Service for data and turns it into display models.</text>
   <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the colour of A's card</text>
@@ -90,8 +90,8 @@
   <rect class="pill p-kb" x="124" y="429.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="441" textLength="36.5">FILES</text><text class="tn" x="182.5" y="441">Features/*/NameView.swift</text>
   <rect class="pill p-kp" x="124" y="449.5" width="78.9" height="16" rx="8"/><text class="k kp" x="131" y="461" textLength="64.9">FRAMEWORK</text><text class="tn" x="210.9" y="461">SwiftUI, NavigationStack</text>
   <rect class="card" x="108" y="522" width="324" height="96" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="124" y="544">Components</text>
-  <text class="ds" x="124" y="564">Styles and pieces that several screens reuse.</text>
+  <text class="nm" x="124" y="544">Design system</text>
+  <text class="ds" x="124" y="564">Provides the styles and pieces that screens reuse.</text>
   <rect class="pill p-kb" x="124" y="573.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="585" textLength="36.5">FILES</text><text class="tn" x="182.5" y="585">Shared/*/Name.swift</text>
   <rect class="pill p-kp" x="124" y="593.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="605" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="605">design kits</text>
   <rect class="card" x="108" y="702" width="324" height="96" rx="10" filter="url(#sh)"/>

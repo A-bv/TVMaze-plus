@@ -44,7 +44,7 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 The app follows MVVM (Model, View, ViewModel), which splits the code into three roles:
 
 - **Models** are plain data, with one kind per layer (networking, domain, persistence) and a conversion between them. For example, Transformers turn networking models into domain models, and `SavedShowModel` converts itself to and from a domain model.
-- **Views** are what the user sees and taps (the Screens and Components in the diagram), and SwiftUI updates them when their data changes.
+- **Views** are what the user sees and taps (the Screens and the Design system in the diagram), and SwiftUI updates them when their data changes.
 - **The ViewModel** holds a screen's logic, like loading results or handling an error, so it can be tested without the UI.
 
 Screens that only save or list data use SwiftData directly (the MV pattern), since it refreshes them by itself. A screen that needs the API gets a ViewModel, so no screen calls the API itself.
@@ -53,7 +53,7 @@ Screens that only save or list data use SwiftData directly (the MV pattern), sin
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: when the app starts, the App starts the Screens, creates the Local store and sizes the Session's cache. Screens reuse Components, read and save in the Local store, and send actions to their ViewModel. The ViewModel maps data with the Transformer and asks the Service for data, which sends requests through the Session to the Web API over HTTPS.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: when the app starts, the App starts the Screens, creates the Local store and sizes the Session's cache. Screens reuse the Design system, read and save in the Local store, and send actions to their ViewModel. The ViewModel maps data with the Transformer and asks the Service for data, which sends requests through the Session to the Web API over HTTPS.">
     </picture>
   </a>
   <br>
@@ -65,7 +65,7 @@ Screens that only save or list data use SwiftData directly (the MV pattern), sin
 
 | Role | Kind | Name |
 | --- | --- | --- |
-| Components | `LIBRARY` | [NeumorphicSwiftUI](https://github.com/A-bv/NeumorphicSwiftUI) and [ParallaxKit](https://github.com/A-bv/ParallaxKit), both by the author |
+| Design system | `LIBRARY` | [NeumorphicSwiftUI](https://github.com/A-bv/NeumorphicSwiftUI) and [ParallaxKit](https://github.com/A-bv/ParallaxKit), both by the author |
 | Web API | `EXTERNAL` | the [TVmaze API](https://www.tvmaze.com/api), at `api.tvmaze.com` |
 
 </details>
@@ -84,19 +84,17 @@ Each common alternative for a SwiftUI app solves a problem this app does not hav
 
 ### Workflow
 
-Opening a show, from launch to a saved favorite:
-
-1. **Launch.** The *App* (`TVMazeAppApp.swift`) starts the first *Screen*, creates the SwiftData *Local store* and sizes the cache of the *Session*.
-2. **Display.** The screen builds what you see from *Components*, e.g. a poster or a raised button.
-3. **Interaction.** Tapping a show in the search results opens its screen through a `NavigationLink`, and that screen asks its *ViewModel* to load, e.g. `ShowDetailViewModel.loadDetail`.
-4. **Loading.** The ViewModel asks the *Service*, which sends the request through the Session to the *Web API* and decodes the answer. When the network is down, the service falls back to the cached answer.
-5. **Mapping.** A *Transformer*, e.g. `ShowDetailTransformer`, turns the answer into the models the screen shows.
-6. **Saving.** Tapping the heart saves the show in the Local store straight from the screen (`FavoriteButton`), and `@Query` refreshes the favorites.
-
-Left out of the diagram:
-
-- **Pictures.** `PosterView` loads them directly through the same `URLSession` and its cache, not through the Service.
-- **Favorites refresh.** The Favorites ViewModel brings saved shows up to date with the API.
+1. **Launch.** The *App* opens the first *Screen*, creates the *Local store* and sets the size of the *Session*'s cache.
+2. **Display.** The screen builds what you see with the styles and pieces of the *Design system*.
+   - e.g. a poster, a raised button.
+3. **Action.** When you open a show, its screen asks its *ViewModel* to load it.
+   - e.g. `ShowDetailViewModel.loadDetail`.
+4. **Data.** The ViewModel asks the *Service*, which sends the request through the Session to the *Web API*. A *Transformer* shapes the answer for the screen.
+   - e.g. `ShowDetailTransformer`.
+5. **Saving.** When you tap the heart, the screen saves the show in the Local store.
+   - e.g. `FavoriteButton`.
+6. **Next screen.** Tapping a show opens its screen, and the flow starts again at step 2.
+   - e.g. a `NavigationLink` in the search results.
 
 ### Presentation
 
@@ -119,6 +117,7 @@ Left out of the diagram:
 - **`Decodable`:** decodes only the fields the app uses, with optional ones for what the API sometimes leaves out, so a missing or changed field doesn't break a screen.
 - **Typed errors:** a bad URL, a bad status and bad JSON each have their own error case, so they're clear and easy to test.
 - **Offline cache:** `URLCache` keeps answers and pictures, and the service falls back to them when the network is down, so screens already seen still open.
+- **Pictures:** `PosterView` loads them through the same `URLSession` and its cache, without the Service.
 - **DataSession:** a protocol over `URLSession`, so tests give the service a fake session and run without internet.
 
 ### Persistence
