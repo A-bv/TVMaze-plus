@@ -41,15 +41,15 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 
 ## Architecture
 
-The app follows MVVM (Model, View, ViewModel), which splits the code into three roles:
+The app follows MVVM (Model, View, ViewModel). The code has three roles:
 
-- **Models** are plain data, with one kind per layer (networking, domain, persistence) and a conversion between them.
+- **Models** are plain data. Each layer (networking, domain, persistence) has its own kind.
   - e.g. a Transformer turns a networking model into a domain model.
-- **Views** are what the user sees and taps (the Screens and the Design system in the diagram), and SwiftUI updates them when their data changes.
-- **The ViewModel** holds a screen's logic, so it can be tested without the UI.
+- **Views** are the screens (the Screens and the Design system in the diagram). SwiftUI updates them when their data changes.
+- **The ViewModel** holds a screen's logic, so tests run it without the UI.
   - e.g. loading results, handling an error.
 
-Screens that only save or list data use SwiftData directly (the MV pattern), since it refreshes them by itself. A screen that needs the API gets a ViewModel, so no screen calls the API itself.
+Screens that only save or list data use SwiftData directly (the MV pattern). Screens that need the API have a ViewModel.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
@@ -75,19 +75,19 @@ Screens that only save or list data use SwiftData directly (the MV pattern), sin
 <details>
 <summary><b>Architecture alternatives</b></summary>
 
-Each common alternative for a SwiftUI app solves a problem this app does not have:
+Why not another architecture:
 
-- **MVC** puts the logic in view controllers. Here SwiftUI has no view controllers, and logic kept in views could not be tested without the UI.
-- **TCA** (The Composable Architecture) sends every change through one store and its reducers. Here each screen's state stays local, so a shared store would add code without solving anything.
-- **VIPER** splits each screen into five parts. Here the screens are small, so most parts would hold only a few lines.
-- **Clean Architecture** adds use-case layers between the screens and the data. Here there is one API and one local store, so the extra layers would only pass calls through.
+- **MVC** puts the logic in view controllers. SwiftUI has none, and logic in views cannot be tested without the UI.
+- **TCA** (The Composable Architecture) sends every change through one store and its reducers. Here each screen's state stays local, so a shared store is not needed.
+- **VIPER** splits each screen into five parts. Here the screens are small, so most parts would be nearly empty.
+- **Clean Architecture** adds use-case layers between the screens and the data. Here there is one API and one local store, so these layers would only pass calls through.
 
 </details>
 
 ### Workflow
 
 1. **Launch.** The *App* opens the first *Screen*, creates the *Local store* and sets the size of the *Session*'s cache.
-2. **Display.** The screen builds what you see with the styles and pieces of the *Design system*.
+2. **Display.** The screen uses the styles and pieces of the *Design system*.
    - e.g. a poster, a raised button.
 3. **Action.** When you open a show, its screen asks its *ViewModel* to load it.
    - e.g. `ShowDetailViewModel.loadDetail`.
@@ -100,34 +100,34 @@ Each common alternative for a SwiftUI app solves a problem this app does not hav
 
 ### Presentation
 
-- **Screen updates:** each view keeps its ViewModel in `@State`, so SwiftUI keeps the same one across redraws and updates only what changes.
-- **Navigation:** a `NavigationLink` inside a `NavigationStack` opens each screen, so no coordinator is needed, unlike in many UIKit apps.
-- **Soft Cinema design:** NeumorphicSwiftUI makes tappable controls look raised and selected ones pressed in, ParallaxKit makes pictures move on scroll, and SF Pro Rounded matches the soft surfaces, as in the [design prototype](docs/design-prototype.pdf).
+- **Screen updates:** each view keeps its ViewModel in `@State`, so SwiftUI keeps the same one across redraws.
+- **Navigation:** a `NavigationLink` inside a `NavigationStack` opens each screen, so the app needs no coordinator.
+- **Soft Cinema design:** NeumorphicSwiftUI makes controls look raised or pressed, ParallaxKit moves pictures on scroll, and the font is SF Pro Rounded, as in the [design prototype](docs/design-prototype.pdf).
 - **Accessibility:** VoiceOver labels describe every control, and text follows the user's chosen size.
 
 ### Logic
 
-- **Observation (iOS 17):** `@Observable` lets the view follow the ViewModel's changes with no extra code, replacing the older `ObservableObject`.
-- **Concurrency (Xcode 26):** with `MainActor` default isolation, code runs on the main thread unless marked otherwise, so ViewModels need no `@MainActor` and the app passes Swift 6's strict concurrency checks.
-- **Loading and errors:** the ViewModel tracks both, so the screen shows a spinner while waiting and a message when something fails.
+- **Observation (iOS 17):** `@Observable` makes the view update when the ViewModel changes. It replaces `ObservableObject`.
+- **Concurrency (Xcode 26):** code runs on the main thread by default (`MainActor` default isolation), so ViewModels need no `@MainActor` and the app passes Swift 6's strict concurrency checks.
+- **Loading and errors:** the ViewModel tracks both, so the screen shows a spinner or an error message.
 - **Transformer:** turns raw API data into the models the screens use, so an API change stays out of the screens.
   - e.g. an HTML summary becomes plain text.
-- **Dependency injection:** the service goes through a protocol and comes from the SwiftUI environment, and each screen passes it to its ViewModel, so tests can give a fake one.
+- **Dependency injection:** the Service sits behind a protocol and comes from the SwiftUI environment, so tests give a fake one.
 
 ### Networking
 
 - **`async/await`:** the app waits for the API without freezing the screen.
-- **`Decodable`:** decodes only the fields the app uses, with optional ones for what the API sometimes leaves out, so a missing or changed field doesn't break a screen.
-- **Typed errors:** a bad URL, a bad status and bad JSON each have their own error case, so they're clear and easy to test.
-- **Offline cache:** `URLCache` keeps answers and pictures, and the service falls back to them when the network is down, so screens already seen still open.
+- **`Decodable`:** decodes only the fields the app uses, and the ones the API sometimes omits are optional, so a missing field does not break a screen.
+- **Typed errors:** a bad URL, a bad status and bad JSON each have their own error case, so tests check each one.
+- **Offline cache:** `URLCache` keeps answers and pictures, so screens already seen open offline.
 - **Pictures:** the screens load them through the same Session and its cache, without the Service.
 - **DataSession:** a protocol over `URLSession`, so tests give the service a fake session and run without internet.
 
 ### Persistence
 
-- **SwiftData (iOS 17):** a single `@Model` class saves the favorites on the device, with less setup than Core Data.
-- **Reads:** `@Query` loads the favorites and refreshes the view when one changes, and each heart filters on its own show with `#Predicate`.
-- **Writes:** views save and delete favorites through the model context they get from `@Environment`, and the Favorites ViewModel brings saved shows up to date with the API.
+- **SwiftData (iOS 17):** one `@Model` class saves the favorites on the device.
+- **Reads:** `@Query` loads the favorites and refreshes the view when one changes.
+- **Writes:** views save and delete favorites through the model context. The Favorites ViewModel updates saved shows from the API.
 
 ## Build & run
 
