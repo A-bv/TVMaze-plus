@@ -10,6 +10,10 @@ import SwiftUI
 
 @main
 struct TestHostApp: App {
+    init() {
+        UIView.setAnimationsEnabled(false)
+    }
+
     var body: some Scene {
         WindowGroup {
             MainTabView()
