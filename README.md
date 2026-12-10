@@ -55,7 +55,7 @@ Screens that only save or list data use SwiftData directly (the MV pattern). Scr
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: when the app starts, the App starts the Screens, creates the Local store and sizes the Session's cache. Screens reuse the Design system, read and save in the Local store, and send actions to their ViewModel. The ViewModel maps data with the Transformer and asks the Service for data, which sends requests through the Session to the Web API over HTTPS.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: when the app starts, the App starts the Screens, creates the Local store and sizes the Session's cache. Screens reuse the Design system, read and save in the Local store, and send actions to their ViewModel. The Design system loads pictures through the Session. The ViewModel maps data with the Transformer and asks the Service for data, which sends requests through the Session to the Web API over HTTPS.">
     </picture>
   </a>
   <br>
@@ -103,7 +103,7 @@ Why not another architecture:
 - **Screen updates:** each view keeps its ViewModel in `@State`, so SwiftUI keeps the same one across redraws.
 - **Navigation:** a `NavigationLink` inside a `NavigationStack` opens each screen, so the app needs no coordinator.
 - **Soft Cinema design:** NeumorphicSwiftUI makes controls look raised or pressed, ParallaxKit moves pictures on scroll, and the font is SF Pro Rounded, as in the [design prototype](docs/design-prototype.pdf).
-- **Accessibility:** VoiceOver labels describe every control, and text follows the user's chosen size.
+- **Accessibility:** icon buttons have VoiceOver labels, and text follows the user's chosen size.
 
 ### Logic
 
@@ -119,8 +119,8 @@ Why not another architecture:
 - **`async/await`:** the app waits for the API without freezing the screen.
 - **`Decodable`:** decodes only the fields the app uses, and the ones the API sometimes omits are optional, so a missing field does not break a screen.
 - **Typed errors:** a bad URL, a bad status and bad JSON each have their own error case, so tests check each one.
-- **Offline cache:** `URLCache` keeps answers and pictures, so screens already seen open offline.
-- **Pictures:** the screens load them through the same Session and its cache, without the Service.
+- **Offline cache:** when a request fails, the Service reads the answer from `URLCache`, so screens already seen open offline.
+- **Pictures:** `PosterView` in the Design system loads them through the Session and its cache, without the Service.
 - **DataSession:** a protocol over `URLSession`, so tests give the service a fake session and run without internet.
 
 ### Persistence

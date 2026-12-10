@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1268" width="920" height="1268" role="img" aria-labelledby="title desc">
   <title id="title">TVMaze-plus architecture</title>
-  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. App starts Screens and the Local store, and sizes the cache the Session uses. Screens use the Design system, the ViewModel and the Local store. The ViewModel uses the Transformer and the Service. The Service uses the Session. The Session uses the Web API.</desc>
+  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. App starts Screens and the Local store, and sizes the cache the Session uses. Screens use the Design system, the ViewModel and the Local store. The Design system uses the Session. The ViewModel uses the Transformer and the Service. The Service uses the Session. The Session uses the Web API.</desc>
   <style>
     .bg { fill: #ffffff; }
     .band { fill: #f3f5f8; }
@@ -26,9 +26,9 @@
     .lbl { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .lbl-bg { fill: #ffffff; }
     .store-top { fill: #f6f8fa; stroke: #dfe3e8; stroke-width: 1; }
-    .link.c0 { stroke: #0b7f86; } .h-c0 { fill: #0b7f86; } .t-c0 { fill: #0b7f86; } .link.c2 { stroke: #6b7a0f; } .h-c2 { fill: #6b7a0f; } .t-c2 { fill: #6b7a0f; } .link.c3 { stroke: #c2359b; } .h-c3 { fill: #c2359b; } .t-c3 { fill: #c2359b; } .link.c5 { stroke: #4a5568; } .h-c5 { fill: #4a5568; } .t-c5 { fill: #4a5568; } .link.c6 { stroke: #5746af; } .h-c6 { fill: #5746af; } .t-c6 { fill: #5746af; }
+    .link.c0 { stroke: #0b7f86; } .h-c0 { fill: #0b7f86; } .t-c0 { fill: #0b7f86; } .link.c1 { stroke: #b3243b; } .h-c1 { fill: #b3243b; } .t-c1 { fill: #b3243b; } .link.c2 { stroke: #6b7a0f; } .h-c2 { fill: #6b7a0f; } .t-c2 { fill: #6b7a0f; } .link.c3 { stroke: #c2359b; } .h-c3 { fill: #c2359b; } .t-c3 { fill: #c2359b; } .link.c5 { stroke: #4a5568; } .h-c5 { fill: #4a5568; } .t-c5 { fill: #4a5568; } .link.c6 { stroke: #5746af; } .h-c6 { fill: #5746af; } .t-c6 { fill: #5746af; }
   </style>
-  <defs><marker id="a-c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c5" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c6" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
+  <defs><marker id="a-c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c5" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c6" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
   <rect class="bg" x="0" y="0" width="920" height="1268"/>
   <text class="hl" x="16" y="38">TVMaze-plus · MVVM architecture</text>
   <text class="story" x="16" y="62">Each screen sends what the user does to its ViewModel, which asks the Service for data and turns it into display models.</text>
@@ -72,6 +72,7 @@
   <rect class="pill p-kb" x="124" y="429.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="441" textLength="36.5">FILES</text><text class="tn" x="182.5" y="441">Features/*/NameView.swift</text>
   <rect class="pill p-kp" x="124" y="449.5" width="78.9" height="16" rx="8"/><text class="k kp" x="131" y="461" textLength="64.9">FRAMEWORK</text><text class="tn" x="210.9" y="461">SwiftUI, NavigationStack</text>
   <rect class="card" x="108" y="522" width="324" height="96" rx="10" filter="url(#sh)"/>
+  <rect class="h-c1" x="108" y="525" width="4" height="90" rx="2"/>
   <text class="nm" x="124" y="544">Design system</text>
   <text class="ds" x="124" y="564">Provides the styles and pieces that screens reuse.</text>
   <rect class="pill p-kb" x="124" y="573.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="585" textLength="36.5">FILES</text><text class="tn" x="182.5" y="585">Shared/*/Name.swift</text>
@@ -109,24 +110,26 @@
   <rect class="pill p-kn" x="584" y="1057.5" width="71.8" height="16" rx="8"/><text class="k kn" x="591" y="1069" textLength="57.8">EXTERNAL</text><text class="tn" x="663.8" y="1069">remote server</text>
   <path class="link dash c2" d="M383.4,294.0 L383.4,314.0 M383.4,334.0 L383.4,378.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="383.4" cy="294.0" r="3.2"/>
   <path class="link dash c2" d="M432.0,256.0 L471.0,256.0 M529.0,256.0 L568.0,256.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="256.0" r="3.2"/>
-  <path class="link dash c2" d="M432.0,275.0 C540.8,275.0 540.8,353.7 540.8,432.4 M540.8,452.4 C540.8,660.8 540.8,869.2 568.0,869.2" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="275.0" r="3.2"/>
+  <path class="link dash c2" d="M432.0,275.0 C445.6,275.0 445.6,453.9 445.6,632.8 M445.6,652.8 C445.6,761.0 445.6,869.2 568.0,869.2" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="275.0" r="3.2"/>
   <path class="link c3" d="M270.0,474.0 L270.0,488.0 M270.0,508.0 L270.0,522.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="270.0" cy="474.0" r="3.2"/>
-  <path class="link c3" d="M432.0,406.8 C484.2,406.8 484.2,394.1 484.2,381.4 M484.2,361.4 C484.2,321.2 484.2,281.0 568.0,281.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="432.0" cy="406.8" r="3.2"/>
+  <path class="link c3" d="M432.0,406.8 C500.0,406.8 500.0,380.4 500.0,353.9 M500.0,333.9 C500.0,307.4 500.0,281.0 568.0,281.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="432.0" cy="406.8" r="3.2"/>
   <path class="link c3" d="M108.0,426.0 C40.0,426.0 57.0,502.0 57.0,578.0 M57.0,598.0 C57.0,674.0 40.0,750.0 108.0,750.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="108.0" cy="426.0" r="3.2"/>
   <path class="link c6" d="M270.0,798.0 L270.0,812.0 M270.0,832.0 L270.0,846.0" marker-end="url(#a-c6)"/><circle class="start h-c6" cx="270.0" cy="798.0" r="3.2"/>
-  <path class="link c6" d="M432.0,750.0 L447.8,750.0 M535.8,750.0 L568.0,750.0" marker-end="url(#a-c6)"/><circle class="start h-c6" cx="432.0" cy="750.0" r="3.2"/>
+  <path class="link c6" d="M432.0,750.0 L456.0,750.0 M544.0,750.0 L568.0,750.0" marker-end="url(#a-c6)"/><circle class="start h-c6" cx="432.0" cy="750.0" r="3.2"/>
   <path class="link c0" d="M730.0,778.0 L730.0,792.0 M730.0,812.0 L730.0,826.0" marker-end="url(#a-c0)"/><circle class="start h-c0" cx="730.0" cy="778.0" r="3.2"/>
   <path class="link c5" d="M843.4,922.0 L843.4,942.0 M843.4,962.0 L843.4,1006.0" marker-end="url(#a-c5)"/><circle class="start h-c5" cx="843.4" cy="922.0" r="3.2"/>
+  <path class="link c1" d="M432.0,570.0 C554.4,570.0 554.4,596.4 554.4,622.7 M554.4,642.7 C554.4,770.4 554.4,898.0 568.0,898.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="432.0" cy="570.0" r="3.2"/>
   <text class="lbl t-c2" x="383.4" y="327.6" text-anchor="middle">starts</text>
   <rect class="lbl-bg" x="471.0" y="247.0" width="58.0" height="18"/><text class="lbl t-c2" x="500.0" y="259.6" text-anchor="middle">creates</text>
-  <rect class="lbl-bg" x="493.8" y="432.4" width="94.0" height="20.0"/><text class="lbl t-c2" x="540.8" y="446.0" text-anchor="middle">sizes the cache</text>
+  <rect class="lbl-bg" x="398.6" y="632.8" width="94.0" height="20.0"/><text class="lbl t-c2" x="445.6" y="646.4" text-anchor="middle">sizes the cache</text>
   <text class="lbl t-c3" x="270.0" y="501.6" text-anchor="middle">reuse</text>
-  <rect class="lbl-bg" x="443.2" y="361.4" width="82.0" height="20.0"/><text class="lbl t-c3" x="484.2" y="375.0" text-anchor="middle">read and save</text>
+  <rect class="lbl-bg" x="459.0" y="333.9" width="82.0" height="20.0"/><text class="lbl t-c3" x="500.0" y="347.5" text-anchor="middle">read and save</text>
   <rect class="lbl-bg" x="17.5" y="578.0" width="79.0" height="20.0"/><text class="lbl t-c3" x="57.0" y="591.6" text-anchor="middle">send actions</text>
   <text class="lbl t-c6" x="270.0" y="825.6" text-anchor="middle">maps data</text>
-  <rect class="lbl-bg" x="447.8" y="741.0" width="88.0" height="18"/><text class="lbl t-c6" x="491.8" y="753.6" text-anchor="middle">asks for data</text>
+  <rect class="lbl-bg" x="456.0" y="741.0" width="88.0" height="18"/><text class="lbl t-c6" x="500.0" y="753.6" text-anchor="middle">asks for data</text>
   <text class="lbl t-c0" x="730.0" y="805.6" text-anchor="middle">sends requests</text>
   <text class="lbl t-c5" x="843.4" y="955.6" text-anchor="middle">HTTPS</text>
+  <rect class="lbl-bg" x="508.9" y="622.7" width="91.0" height="20.0"/><text class="lbl t-c1" x="554.4" y="636.3" text-anchor="middle">loads pictures</text>
   <rect class="band" x="16" y="1132" width="888" height="120" rx="14"/>
   <text class="layer" x="32" y="1154">PLATFORM</text>
   <text class="sub" x="125.6" y="1154">what everything above is written in and runs on</text>
