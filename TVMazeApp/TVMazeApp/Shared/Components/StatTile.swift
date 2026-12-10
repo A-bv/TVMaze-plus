@@ -14,6 +14,7 @@ struct StatTile: View {
         static let horizontalPadding: CGFloat = 10
         static let cornerRadius: CGFloat = 18
         static let minimumScaleFactor: CGFloat = 0.6
+        static let lineLimit = 2
     }
 
     let title: String
@@ -32,10 +33,10 @@ struct StatTile: View {
                 }
                 Text(value)
                     .font(.title3.weight(.bold))
-                    .lineLimit(1)
+                    .lineLimit(Constants.lineLimit)
                     .minimumScaleFactor(Constants.minimumScaleFactor)
             }
-            .frame(height: valueHeight)
+            .frame(minHeight: valueHeight)
             Text(title)
                 .font(.caption)
                 .foregroundStyle(.secondaryText)

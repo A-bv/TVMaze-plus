@@ -10,6 +10,7 @@ import SwiftUI
 
 struct ScheduleRow: View {
     private enum Constants {
+        static let lineLimit = 2
         static let posterWidth: CGFloat = 48
         static let posterHeight: CGFloat = 68
         static let posterCornerRadius: CGFloat = 10
@@ -28,11 +29,11 @@ struct ScheduleRow: View {
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
                 Text(entry.show.name)
                     .font(.headline)
-                    .lineLimit(1)
+                    .lineLimit(Constants.lineLimit)
                 Text(verbatim: entry.episode.label)
                     .font(.subheadline)
                     .foregroundStyle(.secondaryText)
-                    .lineLimit(1)
+                    .lineLimit(Constants.lineLimit)
                 if let channel = entry.show.channel {
                     Text(channel)
                         .font(.caption.weight(.semibold))

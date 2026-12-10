@@ -24,6 +24,8 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
     let caption: (Item) -> String
     @ViewBuilder let destination: (Item) -> Destination
 
+    @ScaledMetric(relativeTo: .headline) private var height = Constants.height
+
     var body: some View {
         ParallaxCarousel(items, style: Constants.style) { item in
             PosterView(url: show(item).largePosterURL)
@@ -52,7 +54,7 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
         }
-        .frame(height: Constants.height)
+        .frame(height: height)
         .padding(.horizontal, Constants.horizontalBleed)
     }
 }

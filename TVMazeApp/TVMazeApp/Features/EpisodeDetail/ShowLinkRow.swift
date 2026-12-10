@@ -10,6 +10,7 @@ import SwiftUI
 
 struct ShowLinkRow: View {
     private enum Constants {
+        static let lineLimit = 2
         static let title = String(localized: "See the show")
         static let icon = "chevron.forward"
         static let posterWidth: CGFloat = 40
@@ -38,7 +39,7 @@ struct ShowLinkRow: View {
                     Text(show.name)
                         .font(.headline)
                         .foregroundStyle(Color.primary)
-                        .lineLimit(1)
+                        .lineLimit(Constants.lineLimit)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: Constants.icon)

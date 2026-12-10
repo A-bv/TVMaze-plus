@@ -14,6 +14,7 @@ struct UpNextSection: View {
         static let height: CGFloat = 200
         static let horizontalBleed: CGFloat = -16
         static let textSpacing: CGFloat = 3
+        static let lineLimit = 2
         static let shadeOpacity = 0.85
         static let style = ParallaxCarouselStyle(cardWidthInset: 90, cornerRadius: 24, parallaxDistance: 50)
     }
@@ -21,6 +22,7 @@ struct UpNextSection: View {
     let upNext: [UpNextItemModel]
 
     @Environment(\.tvMazeService) private var service
+    @ScaledMetric(relativeTo: .title3) private var height = Constants.height
 
     var body: some View {
         DetailSection(title: Constants.title) {
@@ -35,7 +37,7 @@ struct UpNextSection: View {
                 .buttonStyle(.plain)
                 .accessibilityElement(children: .combine)
             }
-            .frame(height: Constants.height)
+            .frame(height: height)
             .padding(.horizontal, Constants.horizontalBleed)
         }
     }
@@ -50,7 +52,7 @@ struct UpNextSection: View {
                     .font(.title3.weight(.bold))
                 Text(verbatim: item.episode.label)
                     .font(.footnote.weight(.medium))
-                    .lineLimit(1)
+                    .lineLimit(Constants.lineLimit)
             }
             .foregroundStyle(.white)
         }

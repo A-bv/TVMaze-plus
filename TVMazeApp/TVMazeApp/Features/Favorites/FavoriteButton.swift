@@ -27,6 +27,8 @@ struct FavoriteButton: View {
         _favorites = Query(filter: SavedShowModel.matching(show))
     }
 
+    @ScaledMetric(relativeTo: .title3) private var buttonSize = Constants.buttonSize
+
     var body: some View {
         let saved = favorites.first
 
@@ -36,10 +38,9 @@ struct FavoriteButton: View {
             Image(systemName: saved == nil ? Constants.addIcon : Constants.removeIcon)
                 .font(.title3)
                 .foregroundStyle(.tint)
-                .frame(width: Constants.buttonSize, height: Constants.buttonSize)
+                .frame(width: buttonSize, height: buttonSize)
                 .contentShape(.rect)
         }
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityLabel(saved == nil ? Constants.addAccessibilityLabel : Constants.removeAccessibilityLabel)
     }
 }
