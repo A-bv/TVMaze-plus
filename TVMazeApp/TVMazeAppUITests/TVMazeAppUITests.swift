@@ -30,7 +30,7 @@ final class TVMazeAppUITests: XCTestCase {
         static let guestName = "Karen Aldridge"
         static let knownForTitle = "Known for"
         static let castTitle = "Cast"
-        static let screenAuditTypes = XCUIAccessibilityAuditType.all.subtracting([.contrast, .dynamicType, .textClipped])
+        static let screenAuditTypes = XCUIAccessibilityAuditType.all.subtracting([.dynamicType, .textClipped])
     }
 
     override func setUpWithError() throws {
@@ -137,8 +137,7 @@ final class TVMazeAppUITests: XCTestCase {
         try auditAboveTabBar(app)
 
         let guest = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", Constants.guestName)).firstMatch
-        XCTAssertTrue(guest.waitForExistence(timeout: Constants.timeout))
-        guest.tap()
+        tapWhenHittable(guest)
         XCTAssertTrue(app.staticTexts[Constants.knownForTitle].waitForExistence(timeout: Constants.timeout))
         try auditAboveTabBar(app)
 
@@ -163,6 +162,13 @@ final class TVMazeAppUITests: XCTestCase {
         openTab(Constants.favoritesTab, in: app)
         XCTAssertTrue(app.buttons[Constants.showName].waitForExistence(timeout: Constants.timeout))
         try auditAboveTabBar(app)
+    }
+
+    @MainActor
+    private func tapWhenHittable(_ element: XCUIElement) {
+        let hittable = expectation(for: NSPredicate(format: "isHittable == true"), evaluatedWith: element)
+        wait(for: [hittable], timeout: Constants.timeout)
+        element.tap()
     }
 
     @MainActor

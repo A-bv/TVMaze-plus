@@ -32,9 +32,10 @@ struct HeroNavigationBar: ViewModifier {
             .scrollEdgeEffectHidden(!isPastHeader, for: .top)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text(title)
-                        .font(.headline)
-                        .opacity(isPastHeader ? 1 : 0)
+                    if isPastHeader {
+                        Text(title)
+                            .font(.headline)
+                    }
                 }
             }
     }
