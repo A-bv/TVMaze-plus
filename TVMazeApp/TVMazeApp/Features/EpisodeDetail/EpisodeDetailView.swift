@@ -26,6 +26,7 @@ struct EpisodeDetailView: View {
     let fallbackImageURL: URL?
     let show: ShowItemModel?
 
+    @Environment(\.tvMazeService) private var service
     @State private var viewModel: EpisodeDetailViewModel
 
     init(episode: EpisodeItemModel, episodes: [EpisodeItemModel], showName: String, fallbackImageURL: URL?, service: TVMazeAPIService) {
@@ -111,10 +112,14 @@ struct EpisodeDetailView: View {
             }
         case .loaded(let guests):
             if !guests.cast.isEmpty {
-                CreditsCarousel(title: Constants.guestCastTitle, credits: guests.cast)
+                CreditsCarousel(title: Constants.guestCastTitle, credits: guests.cast) { person in
+                    PersonDetailView(person: person, service: service)
+                }
             }
             if !guests.crew.isEmpty {
-                CrewSection(crew: guests.crew)
+                CrewSection(crew: guests.crew) { person in
+                    PersonDetailView(person: person, service: service)
+                }
             }
         }
     }

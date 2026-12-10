@@ -7,16 +7,15 @@
 
 import SwiftUI
 
-struct CreditsCarousel: View {
+struct CreditsCarousel<Destination: View>: View {
     private enum Constants {
-        static let spacing: CGFloat = 14
-        static let shadowSpace: CGFloat = 10
+        static var spacing: CGFloat { 14 }
+        static var shadowSpace: CGFloat { 10 }
     }
 
     let title: String
     let credits: [CreditItemModel]
-
-    @Environment(\.tvMazeService) private var service
+    @ViewBuilder let destination: (PersonItemModel) -> Destination
 
     var body: some View {
         DetailSection(title: title) {
@@ -24,7 +23,7 @@ struct CreditsCarousel: View {
                 LazyHStack(alignment: .top, spacing: Constants.spacing) {
                     ForEach(credits) { credit in
                         NavigationLink {
-                            PersonDetailView(person: credit.person, service: service)
+                            destination(credit.person)
                         } label: {
                             PersonMedallion(credit: credit)
                         }

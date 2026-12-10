@@ -17,6 +17,7 @@ struct ShowDetailView: View {
 
     let show: ShowItemModel
 
+    @Environment(\.tvMazeService) private var service
     @State private var viewModel: ShowDetailViewModel
 
     init(show: ShowItemModel, service: TVMazeAPIService) {
@@ -66,13 +67,17 @@ struct ShowDetailView: View {
                     fallbackImageURL: show.largePosterURL)
             }
             if !detail.cast.isEmpty {
-                CreditsCarousel(title: Constants.castTitle, credits: detail.cast)
+                CreditsCarousel(title: Constants.castTitle, credits: detail.cast) { person in
+                    PersonDetailView(person: person, service: service)
+                }
             }
             if !detail.gallery.isEmpty {
                 GallerySection(gallery: detail.gallery)
             }
             if !detail.crew.isEmpty {
-                CrewSection(crew: detail.crew)
+                CrewSection(crew: detail.crew) { person in
+                    PersonDetailView(person: person, service: service)
+                }
             }
             if !detail.akas.isEmpty {
                 AkasSection(akas: detail.akas)

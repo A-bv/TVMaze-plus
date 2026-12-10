@@ -7,15 +7,15 @@
 
 import SwiftUI
 
-struct CrewSection: View {
+struct CrewSection<Destination: View>: View {
     private enum Constants {
-        static let title = String(localized: "Crew")
-        static let collapsedCount = 8
+        static var title: String { String(localized: "Crew") }
+        static var collapsedCount: Int { 8 }
     }
 
     let crew: [CreditItemModel]
+    @ViewBuilder let destination: (PersonItemModel) -> Destination
 
-    @Environment(\.tvMazeService) private var service
     @State private var isExpanded = false
 
     var body: some View {
@@ -23,7 +23,7 @@ struct CrewSection: View {
             VStack(spacing: 0) {
                 ForEach(isExpanded ? crew : Array(crew.prefix(Constants.collapsedCount))) { credit in
                     NavigationLink {
-                        PersonDetailView(person: credit.person, service: service)
+                        destination(credit.person)
                     } label: {
                         CreditRow(name: credit.person.name, role: credit.role)
                     }
