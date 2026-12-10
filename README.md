@@ -101,7 +101,7 @@ Why not another architecture:
 ### Presentation
 
 - **Screen updates:** each view keeps its ViewModel in `@State`, so SwiftUI keeps the same one across redraws.
-- **Navigation:** a `NavigationLink` inside a `NavigationStack` opens each screen, so the app needs no coordinator.
+- **Navigation:** a `NavigationLink` inside a `NavigationStack` opens each detail screen, so the app needs no coordinator.
 - **Soft Cinema design:** NeumorphicSwiftUI makes controls look raised or pressed, ParallaxKit moves pictures on scroll, and the font is SF Pro Rounded, as in the [design prototype](docs/design-prototype.pdf).
 - **Accessibility:** icon buttons have VoiceOver labels, and text follows the user's chosen size.
 
@@ -119,7 +119,7 @@ Why not another architecture:
 - **`async/await`:** the app waits for the API without freezing the screen.
 - **`Decodable`:** decodes only the fields the app uses, and the ones the API sometimes omits are optional, so a missing field does not break a screen.
 - **Typed errors:** a bad URL, a bad status and bad JSON each have their own error case, so tests check each one.
-- **Offline cache:** when a request fails, the Service reads the answer from `URLCache`, so screens already seen open offline.
+- **Offline cache:** when a request fails, the Service reads the answer from `URLCache`, so the data of screens already seen opens offline.
 - **Pictures:** `PosterView` in the Design system loads them through the Session and its cache, without the Service.
 - **DataSession:** a protocol over `URLSession`, so tests give the service a fake session and run without internet.
 
