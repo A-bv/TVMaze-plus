@@ -25,6 +25,12 @@ final class TVMazeAppUITests: XCTestCase {
         static let timeout: TimeInterval = 15
         static let longPressDuration: TimeInterval = 1.2
         static let appLocale = Locale(identifier: "en_US")
+        static let streamingShow = "Murdoch Mysteries"
+        static let guestCastTitle = "Guest cast"
+        static let guestName = "Karen Aldridge"
+        static let knownForTitle = "Known for"
+        static let castTitle = "Cast"
+        static let screenAuditTypes = XCUIAccessibilityAuditType.all.subtracting([.contrast, .dynamicType, .textClipped])
     }
 
     override func setUpWithError() throws {
@@ -109,6 +115,61 @@ final class TVMazeAppUITests: XCTestCase {
         let searchBar = app.searchFields.firstMatch.frame
         let floatingBarTop = searchBar.minY - searchBar.height * Constants.floatingBarBlurHeights
         try app.performAccessibilityAudit { issue in
+            guard let element = issue.element else { return false }
+            return element.frame.maxY > floatingBarTop
+        }
+    }
+
+    @MainActor
+    func testTonightHasNoAccessibilityIssues() throws {
+        let app = launchedApp()
+        XCTAssertTrue(app.staticTexts[Constants.tonightTitle].waitForExistence(timeout: Constants.timeout))
+        try auditAboveTabBar(app)
+    }
+
+    @MainActor
+    func testEpisodePersonAndShowScreensHaveNoAccessibilityIssues() throws {
+        let app = launchedApp()
+        let card = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", Constants.streamingShow)).firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: Constants.timeout))
+        card.tap()
+        XCTAssertTrue(app.staticTexts[Constants.guestCastTitle].waitForExistence(timeout: Constants.timeout))
+        try auditAboveTabBar(app)
+
+        let guest = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", Constants.guestName)).firstMatch
+        XCTAssertTrue(guest.waitForExistence(timeout: Constants.timeout))
+        guest.tap()
+        XCTAssertTrue(app.staticTexts[Constants.knownForTitle].waitForExistence(timeout: Constants.timeout))
+        try auditAboveTabBar(app)
+
+        app.navigationBars.buttons.firstMatch.tap()
+        let showLink = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", Constants.streamingShow)).firstMatch
+        XCTAssertTrue(showLink.waitForExistence(timeout: Constants.timeout))
+        showLink.tap()
+        XCTAssertTrue(app.staticTexts[Constants.castTitle].waitForExistence(timeout: Constants.timeout))
+        try auditAboveTabBar(app)
+    }
+
+    @MainActor
+    func testFavoritesHaveNoAccessibilityIssues() throws {
+        let app = launchedApp()
+        openTab(Constants.favoritesTab, in: app)
+        openTab(Constants.searchTab, in: app)
+        search(in: app)
+        let addButton = app.buttons[Constants.addLabel].firstMatch
+        XCTAssertTrue(addButton.waitForExistence(timeout: Constants.timeout))
+        addButton.tap()
+
+        openTab(Constants.favoritesTab, in: app)
+        XCTAssertTrue(app.buttons[Constants.showName].waitForExistence(timeout: Constants.timeout))
+        try auditAboveTabBar(app)
+    }
+
+    @MainActor
+    private func auditAboveTabBar(_ app: XCUIApplication) throws {
+        let tabBar = app.tabBars.firstMatch.frame
+        let floatingBarTop = tabBar.minY - tabBar.height * Constants.floatingBarBlurHeights
+        try app.performAccessibilityAudit(for: Constants.screenAuditTypes) { issue in
             guard let element = issue.element else { return false }
             return element.frame.maxY > floatingBarTop
         }
