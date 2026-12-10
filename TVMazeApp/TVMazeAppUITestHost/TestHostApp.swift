@@ -15,6 +15,7 @@ struct TestHostApp: App {
             MainTabView()
                 .softCinemaTheme()
                 .environment(\.tvMazeService, TVMazeAPIServiceImpl(session: FakeDataSession()))
+                .environment(\.dataSession, FakeDataSession())
         }
         .modelContainer(for: SavedShowModel.self, inMemory: true)
     }

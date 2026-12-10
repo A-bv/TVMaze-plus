@@ -15,6 +15,7 @@ struct PosterView: View {
     let url: URL?
     var placeholderIcon = Constants.placeholderIcon
 
+    @Environment(\.dataSession) private var session
     @State private var image: UIImage?
     @State private var loadedURL: URL?
     @State private var hasFailed = false
@@ -46,7 +47,7 @@ struct PosterView: View {
         hasFailed = false
 
         do {
-            let (data, _) = try await URLSession.shared.data(from: url)
+            let (data, _) = try await session.data(for: URLRequest(url: url))
             image = await UIImage(data: data)?.byPreparingForDisplay()
             loadedURL = url
             hasFailed = image == nil
