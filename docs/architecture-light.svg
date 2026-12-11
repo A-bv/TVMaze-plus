@@ -31,7 +31,7 @@
   <defs><marker id="a-c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c5" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c6" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
   <rect class="bg" x="0" y="0" width="920" height="1268"/>
   <text class="hl" x="16" y="38">TVMaze-plus · MVVM architecture</text>
-  <text class="story" x="16" y="62">A screen that needs the API sends what the user does to its ViewModel, which asks the Service for data and turns it into display models.</text>
+  <text class="story" x="16" y="62">A screen that needs the API sends what the user does to its ViewModel, which asks the Service for data and turns it into domain models.</text>
   <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the colour of A's card</text>
   <path class="link dash c2" d="M318,98 L366,98" marker-end="url(#a-c2)"/><text class="lg" x="376" y="102">A sets up B when the app starts</text>
   <path class="card" d="M618,94 V103 A13,5 0 0 0 644,103 V94"/><ellipse class="store-top" cx="631" cy="94" rx="13" ry="5"/><text class="lg" x="654" y="102">keeps data</text>
@@ -85,7 +85,7 @@
   <rect class="pill p-kp" x="124" y="773.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="785" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="785">Observation (@Observable)</text>
   <rect class="card" x="108" y="846" width="324" height="96" rx="10" filter="url(#sh)"/>
   <text class="nm" x="124" y="868">Transformer</text>
-  <text class="ds" x="124" y="888">Turns raw API data into display models.</text>
+  <text class="ds" x="124" y="888">Turns networking models into domain models.</text>
   <rect class="pill p-kb" x="124" y="897.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="909" textLength="36.5">FILES</text><text class="tn" x="182.5" y="909">Features/*/NameTransformer.swift</text>
   <rect class="pill p-kb" x="124" y="917.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="929" textLength="36.5">FILES</text><text class="tn" x="182.5" y="929">Shared/NameTransformer.swift</text>
   <path class="card" d="M568,230 V296 A162.0,12 0 0 0 892,296 V230 Z" filter="url(#sh)"/>
