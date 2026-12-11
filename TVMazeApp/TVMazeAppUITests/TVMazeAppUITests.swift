@@ -30,7 +30,6 @@ final class TVMazeAppUITests: XCTestCase {
         static let guestName = "Karen Aldridge"
         static let knownForTitle = "Known for"
         static let castTitle = "Cast"
-        static let screenAuditTypes = XCUIAccessibilityAuditType.all.subtracting([.dynamicType, .textClipped])
     }
 
     override func setUpWithError() throws {
@@ -175,9 +174,12 @@ final class TVMazeAppUITests: XCTestCase {
     private func auditAboveTabBar(_ app: XCUIApplication) throws {
         let tabBar = app.tabBars.firstMatch.frame
         let floatingBarTop = tabBar.minY - tabBar.height * Constants.floatingBarBlurHeights
-        try app.performAccessibilityAudit(for: Constants.screenAuditTypes) { issue in
+        let navigationBar = app.navigationBars.firstMatch.frame
+        try app.performAccessibilityAudit { issue in
             guard let element = issue.element else { return false }
-            return element.frame.maxY > floatingBarTop
+            // System bar buttons keep their size and show the Large Content Viewer instead.
+            let isBarButtonText = issue.auditType == .dynamicType && navigationBar.contains(element.frame)
+            return isBarButtonText || element.frame.maxY > floatingBarTop
         }
     }
 
