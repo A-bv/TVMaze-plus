@@ -12,7 +12,6 @@ import SwiftUI
 struct PersonDetailView: View {
     private enum Constants {
         static let sectionSpacing: CGFloat = 32
-        static let tileSpacing: CGFloat = 14
         static let placeholderIcon = "person.fill"
         static let ageTitle = String(localized: "Age")
         static let showsTitle = String(localized: "Shows")
@@ -49,7 +48,7 @@ struct PersonDetailView: View {
     }
 
     private var tiles: some View {
-        HStack(spacing: Constants.tileSpacing) {
+        StatTileRow {
             if let age = viewModel.age(of: person) {
                 StatTile(title: Constants.ageTitle, value: String(age))
             }

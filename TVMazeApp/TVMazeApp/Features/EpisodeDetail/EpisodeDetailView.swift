@@ -12,7 +12,6 @@ import SwiftUI
 struct EpisodeDetailView: View {
     private enum Constants {
         static let sectionSpacing: CGFloat = 32
-        static let tileSpacing: CGFloat = 14
         static let separator = " · "
         static let ratingTitle = String(localized: "Rating")
         static let ratingIcon = "star.fill"
@@ -84,7 +83,7 @@ struct EpisodeDetailView: View {
     private var tiles: some View {
         let episode = viewModel.episode
 
-        return HStack(spacing: Constants.tileSpacing) {
+        return StatTileRow {
             StatTile(
                 title: Constants.ratingTitle,
                 value: episode.rating ?? Constants.missingValue,

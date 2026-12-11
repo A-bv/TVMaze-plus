@@ -35,7 +35,7 @@ struct ShowOverviewSection: View {
                     .foregroundStyle(.secondaryText)
             }
 
-            HStack(spacing: Constants.tileSpacing) {
+            StatTileRow {
                 StatTile(
                     title: Constants.ratingTitle,
                     value: show.rating ?? Constants.missingValue,
