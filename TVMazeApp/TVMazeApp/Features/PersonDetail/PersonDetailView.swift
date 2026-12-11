@@ -30,9 +30,7 @@ struct PersonDetailView: View {
     }
 
     var body: some View {
-        StretchyHeaderScrollView(headerHeight: HeroImage.height, cardColor: .surface) {
-            HeroImage(url: person.largeImageURL, placeholderIcon: Constants.placeholderIcon)
-        } headerOverlay: { scrollOffset in
+        HeroScrollView(imageURL: person.largeImageURL, placeholderIcon: Constants.placeholderIcon) { scrollOffset in
             StretchyHeaderTitle(title: person.name, subtitle: viewModel.subtitle(of: person), scrollOffset: scrollOffset)
                 .heroShade()
         } content: {

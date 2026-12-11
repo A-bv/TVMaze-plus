@@ -46,9 +46,7 @@ struct EpisodeDetailView: View {
     var body: some View {
         let episode = viewModel.episode
 
-        StretchyHeaderScrollView(headerHeight: HeroImage.height, cardColor: .surface) {
-            HeroImage(url: episode.largeImageURL ?? fallbackImageURL)
-        } headerOverlay: { scrollOffset in
+        HeroScrollView(imageURL: episode.largeImageURL ?? fallbackImageURL) { scrollOffset in
             StretchyHeaderTitle(
                 title: episode.name,
                 subtitle: "\(showName)\(Constants.separator)\(episode.code)",

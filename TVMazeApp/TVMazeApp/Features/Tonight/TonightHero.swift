@@ -24,6 +24,8 @@ struct TonightHero: View {
     let timeZoneName: String?
     let scrollOffset: CGFloat
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
             Text(eyebrow)
@@ -38,7 +40,6 @@ struct TonightHero: View {
                 .padding(.top, Constants.chipTopPadding)
         }
         .foregroundStyle(.white)
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Constants.horizontalPadding)
@@ -50,16 +51,24 @@ struct TonightHero: View {
     }
 
     private var chips: some View {
-        HStack(spacing: Constants.spacing) {
-            if let rating = pick.show.rating {
-                GlassChip(text: rating, icon: Constants.ratingIcon)
-            }
-            if let channel = pick.show.channel {
-                GlassChip(text: channel)
-            }
-            if let timeZoneName, let airDate = pick.episode.airDate {
-                GlassChip(text: "\(airDate.formatted(Date.FormatStyle(timeZone: timeZone).hour().minute())) \(timeZoneName)")
-            }
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Constants.spacing))
+            : AnyLayout(HStackLayout(spacing: Constants.spacing))
+        return layout {
+            chipList
+        }
+    }
+
+    @ViewBuilder
+    private var chipList: some View {
+        if let rating = pick.show.rating {
+            GlassChip(text: rating, icon: Constants.ratingIcon)
+        }
+        if let channel = pick.show.channel {
+            GlassChip(text: channel)
+        }
+        if let timeZoneName, let airDate = pick.episode.airDate {
+            GlassChip(text: "\(airDate.formatted(Date.FormatStyle(timeZone: timeZone).hour().minute())) \(timeZoneName)")
         }
     }
 }

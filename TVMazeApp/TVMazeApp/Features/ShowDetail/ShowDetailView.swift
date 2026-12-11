@@ -26,9 +26,7 @@ struct ShowDetailView: View {
     }
 
     var body: some View {
-        StretchyHeaderScrollView(headerHeight: HeroImage.height, cardColor: .surface) {
-            HeroImage(url: show.largePosterURL)
-        } headerOverlay: { scrollOffset in
+        HeroScrollView(imageURL: show.largePosterURL) { scrollOffset in
             StretchyHeaderTitle(title: show.name, subtitle: viewModel.subtitle(of: show), scrollOffset: scrollOffset)
                 .heroShade()
         } content: {

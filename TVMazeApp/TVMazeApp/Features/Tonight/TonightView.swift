@@ -29,13 +29,10 @@ struct TonightView: View {
 
     var body: some View {
         NavigationStack {
-            StretchyHeaderScrollView(
-                headerHeight: HeroImage.height,
-                cardColor: .surface,
+            HeroScrollView(
+                imageURL: viewModel.pick?.show.largePosterURL,
                 contentTopPadding: Constants.contentTopPadding
-            ) {
-                HeroImage(url: viewModel.pick?.show.largePosterURL)
-            } headerOverlay: { scrollOffset in
+            ) { scrollOffset in
                 header(scrollOffset: scrollOffset)
             } content: {
                 VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
