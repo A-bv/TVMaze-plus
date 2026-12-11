@@ -139,7 +139,7 @@
   <rect class="pill p-ko" x="40.0" y="1217.5" width="71.8" height="16" rx="8"/><text class="k ko" x="47.0" y="1229" textLength="57.8">LANGUAGE</text><text class="tn" x="119.8" y="1229">Swift</text>
   <rect class="card" x="318.7" y="1166" width="282.7" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="334.7" y="1188">SwiftUI</text>
-  <text class="ds" x="334.7" y="1208">Builds the iPhone and iPad screens.</text>
+  <text class="ds" x="334.7" y="1208">Builds the iPhone screens.</text>
   <rect class="pill p-kp" x="334.7" y="1217.5" width="78.9" height="16" rx="8"/><text class="k kp" x="341.7" y="1229" textLength="64.9">FRAMEWORK</text><text class="tn" x="421.6" y="1229">SwiftUI</text>
   <rect class="card" x="613.3" y="1166" width="282.7" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="629.3" y="1188">Xcode</text>
