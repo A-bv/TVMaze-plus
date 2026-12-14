@@ -20,24 +20,24 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 
 ## Features
 
-- See tonight's TV listings, with a pick of the night and new episodes on streaming.
-- Browse the listings for the next six days, in any of 16 regions.
-- Search shows and people.
-- Open a show for its episodes, cast, crew and gallery.
-- Open an episode for its guests and crew.
-- Open a person for the shows they're known for.
-- Save shows to your favorites, and browse them as a grid or a list.
-- See the next episode of each favorite.
-- Reopen screens you've already seen, even offline.
+- See what's on TV tonight, with a pick of the night and new episodes on streaming.
+- Check the listings for the next six days, in 16 regions.
+- Search for shows and people.
+- Open a show to see its episodes, cast, crew and pictures.
+- Open an episode to see its guests and crew.
+- Open a person to see the shows they're known for.
+- Save shows to your favorites, shown as a grid or a list.
+- See when the next episode of each favorite airs.
+- Open screens you've already seen, even offline.
 - Use the app in English or French, in light or dark mode.
 
 ## Interface
 
 - **Liquid Glass (iOS 26):** Apple's see-through material, used only on what floats over the content: the back button, the tab bar, labels over pictures and the season buttons.
-- **Tabs (iOS 18):** the `Tab` API declares each tab, and the Search tab appears as the round button iOS 26 shows beside the tab bar.
-- **Search:** `.searchable` adds the iOS search bar, and `.onSubmit(of: .search)` runs the search when the user taps Search on the keyboard.
-- **Empty states (iOS 17):** `ContentUnavailableView` says what to do before a search, after an error or when nothing is found.
-- **Localization (Xcode 15):** a String Catalog holds the English and French text.
+- **Tabs (iOS 18):** Search has its own round button beside the tab bar, as in Apple's apps.
+- **Search:** the standard iOS search bar, and the search runs when you tap Search on the keyboard.
+- **Empty states (iOS 17):** the system's empty screen says what to do before a search, after an error or when nothing is found.
+- **Localization (Xcode 15):** one String Catalog holds the English and French text.
 
 ## Architecture
 
