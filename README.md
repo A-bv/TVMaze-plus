@@ -43,13 +43,11 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 
 The app follows MVVM (Model, View, ViewModel). The code has three roles:
 
-- **Models** are plain data. Each layer (networking, domain, persistence) has its own kind.
-  - e.g. a Transformer turns a networking model into a domain model.
-- **Views** are the screens (the Screens and the Design system in the diagram). SwiftUI updates them when their data changes.
-- **The ViewModel** holds a screen's logic, so tests run it without the UI.
-  - e.g. loading results, handling an error.
+- **Models** are types that hold data, like a show with its name, poster and rating. The app has three kinds, one per layer: networking, domain and persistence models.
+- **Views** are what the user sees and taps, like a list of shows or a search bar. In SwiftUI, they update automatically when their data changes.
+- **The ViewModel** holds the logic behind a screen, like loading search results or handling an error. It gives the views what to display, and since it has no UI, it can be tested without one.
 
-Screens that only save or list data use SwiftData directly (the MV pattern). Screens that need the API have a ViewModel.
+**SwiftData exception:** screens save and read persisted data (e.g. the favorites here) in the local store directly, not through a ViewModel, because SwiftData already handles that. This is the MV pattern (Model-View), and it's why the diagram has a direct arrow from the Screens to the Local store. A ViewModel is added only when there's extra logic: the Favorites screen has one to load fresh data from the API and sort the shows.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
