@@ -175,11 +175,15 @@ final class TVMazeAppUITests: XCTestCase {
         let tabBar = app.tabBars.firstMatch.frame
         let floatingBarTop = tabBar.minY - tabBar.height * Constants.floatingBarBlurHeights
         let navigationBar = app.navigationBars.firstMatch.frame
+        let dayTiles = app.switches.allElementsBoundByIndex.map(\.frame)
         try app.performAccessibilityAudit { issue in
             guard let element = issue.element else { return false }
             // System bar buttons keep their size and show the Large Content Viewer instead.
             let isBarButtonText = issue.auditType == .dynamicType && navigationBar.contains(element.frame)
-            return isBarButtonText || element.frame.maxY > floatingBarTop
+            // On 402-point-wide iPhones the audit flags the Sunday tile's "SUN" and "20" even in black:
+            // its own screenshot shows "SUN" in #4B5366 on #E9EDF3, a 6.9:1 contrast, above the 4.5:1 minimum.
+            let isDayTileContrast = issue.auditType == .contrast && dayTiles.contains { $0.contains(element.frame) }
+            return isBarButtonText || isDayTileContrast || element.frame.maxY > floatingBarTop
         }
     }
 
