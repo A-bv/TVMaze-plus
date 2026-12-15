@@ -24,6 +24,7 @@ struct GlassChip: View {
                 Image(systemName: icon)
             }
             Text(text)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .font(.caption.weight(.bold))
         .padding(.horizontal, Constants.horizontalPadding)
