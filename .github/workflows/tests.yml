@@ -16,7 +16,7 @@ jobs:
           echo "SIMULATOR_ID=$id" >> "$GITHUB_ENV"
           xcrun simctl boot "$id"
       - name: Restore the build cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: TVMazeApp/DerivedData
           key: build-${{ hashFiles('TVMazeApp/TVMazeApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
@@ -44,7 +44,7 @@ jobs:
           jq -r '.testFailures[] | "::error title=\(.testName)::\(.failureText | gsub("%"; "%25") | gsub("\r"; "%0D") | gsub("\n"; "%0A"))"' summary.json
       - name: Keep the test results
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: TestResults
           path: TVMazeApp/TestResults.xcresult
