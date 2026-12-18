@@ -17,12 +17,11 @@ jobs:
           id=$(xcrun simctl list devices available --json | jq -r '.devices | to_entries | map(select(.key | contains("iOS"))) | sort_by(.key | capture("iOS-(?<v>[0-9-]+)").v | split("-") | map(tonumber)) | last | .value | map(select(.name == "iPhone 17 Pro")) | first | .udid')
           echo "SIMULATOR_ID=$id" >> "$GITHUB_ENV"
           xcrun simctl boot "$id"
-      - name: Restore the build cache
+      - name: Restore the Swift packages
         uses: actions/cache@v6
         with:
-          path: TVMazeApp/DerivedData
-          key: build-${{ hashFiles('TVMazeApp/TVMazeApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
-          restore-keys: build-
+          path: TVMazeApp/DerivedData/SourcePackages
+          key: packages-${{ hashFiles('TVMazeApp/TVMazeApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
       - name: Run the unit and UI tests
         working-directory: TVMazeApp
         run: |
