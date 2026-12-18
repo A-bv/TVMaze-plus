@@ -14,17 +14,14 @@ struct DayStrip: View {
         static let verticalPadding: CGFloat = 8
         static let cornerRadius: CGFloat = 12
         static let weekdayKerning: CGFloat = 0.5
-        static let largeTextColumns = 4
-        static let accessibilityTextColumns = 3
+        static let wrappedColumnCounts = [4, 3]
     }
 
     let days: [Date]
     @Binding var selectedDay: Date
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
     var body: some View {
-        ColumnsLayout(columns: columnCount) {
+        ColumnsLayout(columnCounts: [max(days.count, 1)] + Constants.wrappedColumnCounts) {
             ForEach(days, id: \.self) { day in
                 dayToggle(for: day)
             }
@@ -34,22 +31,13 @@ struct DayStrip: View {
         }
     }
 
-    /// One row of days at standard sizes, then fewer columns as the text grows so weekday names stay whole.
-    private var columnCount: Int {
-        switch dynamicTypeSize {
-        case ...DynamicTypeSize.xLarge: max(days.count, 1)
-        case ...DynamicTypeSize.accessibility3: Constants.largeTextColumns
-        default: Constants.accessibilityTextColumns
-        }
-    }
-
     private func dayToggle(for day: Date) -> some View {
         Toggle(isOn: Binding(
             get: { selectedDay == day },
             set: { _ in selectedDay = day }
         )) {
             VStack(spacing: Constants.textSpacing) {
-                Text(day.formatted(.dateTime.weekday(.abbreviated)))
+                Text(weekdayName(of: day))
                     .font(.caption.weight(.semibold))
                     .textCase(.uppercase)
                     .kerning(Constants.weekdayKerning)
@@ -64,23 +52,33 @@ struct DayStrip: View {
         .toggleStyle(NeumorphicToggleStyle())
         .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
     }
+
+    /// The abbreviated weekday without its trailing period (French "sam." becomes "sam"), so it takes less room.
+    private func weekdayName(of day: Date) -> String {
+        day.formatted(.dateTime.weekday(.abbreviated)).trimmingCharacters(in: .punctuationCharacters)
+    }
 }
 
-/// Places views in rows of equal-width columns, keeping every view in place when the column count changes.
+/// Places views in rows of equal-width columns, using the first column count where every view fits on one line,
+/// and keeping every view in place when the column count changes.
 private struct ColumnsLayout: Layout {
-    let columns: Int
+    let columnCounts: [Int]
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let cellWidth = cellWidth(for: proposal.width, subviews: subviews)
-        let height = rowHeights(cellWidth: cellWidth, subviews: subviews).reduce(0, +)
-        return CGSize(width: cellWidth * CGFloat(columns), height: height)
+        let idealWidth = subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
+        guard let width = proposal.width else {
+            let columns = columnCounts.first ?? 1
+            return CGSize(width: idealWidth * CGFloat(columns), height: height(columns: columns, cellWidth: idealWidth, subviews: subviews))
+        }
+        let columns = columnCount(for: width, subviews: subviews)
+        return CGSize(width: width, height: height(columns: columns, cellWidth: width / CGFloat(columns), subviews: subviews))
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let columns = columnCount(for: bounds.width, subviews: subviews)
         let cellWidth = bounds.width / CGFloat(columns)
-        let heights = rowHeights(cellWidth: cellWidth, subviews: subviews)
         var y = bounds.minY
-        for (row, height) in heights.enumerated() {
+        for (row, height) in rowHeights(columns: columns, cellWidth: cellWidth, subviews: subviews).enumerated() {
             for column in 0..<columns {
                 let index = row * columns + column
                 guard index < subviews.count else { break }
@@ -92,14 +90,16 @@ private struct ColumnsLayout: Layout {
         }
     }
 
-    private func cellWidth(for width: CGFloat?, subviews: Subviews) -> CGFloat {
-        if let width {
-            return width / CGFloat(columns)
-        }
-        return subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
+    private func columnCount(for width: CGFloat, subviews: Subviews) -> Int {
+        let idealWidth = subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
+        return columnCounts.first { width / CGFloat($0) >= idealWidth } ?? columnCounts.last ?? 1
     }
 
-    private func rowHeights(cellWidth: CGFloat, subviews: Subviews) -> [CGFloat] {
+    private func height(columns: Int, cellWidth: CGFloat, subviews: Subviews) -> CGFloat {
+        rowHeights(columns: columns, cellWidth: cellWidth, subviews: subviews).reduce(0, +)
+    }
+
+    private func rowHeights(columns: Int, cellWidth: CGFloat, subviews: Subviews) -> [CGFloat] {
         stride(from: 0, to: subviews.count, by: columns).map { start in
             subviews[start..<min(start + columns, subviews.count)]
                 .map { $0.sizeThatFits(ProposedViewSize(width: cellWidth, height: nil)).height }
