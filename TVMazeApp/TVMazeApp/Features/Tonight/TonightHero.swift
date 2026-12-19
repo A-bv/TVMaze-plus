@@ -10,6 +10,7 @@ import SwiftUI
 struct TonightHero: View {
     private enum Constants {
         static let ratingIcon = "star.fill"
+        static let ratingAccessibilityLabel = String(localized: "Rating")
         static let spacing: CGFloat = 8
         static let chipTopPadding: CGFloat = 6
         static let eyebrowKerning: CGFloat = 1.5
@@ -63,6 +64,8 @@ struct TonightHero: View {
     private var chipList: some View {
         if let rating = pick.show.rating {
             GlassChip(text: rating, icon: Constants.ratingIcon)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(Constants.ratingAccessibilityLabel) \(rating)")
         }
         if let channel = pick.show.channel {
             GlassChip(text: channel)
