@@ -17,6 +17,8 @@ struct TonightHero: View {
         static let horizontalPadding: CGFloat = 36
         static let bottomPadding: CGFloat = 76
         static let fadeOutDistance: CGFloat = 100
+        /// Invisible to the eye, yet above zero, where VoiceOver would lose the pick.
+        static let minimumOpacity = 0.01
     }
 
     let pick: ScheduleItemModel
@@ -49,7 +51,7 @@ struct TonightHero: View {
         .padding(.bottom, Constants.bottomPadding)
         .heroShade()
         .contentShape(.rect)
-        .opacity(max(0, min(1, 1 - abs(scrollOffset) / Constants.fadeOutDistance)))
+        .opacity(max(Constants.minimumOpacity, min(1, 1 - abs(scrollOffset) / Constants.fadeOutDistance)))
         .accessibilityElement(children: .combine)
     }
 
