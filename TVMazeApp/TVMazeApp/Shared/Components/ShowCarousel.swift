@@ -21,7 +21,7 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
 
     let items: [Item]
     let show: (Item) -> ShowItemModel
-    let caption: (Item) -> String
+    let caption: (Item) -> Text
     @ViewBuilder let destination: (Item) -> Destination
 
     @ScaledMetric(relativeTo: .headline) private var height = Constants.height
@@ -36,7 +36,7 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
                     Text(show(item).name)
                         .font(.headline)
-                    Text(caption(item))
+                    caption(item)
                         .font(.caption)
                 }
                 .foregroundStyle(.white)

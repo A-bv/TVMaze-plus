@@ -36,6 +36,7 @@ struct TonightHero: View {
             Text(pick.show.name)
                 .font(.largeTitle.weight(.bold))
             Text(verbatim: pick.episode.label)
+                .accessibilityLabel(pick.episode.spellingOutCode(in: pick.episode.label))
                 .font(.subheadline)
             chips
                 .padding(.top, Constants.chipTopPadding)

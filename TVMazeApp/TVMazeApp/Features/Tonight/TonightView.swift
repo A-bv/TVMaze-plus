@@ -96,7 +96,7 @@ struct TonightView: View {
         case .loaded(let tonight):
             if !tonight.streaming.isEmpty {
                 DetailSection(title: Constants.streamingTitle) {
-                    ShowCarousel(items: tonight.streaming, show: \.show, caption: viewModel.caption) { entry in
+                    ShowCarousel(items: tonight.streaming, show: \.show, caption: streamingCaption(for:)) { entry in
                         EpisodeDetailView(episode: entry.episode, show: entry.show, service: service)
                     }
                 }
@@ -108,6 +108,11 @@ struct TonightView: View {
                 timeZoneName: tonight.timeZoneName,
                 timeSlots: tonight.timeSlots)
         }
+    }
+
+    private func streamingCaption(for entry: ScheduleItemModel) -> Text {
+        let caption = viewModel.caption(for: entry)
+        return Text(caption).accessibilityLabel(entry.episode.spellingOutCode(in: caption))
     }
 }
 

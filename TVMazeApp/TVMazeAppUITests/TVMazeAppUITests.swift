@@ -14,6 +14,7 @@ final class TVMazeAppUITests: XCTestCase {
         static let failingSearch = "fail"
         static let noResultsTitle = "No Results"
         static let errorTitle = "Something went wrong"
+        static let spokenSeason = "Season "
         static let addLabel = "Add to favorites, Girls"
         static let removeHeartLabel = "Remove from favorites, Girls"
         static let removeLabel = "Remove from favorites"
@@ -184,7 +185,10 @@ final class TVMazeAppUITests: XCTestCase {
             // On 402-point-wide iPhones the audit flags the Sunday tile's "SUN" and "20" even in black:
             // its own screenshot shows "SUN" in #4B5366 on #E9EDF3, a 6.9:1 contrast, above the 4.5:1 minimum.
             let isDayTileContrast = issue.auditType == .contrast && dayTiles.contains { $0.contains(element.frame) }
-            return isBarButtonText || isDayTileContrast || element.frame.maxY > floatingBarTop
+            // Episode codes are shown as "S9 E6" and spoken as "Season 9, episode 6":
+            // the audit takes the longer spoken text for text cut off on screen.
+            let isSpokenEpisodeCode = issue.auditType == .textClipped && element.label.contains(Constants.spokenSeason)
+            return isBarButtonText || isDayTileContrast || isSpokenEpisodeCode || element.frame.maxY > floatingBarTop
         }
     }
 

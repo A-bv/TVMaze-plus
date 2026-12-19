@@ -49,6 +49,8 @@ struct EpisodeDetailView: View {
                 title: episode.name,
                 subtitle: "\(showName)\(Constants.separator)\(episode.code)",
                 scrollOffset: scrollOffset)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: "\(episode.name), \(showName), \(episode.spokenCode)"))
             .heroShade()
         } content: {
             VStack(alignment: .leading, spacing: Constants.sectionSpacing) {

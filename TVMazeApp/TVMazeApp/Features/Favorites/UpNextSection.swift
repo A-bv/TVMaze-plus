@@ -51,6 +51,7 @@ struct UpNextSection: View {
                 Text(item.show.name)
                     .font(.title3.weight(.bold))
                 Text(verbatim: item.episode.label)
+                    .accessibilityLabel(item.episode.spellingOutCode(in: item.episode.label))
                     .font(.footnote.weight(.medium))
                     .lineLimit(Constants.lineLimit)
             }

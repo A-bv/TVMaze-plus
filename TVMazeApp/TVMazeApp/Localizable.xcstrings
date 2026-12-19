@@ -661,6 +661,22 @@
         }
       }
     },
+    "Season %@, episode %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Season %1$@, episode %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saison %1$@, épisode %2$@"
+          }
+        }
+      }
+    },
     "See the show" : {
       "localizations" : {
         "fr" : {

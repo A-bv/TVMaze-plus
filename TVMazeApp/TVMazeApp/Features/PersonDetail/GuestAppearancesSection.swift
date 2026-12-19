@@ -27,6 +27,7 @@ struct GuestAppearancesSection: View {
                         Text(appearance.episode.name)
                             .font(.subheadline.weight(.semibold))
                         Text(appearance.details)
+                            .accessibilityLabel(appearance.episode.spellingOutCode(in: appearance.details))
                             .font(.caption)
                             .foregroundStyle(.secondaryText)
                         Text("as \(appearance.character)")

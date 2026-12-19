@@ -50,6 +50,7 @@ struct AroundEpisodeSection: View {
                     .aspectRatio(Constants.imageAspectRatio, contentMode: .fit)
                     .clipShape(.rect(cornerRadius: Constants.cornerRadius))
                 Text(verbatim: "\(label)\(Constants.separator)\(episode.code)")
+                    .accessibilityLabel(Text(verbatim: "\(label), \(episode.spokenCode)"))
                     .font(.caption)
                     .foregroundStyle(.secondaryText)
                 Text(episode.name)

@@ -31,6 +31,7 @@ struct ScheduleRow: View {
                     .font(.headline)
                     .lineLimit(Constants.lineLimit)
                 Text(verbatim: entry.episode.label)
+                    .accessibilityLabel(entry.episode.spellingOutCode(in: entry.episode.label))
                     .font(.subheadline)
                     .foregroundStyle(.secondaryText)
                     .lineLimit(Constants.lineLimit)

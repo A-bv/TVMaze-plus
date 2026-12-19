@@ -19,6 +19,14 @@ struct EpisodeItemModelTests {
         #expect(makeEpisode(number: nil).numberedName == "Woe's Hollow")
     }
 
+    @Test(arguments: [4, nil])
+    func episode_spellingOutItsCode_replacesOnlyTheCode(number: Int?) {
+        let episode = makeEpisode(number: number)
+
+        #expect(episode.spellingOutCode(in: "Netflix · \(episode.code)") == "Netflix · \(episode.spokenCode)")
+        #expect(episode.spokenCode != episode.code)
+    }
+
     @Test func episode_withAirDateAndRuntime_detailsBoth() {
         let airDate = Date(timeIntervalSince1970: 1_738_886_400)
 
