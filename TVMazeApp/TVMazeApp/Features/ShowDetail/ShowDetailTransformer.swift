@@ -32,6 +32,6 @@ struct ShowDetailTransformer {
                 .compactMap { image in
                     URL(string: image.resolutions.original.url).map { GalleryItemModel(id: image.id, url: $0) }
                 },
-            akas: embedded.akas.map { AkaItemModel(name: $0.name, country: $0.country?.name) })
+            akas: embedded.akas.map { AkaItemModel(name: $0.name, country: $0.country?.localizedName()) })
     }
 }

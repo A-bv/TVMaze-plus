@@ -26,7 +26,7 @@ struct ShowDetailTransformerTests {
         #expect(detail.crew.count == 62)
         #expect(detail.crew.first { $0.person.name == "Adam Scott" }?.role == "Executive Producer · Producer")
         #expect(detail.gallery.count == 5)
-        #expect(detail.akas.first == AkaItemModel(name: "Разделение", country: "Russian Federation"))
+        #expect(detail.akas.first == AkaItemModel(name: "Разделение", country: Locale.current.localizedString(forRegionCode: "RU")))
     }
 }
 

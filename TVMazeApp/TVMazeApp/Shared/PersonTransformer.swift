@@ -16,7 +16,7 @@ struct PersonTransformer {
             largeImageURL: person.image.flatMap { URL(string: $0.original) },
             birthday: makeDay(person.birthday),
             deathday: makeDay(person.deathday),
-            country: person.country?.name)
+            country: person.country?.localizedName())
     }
 
     func transformCredits(_ credits: [(person: Person, role: String)]) -> [CreditItemModel] {

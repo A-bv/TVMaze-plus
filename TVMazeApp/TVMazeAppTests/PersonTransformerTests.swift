@@ -21,7 +21,7 @@ struct PersonTransformerTests {
         #expect(transformedPerson.name == "Adam Scott")
         #expect(transformedPerson.birthday == expectedBirthday)
         #expect(transformedPerson.deathday == nil)
-        #expect(transformedPerson.country == "United States")
+        #expect(transformedPerson.country == Locale.current.localizedString(forRegionCode: "US"))
         #expect(transformedPerson.imageURL?.absoluteString.contains("medium_portrait") == true)
     }
 
