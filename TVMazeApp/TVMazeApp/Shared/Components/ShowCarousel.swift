@@ -14,9 +14,6 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
         static var horizontalBleed: CGFloat { -16 }
         static var textSpacing: CGFloat { 2 }
         static var shadeOpacity: Double { 0.8 }
-        static var style: ParallaxCarouselStyle {
-            ParallaxCarouselStyle(cardWidthInset: 90, cornerRadius: 24, parallaxDistance: 50)
-        }
     }
 
     let items: [Item]
@@ -24,10 +21,11 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
     let caption: (Item) -> Text
     @ViewBuilder let destination: (Item) -> Destination
 
+    @Environment(\.accessibilityReduceMotion) private var reducesMotion
     @ScaledMetric(relativeTo: .headline) private var height = Constants.height
 
     var body: some View {
-        ParallaxCarousel(items, style: Constants.style) { item in
+        ParallaxCarousel(items, style: .card(reducesMotion: reducesMotion)) { item in
             PosterView(url: show(item).largePosterURL)
         } overlay: { item in
             NavigationLink {

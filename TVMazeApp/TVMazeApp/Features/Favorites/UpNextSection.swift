@@ -16,17 +16,17 @@ struct UpNextSection: View {
         static let textSpacing: CGFloat = 3
         static let lineLimit = 2
         static let shadeOpacity = 0.85
-        static let style = ParallaxCarouselStyle(cardWidthInset: 90, cornerRadius: 24, parallaxDistance: 50)
     }
 
     let upNext: [UpNextItemModel]
 
     @Environment(\.tvMazeService) private var service
+    @Environment(\.accessibilityReduceMotion) private var reducesMotion
     @ScaledMetric(relativeTo: .title3) private var height = Constants.height
 
     var body: some View {
         DetailSection(title: Constants.title) {
-            ParallaxCarousel(upNext, style: Constants.style) { item in
+            ParallaxCarousel(upNext, style: .card(reducesMotion: reducesMotion)) { item in
                 PosterView(url: item.backgroundURL)
             } overlay: { item in
                 NavigationLink {

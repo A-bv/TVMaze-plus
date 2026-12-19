@@ -13,6 +13,7 @@ struct HeroScrollView<Overlay: View, Content: View>: View {
     private enum Constants {
         static var navigationBarClearance: CGFloat { 60 }
         static var contentTopPadding: CGFloat { 34 }
+        static var parallaxIntensity: CGFloat { 0.5 }
     }
 
     let imageURL: URL?
@@ -21,13 +22,15 @@ struct HeroScrollView<Overlay: View, Content: View>: View {
     @ViewBuilder let overlay: (_ scrollOffset: CGFloat) -> Overlay
     @ViewBuilder let content: () -> Content
 
+    @Environment(\.accessibilityReduceMotion) private var reducesMotion
     @State private var overlayHeight: CGFloat = 0
 
     var body: some View {
         StretchyHeaderScrollView(
             headerHeight: max(HeroImage.height, overlayHeight + Constants.navigationBarClearance),
             cardColor: .surface,
-            contentTopPadding: contentTopPadding
+            contentTopPadding: contentTopPadding,
+            parallaxIntensity: reducesMotion ? 0 : Constants.parallaxIntensity
         ) {
             if let placeholderIcon {
                 HeroImage(url: imageURL, placeholderIcon: placeholderIcon)

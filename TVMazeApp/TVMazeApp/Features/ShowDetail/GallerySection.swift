@@ -13,13 +13,19 @@ struct GallerySection: View {
         static let title = String(localized: "Gallery")
         static let height: CGFloat = 210
         static let horizontalBleed: CGFloat = -16
+        static let parallaxDistance: CGFloat = 100
     }
 
     let gallery: [GalleryItemModel]
 
+    @Environment(\.accessibilityReduceMotion) private var reducesMotion
+
     var body: some View {
         DetailSection(title: Constants.title) {
-            ParallaxCarousel(gallery) { item in
+            ParallaxCarousel(
+                gallery,
+                style: ParallaxCarouselStyle(parallaxDistance: reducesMotion ? 0 : Constants.parallaxDistance)
+            ) { item in
                 PosterView(url: item.url)
             }
             .frame(height: Constants.height)
