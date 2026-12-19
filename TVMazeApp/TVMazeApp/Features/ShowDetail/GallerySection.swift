@@ -24,6 +24,9 @@ struct GallerySection: View {
             }
             .frame(height: Constants.height)
             .padding(.horizontal, Constants.horizontalBleed)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(gallery.count) images")
+            .accessibilityAddTraits(.isImage)
         }
     }
 }
