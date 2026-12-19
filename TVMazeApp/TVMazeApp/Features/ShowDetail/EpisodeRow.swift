@@ -31,6 +31,8 @@ struct EpisodeRow: View {
                 Text(episode.numberedName)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.primary)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(episode.spoken(episode.numberedName, naming: episode.name)))
                 if !episode.details.isEmpty {
                     Text(episode.details)
                         .font(.caption)

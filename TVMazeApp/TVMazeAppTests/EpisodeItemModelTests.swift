@@ -20,10 +20,10 @@ struct EpisodeItemModelTests {
     }
 
     @Test(arguments: [4, nil])
-    func episode_spellingOutItsCode_replacesOnlyTheCode(number: Int?) {
+    func episode_spokenText_spellsOutOnlyTheCode(number: Int?) {
         let episode = makeEpisode(number: number)
 
-        #expect(episode.spellingOutCode(in: "Netflix · \(episode.code)") == "Netflix · \(episode.spokenCode)")
+        #expect(episode.spoken("Netflix · \(episode.code)") == AttributedString("Netflix · \(episode.spokenCode)"))
         #expect(episode.spokenCode != episode.code)
     }
 

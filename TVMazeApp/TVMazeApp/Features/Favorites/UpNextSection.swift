@@ -48,12 +48,12 @@ struct UpNextSection: View {
                 .foregroundStyle(.white)
             Spacer()
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                Text(item.show.name)
+                Text(item.show.name.inSpokenLanguage)
                     .font(.title3.weight(.bold))
                 Text(verbatim: item.episode.label)
-                    .accessibilityLabel(item.episode.spellingOutCode(in: item.episode.label))
                     .font(.footnote.weight(.medium))
                     .lineLimit(Constants.lineLimit)
+                    .accessibilityLabel(Text(item.episode.spoken(item.episode.label, naming: item.episode.name)))
             }
             .foregroundStyle(.white)
         }

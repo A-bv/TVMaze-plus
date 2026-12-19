@@ -42,7 +42,7 @@ struct RemoveFavoriteButton: View {
                     .symbolRenderingMode(.palette)
                     .foregroundStyle(.white, .red)
             }
-            .accessibilityLabel(Text(verbatim: "\(Constants.title), \(favorite.name)"))
+            .accessibilityLabel(Text(AttributedString("\(Constants.title), ") + favorite.name.inSpokenLanguage))
         }
     }
 }

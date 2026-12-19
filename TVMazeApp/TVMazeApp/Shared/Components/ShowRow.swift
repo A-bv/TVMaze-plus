@@ -30,7 +30,7 @@ struct ShowRow: View {
                 .clipShape(.rect(cornerRadius: Constants.cornerRadius))
 
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                Text(show.name)
+                Text(show.name.inSpokenLanguage)
                     .font(.headline)
                     .foregroundStyle(Color.primary)
                 Text(show.years)

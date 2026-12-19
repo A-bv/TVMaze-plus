@@ -50,7 +50,7 @@ struct EpisodeDetailView: View {
                 subtitle: "\(showName)\(Constants.separator)\(episode.code)",
                 scrollOffset: scrollOffset)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(verbatim: "\(episode.name), \(showName), \(episode.spokenCode)"))
+            .accessibilityLabel(Text(episode.name.inSpokenLanguage + ", " + showName.inSpokenLanguage + ", " + AttributedString(episode.spokenCode)))
             .heroShade()
         } content: {
             VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
@@ -59,7 +59,7 @@ struct EpisodeDetailView: View {
                     ShowLinkRow(show: show)
                 }
                 if let summary = episode.summary {
-                    Text(summary)
+                    Text(summary.inSpokenLanguage)
                 }
                 guests
                 AroundEpisodeSection(

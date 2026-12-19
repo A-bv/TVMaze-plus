@@ -33,11 +33,12 @@ struct TonightHero: View {
                 .font(.caption.weight(.bold))
                 .textCase(.uppercase)
                 .kerning(Constants.eyebrowKerning)
-            Text(pick.show.name)
+            Text(pick.show.name.inSpokenLanguage)
                 .font(.largeTitle.weight(.bold))
             Text(verbatim: pick.episode.label)
-                .accessibilityLabel(pick.episode.spellingOutCode(in: pick.episode.label))
                 .font(.subheadline)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(pick.episode.spoken(pick.episode.label, naming: pick.episode.name)))
             chips
                 .padding(.top, Constants.chipTopPadding)
         }

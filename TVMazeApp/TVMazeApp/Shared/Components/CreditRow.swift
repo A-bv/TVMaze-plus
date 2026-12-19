@@ -18,11 +18,11 @@ struct CreditRow: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Constants.spacing) {
-            Text(name)
+            Text(name.inSpokenLanguage)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Color.primary)
             Spacer()
-            Text(role)
+            Text(role.inSpokenLanguage)
                 .font(.subheadline)
                 .foregroundStyle(.secondaryText)
                 .multilineTextAlignment(.trailing)

@@ -24,12 +24,13 @@ struct GuestAppearancesSection: View {
             VStack(alignment: .leading, spacing: Constants.spacing) {
                 ForEach(isExpanded ? appearances : Array(appearances.prefix(Constants.collapsedCount))) { appearance in
                     VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                        Text(appearance.episode.name)
+                        Text(appearance.episode.name.inSpokenLanguage)
                             .font(.subheadline.weight(.semibold))
                         Text(appearance.details)
-                            .accessibilityLabel(appearance.episode.spellingOutCode(in: appearance.details))
                             .font(.caption)
                             .foregroundStyle(.secondaryText)
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(Text(appearance.episode.spoken(appearance.details, naming: appearance.showName)))
                         Text("as \(appearance.character)")
                             .font(.caption)
                             .foregroundStyle(.tint)

@@ -45,7 +45,11 @@ struct EpisodeItemModel: Identifiable, Equatable {
             .joined(separator: " · ")
     }
 
-    func spellingOutCode(in text: String) -> String {
-        text.replacing(code, with: spokenCode)
+    func spoken(_ text: String, naming title: String? = nil) -> AttributedString {
+        var spokenText = AttributedString(text.replacing(code, with: spokenCode))
+        if let title, let range = spokenText.range(of: title) {
+            spokenText[range].languageIdentifier = title.spokenLanguage
+        }
+        return spokenText
     }
 }

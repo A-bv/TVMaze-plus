@@ -36,7 +36,7 @@ struct ShowLinkRow: View {
                     Text(Constants.title)
                         .font(.caption)
                         .foregroundStyle(.secondaryText)
-                    Text(show.name)
+                    Text(show.name.inSpokenLanguage)
                         .font(.headline)
                         .foregroundStyle(Color.primary)
                         .lineLimit(Constants.lineLimit)

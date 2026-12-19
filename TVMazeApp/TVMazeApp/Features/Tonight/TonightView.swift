@@ -112,7 +112,7 @@ struct TonightView: View {
 
     private func streamingCaption(for entry: ScheduleItemModel) -> Text {
         let caption = viewModel.caption(for: entry)
-        return Text(caption).accessibilityLabel(entry.episode.spellingOutCode(in: caption))
+        return Text(caption).accessibilityLabel(Text(entry.episode.spoken(caption)))
     }
 }
 

@@ -32,7 +32,7 @@ struct PersonMedallion: View {
             Text(credit.person.name)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(Color.primary)
-            Text(credit.role)
+            Text(credit.role.inSpokenLanguage)
                 .font(.caption)
                 .foregroundStyle(.secondaryText)
         }

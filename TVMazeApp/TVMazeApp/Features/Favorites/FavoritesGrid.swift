@@ -39,7 +39,7 @@ struct FavoritesGrid: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(isEditing)
-                .accessibilityLabel(favorite.name)
+                .accessibilityLabel(Text(favorite.name.inSpokenLanguage))
                 .accessibilityValue(viewModel.status(of: favorite, includesTime: true))
                 .overlay(alignment: .topLeading) {
                     if isEditing {

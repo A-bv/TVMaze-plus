@@ -53,7 +53,7 @@ struct AroundEpisodeSection: View {
                     .accessibilityLabel(Text(verbatim: "\(label), \(episode.spokenCode)"))
                     .font(.caption)
                     .foregroundStyle(.secondaryText)
-                Text(episode.name)
+                Text(episode.name.inSpokenLanguage)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.primary)
                     .lineLimit(Constants.lineLimit, reservesSpace: true)

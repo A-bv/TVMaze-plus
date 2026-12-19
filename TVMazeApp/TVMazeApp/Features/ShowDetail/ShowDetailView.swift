@@ -28,6 +28,8 @@ struct ShowDetailView: View {
     var body: some View {
         HeroScrollView(imageURL: show.largePosterURL) { scrollOffset in
             StretchyHeaderTitle(title: show.name, subtitle: viewModel.subtitle(of: show), scrollOffset: scrollOffset)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(show.name.inSpokenLanguage + ", " + AttributedString(viewModel.subtitle(of: show))))
                 .heroShade()
         } content: {
             VStack(alignment: .leading, spacing: Constants.sectionSpacing) {

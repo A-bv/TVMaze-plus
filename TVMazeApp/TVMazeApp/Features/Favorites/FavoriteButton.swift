@@ -41,6 +41,6 @@ struct FavoriteButton: View {
                 .frame(width: buttonSize, height: buttonSize)
                 .contentShape(.rect)
         }
-        .accessibilityLabel(Text(verbatim: "\(saved == nil ? Constants.addTitle : Constants.removeTitle), \(show.name)"))
+        .accessibilityLabel(Text(AttributedString("\(saved == nil ? Constants.addTitle : Constants.removeTitle), ") + show.name.inSpokenLanguage))
     }
 }

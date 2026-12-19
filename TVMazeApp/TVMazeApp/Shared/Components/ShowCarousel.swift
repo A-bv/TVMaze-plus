@@ -34,7 +34,7 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
                 destination(item)
             } label: {
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                    Text(show(item).name)
+                    Text(show(item).name.inSpokenLanguage)
                         .font(.headline)
                     caption(item)
                         .font(.caption)

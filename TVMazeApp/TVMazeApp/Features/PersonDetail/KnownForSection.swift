@@ -18,7 +18,7 @@ struct KnownForSection: View {
 
     var body: some View {
         DetailSection(title: Constants.title) {
-            ShowCarousel(items: credits, show: \.show, caption: { Text($0.role) }) { credit in
+            ShowCarousel(items: credits, show: \.show, caption: { Text($0.role.inSpokenLanguage) }) { credit in
                 ShowDetailView(show: credit.show, service: service)
             }
         }
