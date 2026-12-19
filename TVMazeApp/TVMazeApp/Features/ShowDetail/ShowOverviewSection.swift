@@ -20,7 +20,6 @@ struct ShowOverviewSection: View {
         static let websiteIcon = "safari"
         static let shareTitle = String(localized: "Share")
         static let shareIcon = "square.and.arrow.up"
-        static let missingValue = "–"
         static let iconSize: CGFloat = 44
     }
 
@@ -38,14 +37,14 @@ struct ShowOverviewSection: View {
             StatTileRow {
                 StatTile(
                     title: Constants.ratingTitle,
-                    value: show.rating ?? Constants.missingValue,
+                    value: show.rating,
                     icon: Constants.ratingIcon)
                 StatTile(
                     title: Constants.episodesTitle,
-                    value: detail.map { String($0.episodeCount) } ?? Constants.missingValue)
+                    value: detail.map { String($0.episodeCount) })
                 StatTile(
                     title: Constants.runtimeTitle,
-                    value: detail?.runtime?.runtimeText ?? Constants.missingValue)
+                    value: detail?.runtime?.runtimeText)
             }
 
             HStack(spacing: Constants.tileSpacing) {

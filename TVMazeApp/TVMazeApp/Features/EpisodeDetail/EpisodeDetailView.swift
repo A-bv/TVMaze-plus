@@ -18,7 +18,6 @@ struct EpisodeDetailView: View {
         static let runtimeTitle = String(localized: "Runtime")
         static let airDateTitle = String(localized: "Air date")
         static let guestCastTitle = String(localized: "Guest cast")
-        static let missingValue = "–"
     }
 
     let showName: String
@@ -86,14 +85,14 @@ struct EpisodeDetailView: View {
         return StatTileRow {
             StatTile(
                 title: Constants.ratingTitle,
-                value: episode.rating ?? Constants.missingValue,
+                value: episode.rating,
                 icon: Constants.ratingIcon)
             StatTile(
                 title: Constants.runtimeTitle,
-                value: episode.runtime?.runtimeText ?? Constants.missingValue)
+                value: episode.runtime?.runtimeText)
             StatTile(
                 title: Constants.airDateTitle,
-                value: episode.airDate?.formatted(.dateTime.day().month(.abbreviated).year()) ?? Constants.missingValue)
+                value: episode.airDate?.formatted(.dateTime.day().month(.abbreviated).year()))
         }
     }
 

@@ -13,10 +13,12 @@ struct StatTile: View {
         static let verticalPadding: CGFloat = 14
         static let horizontalPadding: CGFloat = 10
         static let cornerRadius: CGFloat = 18
+        static let missingValue = "–"
+        static let missingAccessibilityValue = String(localized: "Not available")
     }
 
     let title: String
-    let value: String
+    let value: String?
     var icon: String?
 
     @ScaledMetric(relativeTo: .title3) private var valueHeight: CGFloat = 25
@@ -29,7 +31,7 @@ struct StatTile: View {
                         .font(.subheadline)
                         .foregroundStyle(.tint)
                 }
-                Text(value)
+                Text(value ?? Constants.missingValue)
                     .font(.title3.weight(.bold))
             }
             .frame(minHeight: valueHeight)
@@ -42,5 +44,7 @@ struct StatTile: View {
         .padding(.vertical, Constants.verticalPadding)
         .softTile(cornerRadius: Constants.cornerRadius)
         .accessibilityElement(children: .combine)
+        .accessibilityLabel(title)
+        .accessibilityValue(value ?? Constants.missingAccessibilityValue)
     }
 }

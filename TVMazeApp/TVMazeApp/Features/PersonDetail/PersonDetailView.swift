@@ -16,7 +16,6 @@ struct PersonDetailView: View {
         static let ageTitle = String(localized: "Age")
         static let showsTitle = String(localized: "Shows")
         static let guestRolesTitle = String(localized: "Guest roles")
-        static let missingValue = "–"
     }
 
     let person: PersonItemModel
@@ -54,10 +53,10 @@ struct PersonDetailView: View {
             }
             StatTile(
                 title: Constants.showsTitle,
-                value: viewModel.detail.map { String($0.showCount) } ?? Constants.missingValue)
+                value: viewModel.detail.map { String($0.showCount) })
             StatTile(
                 title: Constants.guestRolesTitle,
-                value: viewModel.detail.map { String($0.guestAppearances.count) } ?? Constants.missingValue)
+                value: viewModel.detail.map { String($0.guestAppearances.count) })
         }
     }
 

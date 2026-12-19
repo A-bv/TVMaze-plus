@@ -421,6 +421,16 @@
         }
       }
     },
+    "Not available" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non disponible"
+          }
+        }
+      }
+    },
     "On TV %@ evening" : {
       "localizations" : {
         "fr" : {
