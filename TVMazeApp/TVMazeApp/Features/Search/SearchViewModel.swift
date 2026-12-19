@@ -34,6 +34,15 @@ final class SearchViewModel {
         self.service = service
     }
 
+    var announcement: String? {
+        switch state {
+        case .idle, .loading: nil
+        case .loaded(let shows, _): String(localized: "\(shows.count) results")
+        case .loadedPeople(let people, _): String(localized: "\(people.count) results")
+        case .failed: String(localized: "Something went wrong")
+        }
+    }
+
     func search(entry: String, scope: SearchScope) async {
         guard !entry.isEmpty else {
             state = .idle

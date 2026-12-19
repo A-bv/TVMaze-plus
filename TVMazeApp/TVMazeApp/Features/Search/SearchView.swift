@@ -64,6 +64,11 @@ struct SearchView: View {
                     submittedSearch = ""
                 }
             }
+            .onChange(of: viewModel.state) {
+                if let announcement = viewModel.announcement {
+                    AccessibilityNotification.Announcement(announcement).post()
+                }
+            }
             .task(id: SearchQuery(entry: submittedSearch, scope: scope)) {
                 await viewModel.search(entry: submittedSearch, scope: scope)
             }

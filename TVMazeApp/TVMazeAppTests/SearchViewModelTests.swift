@@ -38,6 +38,18 @@ struct SearchViewModelTests {
         #expect(sut.state == .failed)
     }
 
+    @Test func viewModel_whenSearchEnds_announcesTheResult() async {
+        let found = makeSut(service: MockTVMazeAPIService(mockedShows: FakeShowSearchData.makeShows()))
+        let failed = makeSut(service: MockTVMazeAPIService(mockedShows: [], error: TVMazeAPIServiceError.invalidResponse))
+        #expect(found.announcement == nil)
+
+        await found.loadShows(entry: "girls")
+        await failed.loadShows(entry: "girls")
+
+        #expect(found.announcement?.contains("\(FakeShowSearchData.makeShows().count)") == true)
+        #expect(failed.announcement == String(localized: "Something went wrong"))
+    }
+
     @Test func viewModel_whenEntryIsEmpty_doesNotSearch() async {
         let service = MockTVMazeAPIService(mockedShows: [])
         let sut = makeSut(service: service)

@@ -29,5 +29,8 @@ struct LoadingErrorView: View {
             }
             .buttonStyle(NeumorphicButtonStyle())
         }
+        .onAppear {
+            AccessibilityNotification.Announcement(Constants.title).post()
+        }
     }
 }

@@ -76,6 +76,9 @@ struct EpisodeDetailView: View {
         .id(episode.id)
         .background(.surface)
         .heroNavigationBar(title: episode.name)
+        .onChange(of: episode.id) {
+            AccessibilityNotification.ScreenChanged().post()
+        }
         .task(id: episode.id) {
             await viewModel.loadGuests()
         }
