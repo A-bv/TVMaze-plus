@@ -12,6 +12,7 @@ struct RemoveFavoriteButton: View {
     private enum Constants {
         static let title = String(localized: "Remove from favorites")
         static let icon = "heart.slash"
+        static let touchInset: CGFloat = -10
         static let badgeIcon = "minus.circle.fill"
     }
 
@@ -41,6 +42,7 @@ struct RemoveFavoriteButton: View {
                     .font(.title2)
                     .symbolRenderingMode(.palette)
                     .foregroundStyle(.white, .red)
+                    .contentShape(.rect.inset(by: Constants.touchInset))
             }
             .accessibilityLabel(Text(AttributedString("\(Constants.title), ") + favorite.name.inSpokenLanguage))
         }
