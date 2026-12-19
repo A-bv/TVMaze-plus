@@ -51,6 +51,7 @@ struct DayStrip: View {
         }
         .toggleStyle(NeumorphicToggleStyle())
         .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
+        .spokenAsChoice(isSelected: selectedDay == day)
     }
 
     /// The abbreviated weekday without its trailing period (French "sam." becomes "sam"), so it takes less room.

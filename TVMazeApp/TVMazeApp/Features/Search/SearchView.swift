@@ -83,6 +83,7 @@ struct SearchView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .toggleStyle(NeumorphicToggleStyle())
+                .spokenAsChoice(isSelected: scope == option)
             }
         }
         .padding()

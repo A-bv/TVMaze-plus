@@ -12,6 +12,7 @@ import SwiftUI
 struct FavoriteToggle: View {
     private enum Constants {
         static let addTitle = String(localized: "Add to favorites")
+        static let removeTitle = String(localized: "Remove from favorites")
         static let savedTitle = String(localized: "In favorites")
         static let addIcon = "heart"
         static let savedIcon = "heart.fill"
@@ -43,5 +44,7 @@ struct FavoriteToggle: View {
                 .frame(maxWidth: .infinity, minHeight: Constants.minHeight)
         }
         .toggleStyle(NeumorphicToggleStyle())
+        .accessibilityLabel(saved == nil ? Constants.addTitle : Constants.removeTitle)
+        .spokenAsButton()
     }
 }

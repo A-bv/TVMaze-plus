@@ -14,6 +14,7 @@ final class TVMazeAppUITests: XCTestCase {
         static let failingSearch = "fail"
         static let noResultsTitle = "No Results"
         static let errorTitle = "Something went wrong"
+        static let dayLabelPattern = "\\w+, \\w+ \\d+, \\d{4}"
         static let spokenSeason = "Season "
         static let addLabel = "Add to favorites, Girls"
         static let removeHeartLabel = "Remove from favorites, Girls"
@@ -45,7 +46,7 @@ final class TVMazeAppUITests: XCTestCase {
 
         let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: .now) ?? .now
         let dayLabel = tomorrow.formatted(Date.FormatStyle(date: .complete, time: .omitted, locale: Constants.appLocale))
-        app.switches[dayLabel].firstMatch.tap()
+        app.buttons[dayLabel].firstMatch.tap()
 
         let weekday = tomorrow.formatted(Date.FormatStyle(locale: Constants.appLocale).weekday(.wide))
         let tomorrowTitle = Constants.tomorrowTitlePrefix + weekday
@@ -177,7 +178,7 @@ final class TVMazeAppUITests: XCTestCase {
         let tabBar = app.tabBars.firstMatch.frame
         let floatingBarTop = tabBar.minY - tabBar.height * Constants.floatingBarBlurHeights
         let navigationBar = app.navigationBars.firstMatch.frame
-        let dayTiles = app.switches.allElementsBoundByIndex.map(\.frame)
+        let dayTiles = app.buttons.matching(NSPredicate(format: "label MATCHES %@", Constants.dayLabelPattern)).allElementsBoundByIndex.map(\.frame)
         try app.performAccessibilityAudit { issue in
             guard let element = issue.element else { return false }
             // System bar buttons keep their size and show the Large Content Viewer instead.
