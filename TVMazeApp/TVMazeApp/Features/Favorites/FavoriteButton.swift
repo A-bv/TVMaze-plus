@@ -13,8 +13,8 @@ struct FavoriteButton: View {
         static let buttonSize: CGFloat = 44
         static let addIcon = "heart"
         static let removeIcon = "heart.fill"
-        static let addAccessibilityLabel = String(localized: "Add to favorites")
-        static let removeAccessibilityLabel = String(localized: "Remove from favorites")
+        static let addTitle = String(localized: "Add to favorites")
+        static let removeTitle = String(localized: "Remove from favorites")
     }
 
     let show: ShowItemModel
@@ -41,6 +41,6 @@ struct FavoriteButton: View {
                 .frame(width: buttonSize, height: buttonSize)
                 .contentShape(.rect)
         }
-        .accessibilityLabel(saved == nil ? Constants.addAccessibilityLabel : Constants.removeAccessibilityLabel)
+        .accessibilityLabel(Text(verbatim: "\(saved == nil ? Constants.addTitle : Constants.removeTitle), \(show.name)"))
     }
 }
