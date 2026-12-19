@@ -30,14 +30,6 @@ struct HeroNavigationBar: ViewModifier {
             .toolbarBackgroundVisibility(isPastHeader ? .visible : .hidden, for: .navigationBar)
             .toolbarColorScheme(isPastHeader ? colorScheme : .dark, for: .navigationBar)
             .scrollEdgeEffectHidden(!isPastHeader, for: .top)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    if isPastHeader {
-                        Text(title)
-                            .font(.headline)
-                    }
-                }
-            }
     }
 }
 
