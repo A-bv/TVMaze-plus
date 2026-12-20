@@ -24,5 +24,7 @@ struct StatTileRow<Content: View>: View {
         layout {
             content()
         }
+        // Gives every tile the height of the tallest one.
+        .fixedSize(horizontal: false, vertical: true)
     }
 }

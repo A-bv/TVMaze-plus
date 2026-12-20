@@ -40,7 +40,7 @@ struct StatTile: View {
                 .foregroundStyle(.secondaryText)
         }
         .padding(.horizontal, Constants.horizontalPadding)
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.vertical, Constants.verticalPadding)
         .softTile(cornerRadius: Constants.cornerRadius)
         .accessibilityElement(children: .combine)
