@@ -113,12 +113,42 @@
         }
       }
     },
+    "Action" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Action"
+          }
+        }
+      }
+    },
     "Add to favorites" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter aux favoris"
+          }
+        }
+      }
+    },
+    "Adult" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adulte"
+          }
+        }
+      }
+    },
+    "Adventure" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aventure"
           }
         }
       }
@@ -149,6 +179,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autres titres"
+          }
+        }
+      }
+    },
+    "Anime" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anime"
           }
         }
       }
@@ -213,12 +253,42 @@
         }
       }
     },
+    "Children" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enfants"
+          }
+        }
+      }
+    },
+    "Comedy" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comédie"
+          }
+        }
+      }
+    },
     "Crew" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Équipe technique"
+          }
+        }
+      }
+    },
+    "Crime" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Policier"
           }
         }
       }
@@ -263,12 +333,32 @@
         }
       }
     },
+    "DIY" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bricolage"
+          }
+        }
+      }
+    },
     "Done" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        }
+      }
+    },
+    "Drama" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drame"
           }
         }
       }
@@ -303,12 +393,52 @@
         }
       }
     },
+    "Espionage" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espionnage"
+          }
+        }
+      }
+    },
+    "Family" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Famille"
+          }
+        }
+      }
+    },
+    "Fantasy" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fantastique"
+          }
+        }
+      }
+    },
     "Favorites" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favoris"
+          }
+        }
+      }
+    },
+    "Food" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuisine"
           }
         }
       }
@@ -373,6 +503,26 @@
         }
       }
     },
+    "History" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Histoire"
+          }
+        }
+      }
+    },
+    "Horror" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horreur"
+          }
+        }
+      }
+    },
     "In Development" : {
       "localizations" : {
         "fr" : {
@@ -423,6 +573,16 @@
         }
       }
     },
+    "Legal" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judiciaire"
+          }
+        }
+      }
+    },
     "List" : {
       "localizations" : {
         "fr" : {
@@ -433,12 +593,52 @@
         }
       }
     },
+    "Medical" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Médical"
+          }
+        }
+      }
+    },
+    "Music" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musique"
+          }
+        }
+      }
+    },
+    "Mystery" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mystère"
+          }
+        }
+      }
+    },
     "Name" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom"
+          }
+        }
+      }
+    },
+    "Nature" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nature"
           }
         }
       }
@@ -603,6 +803,16 @@
         }
       }
     },
+    "Romance" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Romance"
+          }
+        }
+      }
+    },
     "Running" : {
       "localizations" : {
         "fr" : {
@@ -639,6 +849,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "S%@ É%@"
+          }
+        }
+      }
+    },
+    "Science-Fiction" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Science-fiction"
           }
         }
       }
@@ -819,6 +1039,26 @@
         }
       }
     },
+    "Sports" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sport"
+          }
+        }
+      }
+    },
+    "Supernatural" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surnaturel"
+          }
+        }
+      }
+    },
     "Tap the heart on a show to keep it here." : {
       "localizations" : {
         "fr" : {
@@ -839,6 +1079,16 @@
         }
       }
     },
+    "Thriller" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thriller"
+          }
+        }
+      }
+    },
     "To Be Determined" : {
       "localizations" : {
         "fr" : {
@@ -855,6 +1105,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "À voir ce soir"
+          }
+        }
+      }
+    },
+    "Travel" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voyage"
           }
         }
       }
@@ -939,12 +1199,32 @@
         }
       }
     },
+    "War" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guerre"
+          }
+        }
+      }
+    },
     "Website" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Site web"
+          }
+        }
+      }
+    },
+    "Western" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Western"
           }
         }
       }

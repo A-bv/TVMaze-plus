@@ -17,6 +17,36 @@ struct ShowTransformer {
             "To Be Determined": String(localized: "To Be Determined"),
             "In Development": String(localized: "In Development")
         ]
+        static let genres = [
+            "Action": String(localized: "Action"),
+            "Adult": String(localized: "Adult"),
+            "Adventure": String(localized: "Adventure"),
+            "Anime": String(localized: "Anime"),
+            "Children": String(localized: "Children"),
+            "Comedy": String(localized: "Comedy"),
+            "Crime": String(localized: "Crime"),
+            "DIY": String(localized: "DIY"),
+            "Drama": String(localized: "Drama"),
+            "Espionage": String(localized: "Espionage"),
+            "Family": String(localized: "Family"),
+            "Fantasy": String(localized: "Fantasy"),
+            "Food": String(localized: "Food"),
+            "History": String(localized: "History"),
+            "Horror": String(localized: "Horror"),
+            "Legal": String(localized: "Legal"),
+            "Medical": String(localized: "Medical"),
+            "Music": String(localized: "Music"),
+            "Mystery": String(localized: "Mystery"),
+            "Nature": String(localized: "Nature"),
+            "Romance": String(localized: "Romance"),
+            "Science-Fiction": String(localized: "Science-Fiction"),
+            "Sports": String(localized: "Sports"),
+            "Supernatural": String(localized: "Supernatural"),
+            "Thriller": String(localized: "Thriller"),
+            "Travel": String(localized: "Travel"),
+            "War": String(localized: "War"),
+            "Western": String(localized: "Western")
+        ]
     }
 
     func transform(_ show: Show) -> ShowItemModel {
@@ -27,7 +57,7 @@ struct ShowTransformer {
             years: buildTimeRange(start: show.premiered, end: show.ended),
             status: Constants.statuses[show.status] ?? show.status,
             channel: show.network?.name ?? show.webChannel?.name,
-            genres: show.genres.joined(separator: ", "),
+            genres: show.genres.map { Constants.genres[$0] ?? $0 }.joined(separator: ", "),
             rating: show.rating.average.map { String(format: "%.1f", $0) },
             largePosterURL: makeURL(string: show.image?.original),
             summary: cleanSummary(htmlSummary: show.summary),
