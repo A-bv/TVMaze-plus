@@ -32,7 +32,7 @@ struct PersonMedallion: View {
             Text(credit.person.name)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(Color.primary)
-            Text(credit.role.inSpokenLanguage)
+            Text(credit.role)
                 .font(.caption)
                 .foregroundStyle(.secondaryText)
         }
@@ -40,5 +40,6 @@ struct PersonMedallion: View {
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)
         .frame(width: Constants.width, alignment: .top)
+        .spokenTitle(credit.person.name) { .role(credit.role, in: $0) }
     }
 }

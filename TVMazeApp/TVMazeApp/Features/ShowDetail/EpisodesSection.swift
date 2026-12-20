@@ -51,6 +51,7 @@ struct EpisodesSection: View {
                             EpisodeRow(episode: episode)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityInputLabels([episode.name])
                     }
                 }
             }

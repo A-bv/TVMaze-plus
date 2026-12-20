@@ -26,20 +26,32 @@ struct UpNextSection: View {
 
     var body: some View {
         DetailSection(title: Constants.title) {
-            ParallaxCarousel(upNext, style: .card(reducesMotion: reducesMotion)) { item in
-                PosterView(url: item.backgroundURL)
-            } overlay: { item in
-                NavigationLink {
-                    EpisodeDetailView(episode: item.episode, show: item.show, service: service)
-                } label: {
-                    card(for: item)
-                }
-                .buttonStyle(.plain)
-                .accessibilityElement(children: .combine)
-            }
-            .frame(height: height)
-            .padding(.horizontal, Constants.horizontalBleed)
+            carousel
         }
+    }
+
+    private var carousel: some View {
+        ParallaxCarousel(upNext, style: .card(reducesMotion: reducesMotion)) { item in
+            PosterView(url: item.backgroundURL)
+        } overlay: { item in
+            NavigationLink {
+                EpisodeDetailView(episode: item.episode, show: item.show, service: service)
+            } label: {
+                card(for: item)
+                    .spokenTitle(item.show.name) { spokenDetails(of: item, in: $0) }
+            }
+            .buttonStyle(.plain)
+            .accessibilityInputLabels([item.show.name])
+        }
+        .frame(height: height)
+        .padding(.horizontal, Constants.horizontalBleed)
+    }
+
+    private func spokenDetails(of item: UpNextItemModel, in locale: Locale) -> AttributedString {
+        .spoken([
+            AttributedString(item.airDate.formatted(.dateTime.weekday(.wide).day().month(.wide).hour().minute().locale(locale))),
+            AttributedString(item.episode.spokenCode(in: locale))
+        ])
     }
 
     private func card(for item: UpNextItemModel) -> some View {
@@ -48,12 +60,11 @@ struct UpNextSection: View {
                 .foregroundStyle(.white)
             Spacer()
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                Text(item.show.name.inSpokenLanguage)
+                Text(item.show.name)
                     .font(.title3.weight(.bold))
                 Text(verbatim: item.episode.label)
                     .font(.footnote.weight(.medium))
                     .lineLimit(Constants.lineLimit)
-                    .accessibilityLabel(Text(item.episode.spoken(item.episode.label, naming: item.episode.name)))
             }
             .foregroundStyle(.white)
         }

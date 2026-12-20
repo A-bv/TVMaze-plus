@@ -15,26 +15,41 @@ struct DayStrip: View {
         static let cornerRadius: CGFloat = 12
         static let weekdayKerning: CGFloat = 0.5
         static let wrappedColumnCounts = [4, 3]
+        static let spokenLabel = String(localized: "Date picker")
+        static let spokenDayHint = String(localized: "Swipe left or right. Double-tap to confirm.")
     }
 
     let days: [Date]
     @Binding var selectedDay: Date
 
     var body: some View {
-        ColumnsLayout(columnCounts: [max(days.count, 1)] + Constants.wrappedColumnCounts) {
-            ForEach(days, id: \.self) { day in
-                dayToggle(for: day)
+        SpokenGroup(
+            label: Constants.spokenLabel,
+            value: String(localized: "Selected date: \(spokenName(of: selectedDay))"),
+            firstIndex: days.firstIndex(of: selectedDay) ?? 0
+        ) { focusedDay, leave in
+            ColumnsLayout(columnCounts: [max(days.count, 1)] + Constants.wrappedColumnCounts) {
+                ForEach(days, id: \.self) { day in
+                    dayToggle(for: day, onSelect: leave)
+                        .spokenGroupElement(
+                            days.firstIndex(of: day),
+                            focus: focusedDay,
+                            hint: selectedDay == day ? Constants.spokenDayHint : nil)
+                }
             }
-        }
-        .transformEnvironment(\.neumorphicMetrics) { metrics in
-            metrics.cornerRadius = Constants.cornerRadius
+            .transformEnvironment(\.neumorphicMetrics) { metrics in
+                metrics.cornerRadius = Constants.cornerRadius
+            }
         }
     }
 
-    private func dayToggle(for day: Date) -> some View {
+    private func dayToggle(for day: Date, onSelect: (() -> Void)?) -> some View {
         Toggle(isOn: Binding(
             get: { selectedDay == day },
-            set: { _ in selectedDay = day }
+            set: { _ in
+                selectedDay = day
+                onSelect?()
+            }
         )) {
             VStack(spacing: Constants.textSpacing) {
                 Text(weekdayName(of: day))
@@ -50,8 +65,12 @@ struct DayStrip: View {
             .padding(.vertical, Constants.verticalPadding)
         }
         .toggleStyle(NeumorphicToggleStyle())
-        .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
+        .accessibilityLabel(spokenName(of: day))
         .spokenAsChoice(isSelected: selectedDay == day)
+    }
+
+    private func spokenName(of day: Date) -> String {
+        day.formatted(.dateTime.weekday(.wide).day().month(.wide))
     }
 
     /// The abbreviated weekday without its trailing period (French "sam." becomes "sam"), so it takes less room.

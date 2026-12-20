@@ -14,6 +14,27 @@ struct TonightItemModel: Equatable {
     let timeSlots: [TimeSlotItemModel]
     let timeZone: TimeZone
     let timeZoneName: String
+
+    var pickAirTime: String? {
+        pickTime(in: .current).map { "\($0) \(timeZoneName)" }
+    }
+
+    func spokenPickAirTime(in locale: Locale) -> String? {
+        pickTime(in: locale).map { String(localized: "\($0), in the \(spokenTimeZoneName(in: locale))", in: locale) }
+    }
+
+    /// VoiceOver would skip the sign or read it as a dash.
+    func spokenTimeZoneName(in locale: Locale) -> String {
+        let offset = timeZoneName
+            .replacing("-", with: String(localized: " minus ", in: locale))
+            .replacing("+", with: String(localized: " plus ", in: locale))
+        return String(localized: "\(offset) time zone", in: locale)
+    }
+
+    private func pickTime(in locale: Locale) -> String? {
+        guard isPickOnTV, let airDate = pick?.episode.airDate else { return nil }
+        return airDate.formatted(Date.FormatStyle(locale: locale, timeZone: timeZone).hour().minute())
+    }
 }
 
 struct ScheduleItemModel: Identifiable, Equatable {

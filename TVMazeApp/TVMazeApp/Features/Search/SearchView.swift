@@ -126,6 +126,7 @@ struct SearchView: View {
                             ShowRow(show: show)
                         }
                         .buttonStyle(NeumorphicButtonStyle())
+                        .accessibilityInputLabels([show.name])
                         .overlay(alignment: .trailing) {
                             FavoriteButton(show: show)
                                 .padding(.trailing, Constants.favoritePadding)

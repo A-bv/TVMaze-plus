@@ -20,11 +20,19 @@ struct EpisodeItemModelTests {
     }
 
     @Test(arguments: [4, nil])
-    func episode_spokenText_spellsOutOnlyTheCode(number: Int?) {
+    func episode_spokenCode_spellsOutTheCodeInTheGivenLanguage(number: Int?) {
         let episode = makeEpisode(number: number)
 
-        #expect(episode.spoken("Netflix · \(episode.code)") == AttributedString("Netflix · \(episode.spokenCode)"))
-        #expect(episode.spokenCode != episode.code)
+        #expect(episode.spokenCode(in: .current) != episode.code)
+        #expect(episode.spokenCode(in: Locale(identifier: "en")).hasPrefix("Season"))
+    }
+
+    @Test func episode_spokenTitle_isItsName() {
+        #expect(makeEpisode().spokenTitle == "Woe's Hollow")
+    }
+
+    @Test func episode_withoutATitle_hasNoSpokenTitle() {
+        #expect(makeEpisode(name: "Episode 4").spokenTitle == nil)
     }
 
     @Test func episode_withAirDateAndRuntime_detailsBoth() {
@@ -41,10 +49,10 @@ struct EpisodeItemModelTests {
 }
 
 extension EpisodeItemModelTests {
-    private func makeEpisode(number: Int? = 4, airDate: Date? = nil, runtime: Int? = nil) -> EpisodeItemModel {
+    private func makeEpisode(name: String = "Woe's Hollow", number: Int? = 4, airDate: Date? = nil, runtime: Int? = nil) -> EpisodeItemModel {
         EpisodeItemModel(
             id: 1,
-            name: "Woe's Hollow",
+            name: name,
             season: 2,
             number: number,
             airDate: airDate,

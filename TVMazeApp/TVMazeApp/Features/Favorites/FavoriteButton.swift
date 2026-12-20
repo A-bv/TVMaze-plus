@@ -13,8 +13,8 @@ struct FavoriteButton: View {
         static let buttonSize: CGFloat = 44
         static let addIcon = "heart"
         static let removeIcon = "heart.fill"
-        static let addTitle = String(localized: "Add to favorites")
-        static let removeTitle = String(localized: "Remove from favorites")
+        static let addTitle: LocalizedStringResource = "Add to favorites"
+        static let removeTitle: LocalizedStringResource = "Remove from favorites"
     }
 
     let show: ShowItemModel
@@ -40,7 +40,9 @@ struct FavoriteButton: View {
                 .foregroundStyle(.tint)
                 .frame(width: buttonSize, height: buttonSize)
                 .contentShape(.rect)
+                .spokenLabel(languageOf: show.name) { locale in
+                    AttributedString("\(String(localized: saved == nil ? Constants.addTitle : Constants.removeTitle, in: locale)), \(show.name)")
+                }
         }
-        .accessibilityLabel(Text(AttributedString("\(saved == nil ? Constants.addTitle : Constants.removeTitle), ") + show.name.inSpokenLanguage))
     }
 }

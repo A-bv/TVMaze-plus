@@ -16,7 +16,6 @@ struct EpisodeRow: View {
         static let textSpacing: CGFloat = 3
         static let ratingIcon = "star.fill"
         static let placeholderIcon = "tv"
-        static let ratingAccessibilityLabel = String(localized: "Rating")
     }
 
     let episode: EpisodeItemModel
@@ -31,8 +30,6 @@ struct EpisodeRow: View {
                 Text(episode.numberedName)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.primary)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(Text(episode.spoken(episode.numberedName, naming: episode.name)))
                 if !episode.details.isEmpty {
                     Text(episode.details)
                         .font(.caption)
@@ -42,14 +39,13 @@ struct EpisodeRow: View {
                     Label(rating, systemImage: Constants.ratingIcon)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.tint)
-                        .accessibilityLabel("\(Constants.ratingAccessibilityLabel) \(rating)")
                 }
             }
             .multilineTextAlignment(.leading)
 
             Spacer(minLength: 0)
         }
-        .accessibilityElement(children: .combine)
+        .spokenTitle(episode.spokenTitle, details: episode.spokenRowDetails(in:))
     }
 
     @ViewBuilder

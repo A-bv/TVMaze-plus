@@ -1,12 +1,72 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    " minus " : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " moins "
+          }
+        }
+      }
+    },
+    " plus " : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " plus "
+          }
+        }
+      }
+    },
     "%@ %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ at %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ à %2$@"
+          }
+        }
+      }
+    },
+    "%@ screen" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écran %@"
+          }
+        }
+      }
+    },
+    "%@ time zone" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fuseau horaire %@"
+          }
+        }
+      }
+    },
+    "%@, in the %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, sur le %2$@"
           }
         }
       }
@@ -173,6 +233,22 @@
         }
       }
     },
+    "Aired from %@ to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aired from %1$@ to %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diffusée de %1$@ à %2$@"
+          }
+        }
+      }
+    },
     "Also known as" : {
       "localizations" : {
         "fr" : {
@@ -189,6 +265,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anime"
+          }
+        }
+      }
+    },
+    "App settings" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages de l’app"
           }
         }
       }
@@ -239,6 +325,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Distribution"
+          }
+        }
+      }
+    },
+    "Channel: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaîne : %@"
           }
         }
       }
@@ -323,6 +419,16 @@
         }
       }
     },
+    "Date picker" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélecteur de date"
+          }
+        }
+      }
+    },
     "Died %@" : {
       "localizations" : {
         "fr" : {
@@ -383,6 +489,26 @@
         }
       }
     },
+    "Episode %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Épisode %@"
+          }
+        }
+      }
+    },
+    "Episode: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Épisode : %@"
+          }
+        }
+      }
+    },
     "Episodes" : {
       "localizations" : {
         "fr" : {
@@ -429,6 +555,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favoris"
+          }
+        }
+      }
+    },
+    "First aired in %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Première diffusion en %@"
           }
         }
       }
@@ -783,6 +919,16 @@
         }
       }
     },
+    "Rating: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note : %@"
+          }
+        }
+      }
+    },
     "Region" : {
       "localizations" : {
         "fr" : {
@@ -799,6 +945,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retirer des favoris"
+          }
+        }
+      }
+    },
+    "Role: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rôle : %@"
           }
         }
       }
@@ -933,6 +1089,22 @@
         }
       }
     },
+    "Season %@ on %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Season %1$@ on %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saison %1$@ sur %2$@"
+          }
+        }
+      }
+    },
     "Season %@, episode %@" : {
       "localizations" : {
         "en" : {
@@ -955,6 +1127,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voir la série"
+          }
+        }
+      }
+    },
+    "Selected date: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date sélectionnée : %@"
           }
         }
       }
@@ -1009,6 +1191,16 @@
         }
       }
     },
+    "Show: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Série : %@"
+          }
+        }
+      }
+    },
     "Shows" : {
       "localizations" : {
         "fr" : {
@@ -1049,12 +1241,42 @@
         }
       }
     },
+    "Suggestion for %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggestion pour %@"
+          }
+        }
+      }
+    },
+    "Suggestion for tonight" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggestion pour ce soir"
+          }
+        }
+      }
+    },
     "Supernatural" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Surnaturel"
+          }
+        }
+      }
+    },
+    "Swipe left or right. Double-tap to confirm." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balayez horizontalement. Touchez deux fois pour confirmer."
           }
         }
       }

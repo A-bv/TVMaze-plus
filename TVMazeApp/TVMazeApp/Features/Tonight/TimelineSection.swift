@@ -17,13 +17,15 @@ struct TimelineSection: View {
     let regionName: String
     let timeZone: TimeZone
     let timeZoneName: String
+    let spokenTimeZoneName: String
     let timeSlots: [TimeSlotItemModel]
 
     var body: some View {
-        DetailSection(title: title) {
-            Text(verbatim: regionName + Constants.separator + timeZoneName)
-                .font(.subheadline)
-                .foregroundStyle(.secondaryText)
+        DetailSection(
+            title: title,
+            subtitle: regionName + Constants.separator + timeZoneName,
+            spokenTitle: "\(title). \(regionName), \(spokenTimeZoneName)"
+        ) {
             if timeSlots.isEmpty {
                 Text(Constants.emptyMessage)
                     .foregroundStyle(.secondaryText)

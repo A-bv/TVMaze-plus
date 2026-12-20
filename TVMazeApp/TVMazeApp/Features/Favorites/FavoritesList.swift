@@ -26,9 +26,10 @@ struct FavoritesList: View {
                 NavigationLink {
                     ShowDetailView(show: favorite.showItem, service: service)
                 } label: {
-                    ShowRow(show: favorite.showItem, detail: viewModel.status(of: favorite, includesTime: true))
+                    ShowRow(show: favorite.showItem) { viewModel.status(of: favorite, includesTime: true, in: $0) }
                 }
                 .buttonStyle(NeumorphicButtonStyle())
+                .accessibilityInputLabels([favorite.name])
                 .disabled(isEditing)
                 .overlay(alignment: .trailing) {
                     if isEditing {

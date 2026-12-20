@@ -76,11 +76,25 @@ final class TonightViewModel {
     }
 
     var timelineTitle: String {
-        isTonight ? Constants.tonightTitle : String(localized: "On TV \(weekday) evening")
+        isTonight ? Constants.tonightTitle : String(localized: "On TV \(weekday(in: .current)) evening")
     }
 
     var pickTitle: String {
-        isTonight ? Constants.tonightPick : String(localized: "Pick for \(weekday)")
+        isTonight ? Constants.tonightPick : String(localized: "Pick for \(weekday(in: .current))")
+    }
+
+    /// The suggestion, its show and its episode, read in one go.
+    func spokenPick(in locale: Locale) -> AttributedString? {
+        guard case .loaded(let tonight) = state, let pick = tonight.pick else { return nil }
+        let kind = isTonight
+            ? String(localized: "Suggestion for tonight", in: locale)
+            : String(localized: "Suggestion for \(weekday(in: locale))", in: locale)
+        let time = tonight.spokenPickAirTime(in: locale)
+        return .spoken([
+            AttributedString(time.map { String(localized: "\(kind) at \($0)", in: locale) } ?? kind),
+            AttributedString(pick.show.name),
+            pick.episode.spokenTitle.map { AttributedString(String(localized: "Episode: \($0)", in: locale)) }
+        ])
     }
 
     var request: ScheduleRequest {
@@ -96,8 +110,8 @@ final class TonightViewModel {
         return tonight.pick
     }
 
-    private var weekday: String {
-        selectedDay.formatted(.dateTime.weekday(.wide))
+    private func weekday(in locale: Locale) -> String {
+        selectedDay.formatted(Date.FormatStyle(locale: locale).weekday(.wide))
     }
 
     func caption(for entry: ScheduleItemModel) -> String {

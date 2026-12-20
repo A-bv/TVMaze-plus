@@ -11,7 +11,7 @@ import SwiftUI
 struct ShowLinkRow: View {
     private enum Constants {
         static let lineLimit = 2
-        static let title = String(localized: "See the show")
+        static let title: LocalizedStringResource = "See the show"
         static let icon = "chevron.forward"
         static let posterWidth: CGFloat = 40
         static let posterHeight: CGFloat = 56
@@ -33,10 +33,10 @@ struct ShowLinkRow: View {
                     .frame(width: Constants.posterWidth, height: Constants.posterHeight)
                     .clipShape(.rect(cornerRadius: Constants.posterCornerRadius))
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                    Text(Constants.title)
+                    Text(String(localized: Constants.title))
                         .font(.caption)
                         .foregroundStyle(.secondaryText)
-                    Text(show.name.inSpokenLanguage)
+                    Text(show.name)
                         .font(.headline)
                         .foregroundStyle(Color.primary)
                         .lineLimit(Constants.lineLimit)
@@ -46,8 +46,8 @@ struct ShowLinkRow: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondaryText)
             }
+            .spokenTitle(show.name) { AttributedString(String(localized: Constants.title, in: $0)) }
         }
         .buttonStyle(NeumorphicButtonStyle())
-        .accessibilityElement(children: .combine)
     }
 }

@@ -27,14 +27,13 @@ struct ScheduleRow: View {
                 .clipShape(.rect(cornerRadius: Constants.posterCornerRadius))
                 .neumorphicShadow()
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                Text(entry.show.name.inSpokenLanguage)
+                Text(entry.show.name)
                     .font(.headline)
                     .lineLimit(Constants.lineLimit)
                 Text(verbatim: entry.episode.label)
                     .font(.subheadline)
                     .foregroundStyle(.secondaryText)
                     .lineLimit(Constants.lineLimit)
-                    .accessibilityLabel(Text(entry.episode.spoken(entry.episode.label, naming: entry.episode.name)))
                 if let channel = entry.show.channel {
                     Text(channel)
                         .font(.caption.weight(.semibold))
@@ -44,6 +43,6 @@ struct ScheduleRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .contentShape(.rect)
-        .accessibilityElement(children: .combine)
+        .spokenTitle(entry.show.name, details: entry.spokenDetails(in:))
     }
 }

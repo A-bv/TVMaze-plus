@@ -14,6 +14,7 @@ struct StringSpokenLanguageTests {
     @Test(arguments: [
         ("A Date with Fate", "en"),
         ("Executive Producer", "en"),
+        ("60 Minutes", "en"),
         ("Dix pour cent", "fr"),
         ("Aucun résumé disponible.", "fr")
     ])

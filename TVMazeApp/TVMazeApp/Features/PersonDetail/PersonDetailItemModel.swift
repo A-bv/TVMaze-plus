@@ -33,4 +33,13 @@ struct GuestAppearanceItemModel: Identifiable, Equatable {
             .compactMap { $0 }
             .joined(separator: " · ")
     }
+
+    func spokenDetails(in locale: Locale) -> AttributedString {
+        .spoken([
+            AttributedString(showName),
+            AttributedString(episode.spokenCode(in: locale)),
+            episode.airDate.map { AttributedString($0.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, locale: locale))) },
+            AttributedString(String(localized: "as \(character)", in: locale))
+        ])
+    }
 }

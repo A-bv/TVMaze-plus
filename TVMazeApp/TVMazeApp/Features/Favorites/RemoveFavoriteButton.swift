@@ -10,7 +10,7 @@ import SwiftUI
 
 struct RemoveFavoriteButton: View {
     private enum Constants {
-        static let title = String(localized: "Remove from favorites")
+        static let title: LocalizedStringResource = "Remove from favorites"
         static let icon = "heart.slash"
         static let touchInset: CGFloat = -10
         static let badgeIcon = "minus.circle.fill"
@@ -29,7 +29,7 @@ struct RemoveFavoriteButton: View {
     var body: some View {
         switch style {
         case .menu:
-            Button(Constants.title, systemImage: Constants.icon, role: .destructive) {
+            Button(String(localized: Constants.title), systemImage: Constants.icon, role: .destructive) {
                 context.delete(favorite)
             }
         case .badge:
@@ -43,8 +43,10 @@ struct RemoveFavoriteButton: View {
                     .symbolRenderingMode(.palette)
                     .foregroundStyle(.white, .red)
                     .contentShape(.rect.inset(by: Constants.touchInset))
+                    .spokenLabel(languageOf: favorite.name) { locale in
+                        AttributedString("\(String(localized: Constants.title, in: locale)), \(favorite.name)")
+                    }
             }
-            .accessibilityLabel(Text(AttributedString("\(Constants.title), ") + favorite.name.inSpokenLanguage))
         }
     }
 }

@@ -39,8 +39,20 @@ struct TonightViewModelTests {
         #expect(sut.pick == (try makeTonight()).pick)
     }
 
+    @Test func viewModel_whenScheduleLoads_speaksItsPickWithItsTimeThenItsShow() async throws {
+        let sut = makeSut(service: try makeService(scheduleCountryCode: "US"))
+
+        await sut.loadSchedule()
+
+        let spokenPick = String(try #require(sut.spokenPick(in: .current)).characters)
+        #expect(spokenPick.hasPrefix(String(localized: "Suggestion for tonight")))
+        #expect(spokenPick.contains(try #require(makeTonight().spokenPickAirTime(in: .current))))
+        #expect(spokenPick.contains(try #require(sut.pick).show.name))
+    }
+
     @Test func viewModel_beforeScheduleLoads_hasNoPick() {
         #expect(makeSut().pick == nil)
+        #expect(makeSut().spokenPick(in: .current) == nil)
     }
 
     @Test func viewModel_captionsAStreamingEpisodeWithItsChannelAndCode() throws {

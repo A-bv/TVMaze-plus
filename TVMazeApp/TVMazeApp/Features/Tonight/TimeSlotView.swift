@@ -18,11 +18,12 @@ struct TimeSlotView: View {
     let timeZone: TimeZone
 
     @Environment(\.tvMazeService) private var service
+    @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
     @State private var isExpanded = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.rowSpacing) {
-            Text(timeSlot.time.formatted(Date.FormatStyle(date: .omitted, time: .shortened, timeZone: timeZone)))
+            Text(airTime)
                 .font(.subheadline.weight(.bold))
                 .monospacedDigit()
                 .foregroundStyle(Color.accentColor)
@@ -34,6 +35,7 @@ struct TimeSlotView: View {
                     ScheduleRow(entry: entry)
                 }
                 .buttonStyle(.plain)
+                .accessibilityInputLabels([entry.show.name])
             }
             if isCollapsible {
                 if !isExpanded {
@@ -44,12 +46,17 @@ struct TimeSlotView: View {
         }
     }
 
+    private var airTime: String {
+        timeSlot.time.formatted(Date.FormatStyle(date: .omitted, time: .shortened, timeZone: timeZone))
+    }
+
+    /// VoiceOver goes through every program, with no button to look for.
     private var isCollapsible: Bool {
-        timeSlot.entries.count > Constants.collapsedCount
+        !isVoiceOverOn && timeSlot.entries.count > Constants.collapsedCount
     }
 
     private var visibleEntries: [ScheduleItemModel] {
-        isExpanded ? timeSlot.entries : Array(timeSlot.entries.prefix(Constants.collapsedCount))
+        isCollapsible && !isExpanded ? Array(timeSlot.entries.prefix(Constants.collapsedCount)) : timeSlot.entries
     }
 
     private var peek: some View {

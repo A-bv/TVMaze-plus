@@ -18,7 +18,8 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
 
     let items: [Item]
     let show: (Item) -> ShowItemModel
-    let caption: (Item) -> Text
+    let caption: (Item) -> String
+    let spokenDetails: (Item, Locale) -> AttributedString
     @ViewBuilder let destination: (Item) -> Destination
 
     @Environment(\.accessibilityReduceMotion) private var reducesMotion
@@ -32,9 +33,9 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
                 destination(item)
             } label: {
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                    Text(show(item).name.inSpokenLanguage)
+                    Text(show(item).name)
                         .font(.headline)
-                    caption(item)
+                    Text(caption(item))
                         .font(.caption)
                 }
                 .foregroundStyle(.white)
@@ -48,9 +49,10 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
                         endPoint: .bottom)
                 }
                 .contentShape(.rect)
+                .spokenTitle(show(item).name) { spokenDetails(item, $0) }
             }
             .buttonStyle(.plain)
-            .accessibilityElement(children: .combine)
+            .accessibilityInputLabels([show(item).name])
         }
         .frame(height: height)
         .padding(.horizontal, Constants.horizontalBleed)

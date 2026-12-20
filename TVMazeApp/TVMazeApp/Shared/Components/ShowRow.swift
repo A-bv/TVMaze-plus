@@ -17,11 +17,11 @@ struct ShowRow: View {
         static let padding: CGFloat = 6
         static let trailingSpace: CGFloat = 44
         static let ratingIcon = "star.fill"
-        static let ratingAccessibilityLabel = String(localized: "Rating")
     }
 
     let show: ShowItemModel
-    var detail: String?
+    /// What to add about the show, in the given language.
+    var detail: (Locale) -> String? = { _ in nil }
 
     var body: some View {
         HStack(spacing: Constants.spacing) {
@@ -30,7 +30,7 @@ struct ShowRow: View {
                 .clipShape(.rect(cornerRadius: Constants.cornerRadius))
 
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                Text(show.name.inSpokenLanguage)
+                Text(show.name)
                     .font(.headline)
                     .foregroundStyle(Color.primary)
                 Text(show.years)
@@ -42,9 +42,8 @@ struct ShowRow: View {
                         .labelStyle(.titleAndIcon)
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.tint)
-                        .accessibilityLabel("\(Constants.ratingAccessibilityLabel) \(rating)")
                 }
-                if let detail {
+                if let detail = detail(.current) {
                     Text(detail)
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary)
@@ -57,5 +56,8 @@ struct ShowRow: View {
             Spacer(minLength: Constants.trailingSpace)
         }
         .padding(Constants.padding)
+        .spokenTitle(show.name) { locale in
+            show.spokenRowDetails(detail: detail(locale), in: locale)
+        }
     }
 }

@@ -28,6 +28,7 @@ struct CreditsCarousel<Destination: View>: View {
                             PersonMedallion(credit: credit)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityInputLabels([credit.person.name])
                     }
                 }
                 .padding(.vertical, Constants.shadowSpace)

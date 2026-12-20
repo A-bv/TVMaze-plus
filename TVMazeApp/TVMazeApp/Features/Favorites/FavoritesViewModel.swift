@@ -69,13 +69,14 @@ final class FavoritesViewModel {
         upNextByShow[showID]?.airDate
     }
 
-    func status(of favorite: SavedShowModel, includesTime: Bool = false, now: Date = .now) -> String {
-        guard let airDate = nextAirDate(of: favorite.id) else { return favorite.status }
+    /// The stored status is in the app's language, so in another language only the next air date is given.
+    func status(of favorite: SavedShowModel, includesTime: Bool = false, in locale: Locale = .current, now: Date = .now) -> String? {
+        guard let airDate = nextAirDate(of: favorite.id) else { return locale.isAppLanguage ? favorite.status : nil }
         let lastWeekDay = Calendar.current.date(byAdding: .day, value: Constants.weekDayCount, to: now) ?? now
         let day: Date.FormatStyle = airDate < lastWeekDay
             ? .dateTime.weekday(.abbreviated)
             : .dateTime.day().month(.abbreviated)
-        return airDate.formatted(includesTime ? day.hour().minute() : day)
+        return airDate.formatted((includesTime ? day.hour().minute() : day).locale(locale))
     }
 
     func sorted(_ favorites: [SavedShowModel], by order: SortOrder) -> [SavedShowModel] {

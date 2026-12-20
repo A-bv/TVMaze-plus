@@ -9,6 +9,10 @@ import Foundation
 
 extension Int {
     var runtimeText: String {
-        Duration.seconds(self * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+        runtimeText(in: .current)
+    }
+
+    func runtimeText(in locale: Locale) -> String {
+        Duration.seconds(self * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated).locale(locale))
     }
 }

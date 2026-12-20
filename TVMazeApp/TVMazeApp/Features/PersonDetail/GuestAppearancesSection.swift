@@ -17,31 +17,39 @@ struct GuestAppearancesSection: View {
 
     let appearances: [GuestAppearanceItemModel]
 
+    @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
     @State private var isExpanded = false
 
     var body: some View {
         DetailSection(title: Constants.title) {
             VStack(alignment: .leading, spacing: Constants.spacing) {
-                ForEach(isExpanded ? appearances : Array(appearances.prefix(Constants.collapsedCount))) { appearance in
+                ForEach(visibleAppearances) { appearance in
                     VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                        Text(appearance.episode.name.inSpokenLanguage)
+                        Text(appearance.episode.name)
                             .font(.subheadline.weight(.semibold))
                         Text(appearance.details)
                             .font(.caption)
                             .foregroundStyle(.secondaryText)
-                            .accessibilityElement(children: .ignore)
-                            .accessibilityLabel(Text(appearance.episode.spoken(appearance.details, naming: appearance.showName)))
-                        Text("as \(appearance.character)")
+                        Text(String(localized: "as \(appearance.character)"))
                             .font(.caption)
                             .foregroundStyle(.tint)
                     }
-                    .accessibilityElement(children: .combine)
+                    .spokenTitle(appearance.episode.name, details: appearance.spokenDetails(in:))
                 }
             }
 
-            if appearances.count > Constants.collapsedCount {
+            if isCollapsible {
                 ShowAllButton(count: appearances.count, isExpanded: $isExpanded)
             }
         }
+    }
+
+    /// VoiceOver goes through the whole list, with no button to look for.
+    private var isCollapsible: Bool {
+        !isVoiceOverOn && appearances.count > Constants.collapsedCount
+    }
+
+    private var visibleAppearances: [GuestAppearanceItemModel] {
+        isCollapsible && !isExpanded ? Array(appearances.prefix(Constants.collapsedCount)) : appearances
     }
 }

@@ -24,14 +24,12 @@ struct EpisodeItemModel: Identifiable, Equatable {
         return String(localized: "S\(String(season)) E\(String(number))")
     }
 
-    var spokenCode: String {
-        guard let number else { return String(localized: "Season \(String(season))") }
-        return String(localized: "Season \(String(season)), episode \(String(number))")
+    var label: String {
+        hasTitle ? "\(code) · \(name)" : code
     }
 
-    var label: String {
-        guard name.wholeMatch(of: /Episode \d+/) == nil else { return code }
-        return "\(code) · \(name)"
+    var hasTitle: Bool {
+        name.wholeMatch(of: /Episode \d+/) == nil
     }
 
     var numberedName: String {
@@ -40,16 +38,12 @@ struct EpisodeItemModel: Identifiable, Equatable {
     }
 
     var details: String {
-        [airDate?.formatted(date: .abbreviated, time: .omitted), runtime?.runtimeText]
-            .compactMap { $0 }
-            .joined(separator: " · ")
+        details(in: .current)
     }
 
-    func spoken(_ text: String, naming title: String? = nil) -> AttributedString {
-        var spokenText = AttributedString(text.replacing(code, with: spokenCode))
-        if let title, let range = spokenText.range(of: title) {
-            spokenText[range].languageIdentifier = title.spokenLanguage
-        }
-        return spokenText
+    func details(in locale: Locale) -> String {
+        [airDate?.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, locale: locale)), runtime?.runtimeText(in: locale)]
+            .compactMap { $0 }
+            .joined(separator: " · ")
     }
 }

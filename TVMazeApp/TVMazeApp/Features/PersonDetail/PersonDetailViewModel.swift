@@ -58,12 +58,21 @@ final class PersonDetailViewModel {
     }
 
     func subtitle(of person: PersonItemModel) -> String {
-        [
-            person.birthday.map { String(localized: "Born \($0.formatted(date: .long, time: .omitted))") },
-            person.deathday.map { String(localized: "Died \($0.formatted(date: .long, time: .omitted))") },
-            person.country
+        facts(about: person, in: .current).joined(separator: Constants.separator)
+    }
+
+    /// The country is stored in the app's language, so it is only read in that language.
+    func spokenFacts(about person: PersonItemModel, in locale: Locale) -> AttributedString {
+        .spoken(facts(about: person, in: locale).map { AttributedString($0) })
+    }
+
+    private func facts(about person: PersonItemModel, in locale: Locale) -> [String] {
+        let dateStyle = Date.FormatStyle(date: .long, time: .omitted, locale: locale)
+        return [
+            person.birthday.map { String(localized: "Born \($0.formatted(dateStyle))", in: locale) },
+            person.deathday.map { String(localized: "Died \($0.formatted(dateStyle))", in: locale) },
+            locale.isAppLanguage ? person.country : nil
         ]
             .compactMap { $0 }
-            .joined(separator: Constants.separator)
     }
 }

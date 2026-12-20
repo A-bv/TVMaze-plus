@@ -36,11 +36,12 @@ struct FavoritesGrid: View {
                         .aspectRatio(Constants.posterAspectRatio, contentMode: .fit)
                         .clipShape(.rect(cornerRadius: Constants.posterCornerRadius))
                         .neumorphicShadow()
+                        .spokenTitle(favorite.name) { locale in
+                            AttributedString(viewModel.status(of: favorite, includesTime: true, in: locale) ?? "")
+                        }
                 }
                 .buttonStyle(.plain)
                 .disabled(isEditing)
-                .accessibilityLabel(Text(favorite.name.inSpokenLanguage))
-                .accessibilityValue(viewModel.status(of: favorite, includesTime: true))
                 .overlay(alignment: .topLeading) {
                     if isEditing {
                         RemoveFavoriteButton(favorite: favorite, style: .badge)

@@ -13,14 +13,30 @@ struct DetailSection<Content: View>: View {
     }
 
     let title: String
+    var subtitle: String?
+    var spokenTitle: String?
     @ViewBuilder let content: Content
 
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
-            Text(title)
-                .font(.title2.weight(.bold))
+            header
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel(spokenTitle ?? title)
                 .accessibilityAddTraits(.isHeader)
             content
+        }
+        .accessibilityElement(children: .contain)
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: Constants.spacing) {
+            Text(title)
+                .font(.title2.weight(.bold))
+            if let subtitle {
+                Text(subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondaryText)
+            }
         }
     }
 }

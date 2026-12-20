@@ -26,6 +26,7 @@ struct BehindTheCameraSection: View {
                         CreditRow(name: credit.show.name, role: credit.role)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityInputLabels([credit.show.name])
                 }
             }
         }

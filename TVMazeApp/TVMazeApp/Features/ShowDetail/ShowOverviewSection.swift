@@ -29,7 +29,7 @@ struct ShowOverviewSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
             if !show.genres.isEmpty {
-                Text(show.genres.inSpokenLanguage)
+                Text(show.genres)
                     .font(.subheadline)
                     .foregroundStyle(.secondaryText)
             }
@@ -65,8 +65,9 @@ struct ShowOverviewSection: View {
             .font(.title3)
             .buttonStyle(NeumorphicButtonStyle())
 
-            Text(show.summary.inSpokenLanguage)
+            Text(show.summary)
                 .font(.body)
+                .spokenLanguage(of: show.summary)
         }
     }
 }

@@ -30,8 +30,7 @@ struct PersonDetailView: View {
     var body: some View {
         HeroScrollView(imageURL: person.largeImageURL, placeholderIcon: Constants.placeholderIcon) { scrollOffset in
             StretchyHeaderTitle(title: person.name, subtitle: viewModel.subtitle(of: person), scrollOffset: scrollOffset)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(person.name), \(viewModel.subtitle(of: person))")
+                .spokenTitle(person.name) { viewModel.spokenFacts(about: person, in: $0) }
                 .heroShade()
         } content: {
             VStack(alignment: .leading, spacing: Constants.sectionSpacing) {

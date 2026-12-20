@@ -18,17 +18,17 @@ struct CreditRow: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Constants.spacing) {
-            Text(name.inSpokenLanguage)
+            Text(name)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Color.primary)
             Spacer()
-            Text(role.inSpokenLanguage)
+            Text(role)
                 .font(.subheadline)
                 .foregroundStyle(.secondaryText)
                 .multilineTextAlignment(.trailing)
         }
         .padding(.vertical, Constants.verticalPadding)
         .contentShape(.rect)
-        .accessibilityElement(children: .combine)
+        .spokenTitle(name) { .role(role, in: $0) }
     }
 }

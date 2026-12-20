@@ -10,7 +10,6 @@ import SwiftUI
 struct TonightHero: View {
     private enum Constants {
         static let ratingIcon = "star.fill"
-        static let ratingAccessibilityLabel = String(localized: "Rating")
         static let spacing: CGFloat = 8
         static let chipTopPadding: CGFloat = 6
         static let eyebrowKerning: CGFloat = 1.5
@@ -23,8 +22,8 @@ struct TonightHero: View {
 
     let pick: ScheduleItemModel
     let eyebrow: String
-    let timeZone: TimeZone
-    let timeZoneName: String?
+    let airTime: String?
+    let spokenDescription: (Locale) -> AttributedString?
     let scrollOffset: CGFloat
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -35,12 +34,10 @@ struct TonightHero: View {
                 .font(.caption.weight(.bold))
                 .textCase(.uppercase)
                 .kerning(Constants.eyebrowKerning)
-            Text(pick.show.name.inSpokenLanguage)
+            Text(pick.show.name)
                 .font(.largeTitle.weight(.bold))
             Text(verbatim: pick.episode.label)
                 .font(.subheadline)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text(pick.episode.spoken(pick.episode.label, naming: pick.episode.name)))
             chips
                 .padding(.top, Constants.chipTopPadding)
         }
@@ -52,7 +49,8 @@ struct TonightHero: View {
         .heroShade()
         .contentShape(.rect)
         .opacity(max(Constants.minimumOpacity, min(1, 1 - abs(scrollOffset) / Constants.fadeOutDistance)))
-        .accessibilityElement(children: .combine)
+        .spokenLabel(languageOf: pick.show.name) { spokenDescription($0) ?? AttributedString() }
+        .accessibilityInputLabels([pick.show.name])
     }
 
     private var chips: some View {
@@ -68,14 +66,12 @@ struct TonightHero: View {
     private var chipList: some View {
         if let rating = pick.show.rating {
             GlassChip(text: rating, icon: Constants.ratingIcon)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(Constants.ratingAccessibilityLabel) \(rating)")
         }
         if let channel = pick.show.channel {
             GlassChip(text: channel)
         }
-        if let timeZoneName, let airDate = pick.episode.airDate {
-            GlassChip(text: "\(airDate.formatted(Date.FormatStyle(timeZone: timeZone).hour().minute())) \(timeZoneName)")
+        if let airTime {
+            GlassChip(text: airTime)
         }
     }
 }
