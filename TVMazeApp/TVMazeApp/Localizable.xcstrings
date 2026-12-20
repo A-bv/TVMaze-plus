@@ -1191,6 +1191,16 @@
         }
       }
     },
+    "Show original" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir l’original"
+          }
+        }
+      }
+    },
     "Show: %@" : {
       "localizations" : {
         "fr" : {
@@ -1327,6 +1337,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "À voir ce soir"
+          }
+        }
+      }
+    },
+    "Translate" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traduire"
           }
         }
       }

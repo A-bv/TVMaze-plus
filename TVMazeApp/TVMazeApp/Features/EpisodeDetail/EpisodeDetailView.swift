@@ -58,8 +58,7 @@ struct EpisodeDetailView: View {
                     ShowLinkRow(show: show)
                 }
                 if let summary = episode.summary {
-                    Text(summary)
-                        .spokenLanguage(of: summary)
+                    SummaryText(summary: summary)
                 }
                 guests
                 AroundEpisodeSection(

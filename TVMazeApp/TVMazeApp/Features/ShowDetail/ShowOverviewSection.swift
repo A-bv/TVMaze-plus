@@ -65,9 +65,7 @@ struct ShowOverviewSection: View {
             .font(.title3)
             .buttonStyle(NeumorphicButtonStyle())
 
-            Text(show.summary)
-                .font(.body)
-                .spokenLanguage(of: show.summary)
+            SummaryText(summary: show.summary)
         }
     }
 }
