@@ -65,7 +65,10 @@ struct SummaryText: View {
         if translation != nil {
             isShowingTranslation.toggle()
         } else if configuration == nil {
-            configuration = TranslationSession.Configuration(source: Locale.Language(identifier: language))
+            // Without a target, iOS picks one of the iPhone's languages, which may not be the app's.
+            configuration = TranslationSession.Configuration(
+                source: Locale.Language(identifier: language),
+                target: Locale.current.language)
         } else {
             configuration?.invalidate()
         }
