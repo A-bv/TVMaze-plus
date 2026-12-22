@@ -16,6 +16,7 @@ struct UpNextSection: View {
         static let textSpacing: CGFloat = 3
         static let lineLimit = 2
         static let shadeOpacity = 0.85
+        static let shadeFadeHeight: CGFloat = 48
     }
 
     let upNext: [UpNextItemModel]
@@ -55,10 +56,11 @@ struct UpNextSection: View {
     }
 
     private func card(for item: UpNextItemModel) -> some View {
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: 0) {
             GlassChip(text: item.airDate.formatted(.dateTime.weekday().day().month().hour().minute()))
                 .foregroundStyle(.white)
-            Spacer()
+                .padding([.top, .horizontal])
+            Spacer(minLength: 0)
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
                 Text(item.show.name)
                     .font(.title3.weight(.bold))
@@ -67,16 +69,22 @@ struct UpNextSection: View {
                     .lineLimit(Constants.lineLimit)
             }
             .foregroundStyle(.white)
+            .padding([.horizontal, .bottom])
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background { shade }
         }
         .multilineTextAlignment(.leading)
-        .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .background {
-            LinearGradient(
-                colors: [.clear, .black.opacity(Constants.shadeOpacity)],
-                startPoint: .center,
-                endPoint: .bottom)
-        }
         .contentShape(.rect)
+    }
+
+    private var shade: some View {
+        let color = Color.black.opacity(Constants.shadeOpacity)
+        return VStack(spacing: 0) {
+            LinearGradient(colors: [.clear, color], startPoint: .top, endPoint: .bottom)
+                .frame(height: Constants.shadeFadeHeight)
+            color
+        }
+        .padding(.top, -Constants.shadeFadeHeight)
     }
 }
