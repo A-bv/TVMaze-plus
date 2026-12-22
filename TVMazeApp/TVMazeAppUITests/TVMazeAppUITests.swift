@@ -172,6 +172,7 @@ final class TVMazeAppUITests: XCTestCase {
 
     /// The favorite is read with its status after its name.
     /// At the largest text sizes the saved shows sit below Up next, off screen, where the grid hasn't loaded them yet.
+    @MainActor
     private func favorite(in app: XCUIApplication) -> XCUIElement {
         let favorite = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", Constants.showName)).firstMatch
         for _ in 0..<Constants.maxScrolls where !favorite.waitForExistence(timeout: Constants.scrollTimeout) {
