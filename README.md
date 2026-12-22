@@ -153,7 +153,7 @@ Replace `iPhone 17 Pro` with any simulator listed by `xcrun simctl list devices 
 - **Coverage:** unit tests cover the service, the ViewModels, the Transformers and the models with mocks, and the saved favorites with an in-memory database, all without internet.
 - **Real API data:** the tests decode JSON recorded from the real API, including a show with every optional field empty or missing, so decoding is checked against what the API really sends.
 - **UI tests:** `XCUIAutomation` runs a test version of the app on recorded JSON through the Guide, search, favorites, empty results and errors, so the tests need no network and the app holds no test code. They use XCTest, since Swift Testing can't drive the UI.
-- **Accessibility audit:** `performAccessibilityAudit` checks the Guide, search results, show, episode, person and favorites screens, including text size and clipped text, apart from what sits under the floating bars and the system bar buttons.
+- **Accessibility audit:** `performAccessibilityAudit` checks the Guide, search results, show, episode, person and favorites screens, including text size and clipped text, apart from what sits under the floating bars, the system bar buttons, the white bar title, whose picture doesn't load in tests, and the white texts the audit misreads on shades and glass, whose measured contrast passes. The UI tests pass at the default and the largest text sizes; CI runs them at the default size.
 - **Continuous integration:** GitHub Actions runs the unit and UI tests on every push and pull request, and the Tests badge shows the result.
 
 ## Privacy

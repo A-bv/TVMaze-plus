@@ -15,6 +15,8 @@ final class TVMazeAppUITests: XCTestCase {
         static let noResultsTitle = "No Results"
         static let errorTitle = "Something went wrong"
         static let dayLabelPattern = "\\w+, \\w+ \\d+"
+        static let airDatePattern = "\\w+, \\w+ \\d+ at .+"
+        static let spokenSeparator = ". "
         static let spokenSeason = "Season "
         static let addLabel = "Add to favorites, Girls"
         static let removeHeartLabel = "Remove from favorites, Girls"
@@ -27,6 +29,8 @@ final class TVMazeAppUITests: XCTestCase {
         static let tomorrowTitlePrefix = "On TV "
         static let floatingBarBlurHeights: CGFloat = 2
         static let timeout: TimeInterval = 15
+        static let scrollTimeout: TimeInterval = 2
+        static let maxScrolls = 3
         static let longPressDuration: TimeInterval = 1.2
         static let appLocale = Locale(identifier: "en_US")
         static let streamingShow = "Murdoch Mysteries"
@@ -139,7 +143,7 @@ final class TVMazeAppUITests: XCTestCase {
         try auditAboveTabBar(app)
 
         let guest = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", Constants.guestName)).firstMatch
-        tapWhenHittable(guest)
+        tapWhenHittable(guest, in: app)
         XCTAssertTrue(app.staticTexts[Constants.knownForTitle].waitForExistence(timeout: Constants.timeout))
         try auditAboveTabBar(app)
 
@@ -166,19 +170,28 @@ final class TVMazeAppUITests: XCTestCase {
         try auditAboveTabBar(app)
     }
 
-    /// The title is read along with the region and its time zone.
-    @MainActor
     /// The favorite is read with its status after its name.
+    /// At the largest text sizes the saved shows sit below Up next, off screen, where the grid hasn't loaded them yet.
     private func favorite(in app: XCUIApplication) -> XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", Constants.showName)).firstMatch
+        let favorite = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", Constants.showName)).firstMatch
+        for _ in 0..<Constants.maxScrolls where !favorite.waitForExistence(timeout: Constants.scrollTimeout) {
+            app.swipeUp()
+        }
+        return favorite
     }
 
+    /// The title is read along with the region and its time zone.
+    @MainActor
     private func listingsTitle(_ title: String, in app: XCUIApplication) -> XCUIElement {
         app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
     }
 
     @MainActor
-    private func tapWhenHittable(_ element: XCUIElement) {
+    /// At the largest text sizes the element may sit below the screen, so it scrolls to it first.
+    private func tapWhenHittable(_ element: XCUIElement, in app: XCUIApplication) {
+        for _ in 0..<Constants.maxScrolls where element.exists && !element.isHittable {
+            app.swipeUp()
+        }
         let hittable = expectation(for: NSPredicate(format: "isHittable == true"), evaluatedWith: element)
         wait(for: [hittable], timeout: Constants.timeout)
         element.tap()
@@ -189,6 +202,8 @@ final class TVMazeAppUITests: XCTestCase {
         let tabBar = app.tabBars.firstMatch.frame
         let floatingBarTop = tabBar.minY - tabBar.height * Constants.floatingBarBlurHeights
         let navigationBar = app.navigationBars.firstMatch.frame
+        let upNextShows = app.buttons.matching(NSPredicate(format: "label MATCHES %@", ".*" + Constants.airDatePattern)).allElementsBoundByIndex
+            .compactMap { $0.label.components(separatedBy: Constants.spokenSeparator).first }
         let dayTiles = app.buttons.matching(NSPredicate(format: "label MATCHES %@", Constants.dayLabelPattern)).allElementsBoundByIndex.map(\.frame)
         try app.performAccessibilityAudit { issue in
             guard let element = issue.element else { return false }
@@ -199,10 +214,17 @@ final class TVMazeAppUITests: XCTestCase {
             // On 402-point-wide iPhones the audit flags the Sunday tile's "SUN" and "20" even in black:
             // its own screenshot shows "SUN" in #4B5366 on #E9EDF3, a 6.9:1 contrast, above the 4.5:1 minimum.
             let isDayTileContrast = issue.auditType == .contrast && dayTiles.contains { $0.contains(element.frame) }
+            // At the largest text sizes the audit flags the episode's show line, white on the picture's shade:
+            // its own screenshot shows the lightest shade behind it at #57595B, a 7:1 contrast, above the 4.5:1 minimum.
+            // At the largest text sizes the audit flags the Up next card's white texts, yet its own screenshots
+            // show the date chip at #656970 (5.5:1) and the title on #1A1A1A (17:1), above the 4.5:1 minimum.
+            let isUpNextCardText = issue.auditType == .contrast
+                && (upNextShows.contains(element.label) || element.label.range(of: Constants.airDatePattern, options: .regularExpression) != nil)
+            let isShadedShowLine = issue.auditType == .contrast && element.label.hasPrefix(Constants.streamingShow + " · ")
             // Episode codes are shown as "S9 E6" and spoken as "Season 9, episode 6":
             // the audit takes the longer spoken text for text cut off on screen.
             let isSpokenEpisodeCode = issue.auditType == .textClipped && element.label.contains(Constants.spokenSeason)
-            return isBarButtonText || isBarTitle || isDayTileContrast || isSpokenEpisodeCode || element.frame.maxY > floatingBarTop
+            return isBarButtonText || isBarTitle || isDayTileContrast || isShadedShowLine || isUpNextCardText || isSpokenEpisodeCode || element.frame.maxY > floatingBarTop
         }
     }
 
