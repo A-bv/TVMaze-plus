@@ -26,14 +26,15 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 - Open a show to see its episodes, cast, crew and pictures.
 - Open an episode to see its guests and crew.
 - Open a person to see the shows they're known for.
-- Save shows to your favorites, shown as a grid or a list.
+- Save shows to your favorites, shown as a grid or a list and sorted by date added, next episode, name or rating.
 - See when the next episode of each favorite airs.
 - Open screens you've already seen, even offline.
+- Choose the region of the listings in Settings.
 - Use the app in English or French, in light or dark mode.
 
 ## Interface
 
-- **Liquid Glass (iOS 26):** Apple's see-through material, used only on what floats over the content: the back button, the tab bar, labels over pictures and the season buttons.
+- **Liquid Glass (iOS 26):** Apple's see-through material, used only on what floats over the content: the back button, the Settings button, the tab bar, labels over pictures and the season buttons.
 - **Tabs (iOS 18):** Search has its own round button beside the tab bar, as in Apple's apps.
 - **Search:** the standard iOS search bar, and the search runs when you tap Search on the keyboard.
 - **Empty states (iOS 17):** the system's empty screen says what to do before a search, after an error or when nothing is found.
@@ -145,7 +146,7 @@ xcodebuild test -project TVMazeApp/TVMazeApp.xcodeproj -scheme TVMazeApp \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
-Replace `iPhone 17 Pro` with any simulator listed by `xcrun simctl list devices available`.
+Replace `iPhone 17 Pro` with any iPhone simulator on iOS 26.5 or later listed by `xcrun simctl list devices available`.
 
 ## Tests
 
@@ -153,8 +154,8 @@ Replace `iPhone 17 Pro` with any simulator listed by `xcrun simctl list devices 
 - **Coverage:** unit tests cover the service, the ViewModels, the Transformers and the models with mocks, and the saved favorites with an in-memory database, all without internet.
 - **Real API data:** the tests decode JSON recorded from the real API, including a show with every optional field empty or missing, so decoding is checked against what the API really sends.
 - **UI tests:** `XCUIAutomation` runs a test version of the app on recorded JSON through the Guide, search, favorites, empty results and errors, so the tests need no network and the app holds no test code. They use XCTest, since Swift Testing can't drive the UI.
-- **Accessibility audit:** `performAccessibilityAudit` checks the Guide, search results, show, episode, person and favorites screens, including text size and clipped text, apart from what sits under the floating bars, the system bar buttons, the white bar title, whose picture doesn't load in tests, and the white texts the audit misreads on shades and glass, whose measured contrast passes. The UI tests pass at the default and the largest text sizes; CI runs them at the default size.
-- **Continuous integration:** GitHub Actions runs the unit and UI tests on every push and pull request, and the Tests badge shows the result.
+- **Accessibility audit:** `performAccessibilityAudit` checks the Guide, search results, show, episode, person and favorites screens, including text size and clipped text. It leaves out what sits under the floating bars and the system bar buttons, and the episode codes it reads as clipped because "S9 E6" is spoken as "Season 9, episode 6". For contrast, it also leaves out the white bar title, whose picture doesn't load in tests, and the texts it misreads on day tiles, shades and glass, whose measured contrast passes. The UI tests pass at the default and the largest text sizes; CI runs them at the default size.
+- **Continuous integration:** GitHub Actions runs the unit and UI tests on every push to main and every pull request that changes more than the docs, and the Tests badge shows the result.
 
 ## Privacy
 
