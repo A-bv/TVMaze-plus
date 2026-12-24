@@ -8,6 +8,7 @@
 import Foundation
 @testable import TVMazeApp
 
+@MainActor
 final class MockTVMazeAPIService: TVMazeAPIService {
     private let mockedShows: [ShowSearchModel]
     private let error: Error?

@@ -38,14 +38,15 @@ final class PersonDetailViewModel {
         if case .loaded = state { return }
         state = .loading
         do {
-            let castCredits = try await service.fetchCastCredits(personID: personID)
-            let crewCredits = try await service.fetchCrewCredits(personID: personID)
-            let guestCredits = try await service.fetchGuestCredits(personID: personID)
-            if Task.isCancelled { return }
-            state = .loaded(transformer.transform(
+            async let castCredits = service.fetchCastCredits(personID: personID)
+            async let crewCredits = service.fetchCrewCredits(personID: personID)
+            async let guestCredits = service.fetchGuestCredits(personID: personID)
+            let detail = try await transformer.transform(
                 castCredits: castCredits,
                 crewCredits: crewCredits,
-                guestCredits: guestCredits))
+                guestCredits: guestCredits)
+            if Task.isCancelled { return }
+            state = .loaded(detail)
         } catch {
             if Task.isCancelled { return }
             state = .failed(LoadingFailure(error))
