@@ -7,9 +7,17 @@ on:
   pull_request:
     paths-ignore: ['**.md', 'docs/**', LICENSE]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   tests:
     runs-on: macos-26-intel
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - name: Boot an iPhone 17 Pro simulator
