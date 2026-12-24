@@ -223,11 +223,44 @@ struct TVMazeAPIServiceTests {
         }
         #expect(mockedSession.cachePolicies == [.useProtocolCachePolicy])
     }
+
+    @Test func service_whenThereAreTooManyRequests_triesOnceMore() async throws {
+        let mockedSession = MockedURLSession(fakeData: Data("[]".utf8), statusCode: 200, failedStatusCodes: [429])
+        let sut = makeSut(session: mockedSession)
+
+        #expect(try await sut.fetchShows(name: "girls") == [])
+        #expect(mockedSession.cachePolicies == [.useProtocolCachePolicy, .useProtocolCachePolicy])
+    }
+
+    @Test func service_whenThereAreStillTooManyRequests_returnsTheCachedResponse() async throws {
+        let mockedSession = MockedURLSession(fakeData: Data("[]".utf8), statusCode: 200, failedStatusCodes: [429, 429])
+        let sut = makeSut(session: mockedSession)
+
+        #expect(try await sut.fetchShows(name: "girls") == [])
+        #expect(mockedSession.cachePolicies == [.useProtocolCachePolicy, .useProtocolCachePolicy, .returnCacheDataDontLoad])
+    }
+
+    @Test func service_whenTheServerFails_returnsTheCachedResponse() async throws {
+        let mockedSession = MockedURLSession(fakeData: Data("[]".utf8), statusCode: 200, failedStatusCodes: [500])
+        let sut = makeSut(session: mockedSession)
+
+        #expect(try await sut.fetchShows(name: "girls") == [])
+        #expect(mockedSession.cachePolicies == [.useProtocolCachePolicy, .returnCacheDataDontLoad])
+    }
+
+    @Test func service_whenTheServerFailsWithNothingCached_throwsUnavailable() async {
+        let mockedSession = MockedURLSession(fakeData: Data(), statusCode: 500)
+        let sut = makeSut(session: mockedSession)
+
+        await #expect(throws: TVMazeAPIServiceError.unavailable) {
+            try await sut.fetchShows(name: "girls")
+        }
+    }
 }
 
 extension TVMazeAPIServiceTests {
     private func makeSut(session: DataSession) -> TVMazeAPIService {
-        TVMazeAPIServiceImpl(session: session)
+        TVMazeAPIServiceImpl(session: session, retryDelay: .zero)
     }
 
     private func makeDay() throws -> Date {
@@ -238,13 +271,15 @@ extension TVMazeAPIServiceTests {
 private final class MockedURLSession: DataSession {
     private let fakeData: Data
     private let statusCode: Int
+    private var failedStatusCodes: [Int]
     private let networkError: URLError?
     private(set) var requestedURL: URL?
     private(set) var cachePolicies: [URLRequest.CachePolicy] = []
 
-    init(fakeData: Data, statusCode: Int, networkError: URLError? = nil) {
+    init(fakeData: Data, statusCode: Int, failedStatusCodes: [Int] = [], networkError: URLError? = nil) {
         self.fakeData = fakeData
         self.statusCode = statusCode
+        self.failedStatusCodes = failedStatusCodes
         self.networkError = networkError
     }
 
@@ -256,7 +291,7 @@ private final class MockedURLSession: DataSession {
         }
         guard let url = request.url, let fakeResponse: URLResponse = HTTPURLResponse(
             url: url,
-            statusCode: statusCode,
+            statusCode: failedStatusCodes.isEmpty ? statusCode : failedStatusCodes.removeFirst(),
             httpVersion: nil,
             headerFields: nil)
         else {

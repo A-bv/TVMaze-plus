@@ -8,5 +8,6 @@
 enum TVMazeAPIServiceError: Error {
     case invalidURL
     case invalidResponse
+    case unavailable
     case decodingError
 }

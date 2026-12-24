@@ -25,6 +25,7 @@ final class FakeDataSession: DataSession {
 
     func data(for request: URLRequest) async throws -> (Data, URLResponse) {
         guard let url = request.url else { throw URLError(.badURL) }
+        if request.cachePolicy == .returnCacheDataDontLoad { throw URLError(.resourceUnavailable) }
         let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         let search = query.first { $0.name == "q" }?.value
         let embeds = query.compactMap(\.value)

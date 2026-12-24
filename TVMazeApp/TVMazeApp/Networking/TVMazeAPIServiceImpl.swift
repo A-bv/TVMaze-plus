@@ -10,6 +10,9 @@ import Foundation
 final class TVMazeAPIServiceImpl: TVMazeAPIService {
     private enum Constant {
         static let successCode = 200
+        static let tooManyRequestsCode = 429
+        static let serverErrorCodes = 500...599
+        static let retryDelay = Duration.seconds(3)
         static let baseURL = "https://api.tvmaze.com"
         static let showSearchPath = "/search/shows"
         static let peopleSearchPath = "/search/people"
@@ -34,9 +37,11 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
     }
 
     private let session: DataSession
+    private let retryDelay: Duration
 
-    init(session: DataSession = URLSession.shared) {
+    init(session: DataSession = URLSession.shared, retryDelay: Duration = Constant.retryDelay) {
         self.session = session
+        self.retryDelay = retryDelay
     }
 
     func fetchShows(name: String) async throws -> [ShowSearchModel] {
@@ -110,11 +115,7 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
         }
 
         let url = endpoint.appending(queryItems: queryItems)
-        let (data, response) = try await data(from: url)
-
-        guard let response = response as? HTTPURLResponse, response.statusCode == Constant.successCode else {
-            throw TVMazeAPIServiceError.invalidResponse
-        }
+        let data = try await data(from: url)
 
         do {
             return try JSONDecoder().decode(Model.self, from: data)
@@ -123,11 +124,37 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
         }
     }
 
-    private func data(from url: URL) async throws -> (Data, URLResponse) {
+    private func data(from url: URL) async throws -> Data {
         do {
-            return try await session.data(for: URLRequest(url: url))
-        } catch let error as URLError where error.code != .cancelled {
-            return try await session.data(for: URLRequest(url: url, cachePolicy: .returnCacheDataDontLoad))
+            return try await load(URLRequest(url: url))
+        } catch where canUseCache(after: error) {
+            guard let cachedData = try? await load(URLRequest(url: url, cachePolicy: .returnCacheDataDontLoad)) else {
+                throw error
+            }
+            return cachedData
+        }
+    }
+
+    private func canUseCache(after error: Error) -> Bool {
+        if let error = error as? URLError {
+            return error.code != .cancelled
+        }
+        return error as? TVMazeAPIServiceError == .unavailable
+    }
+
+    /// TVmaze asks its clients to wait a little, then try again, when they send too many requests.
+    private func load(_ request: URLRequest, canRetry: Bool = true) async throws -> Data {
+        let (data, response) = try await session.data(for: request)
+        switch (response as? HTTPURLResponse)?.statusCode {
+        case Constant.successCode:
+            return data
+        case Constant.tooManyRequestsCode where canRetry:
+            try await Task.sleep(for: retryDelay)
+            return try await load(request, canRetry: false)
+        case Constant.tooManyRequestsCode, .some(Constant.serverErrorCodes):
+            throw TVMazeAPIServiceError.unavailable
+        default:
+            throw TVMazeAPIServiceError.invalidResponse
         }
     }
 }
