@@ -28,6 +28,11 @@ final class TonightViewModel {
         case failed
     }
 
+    enum Source {
+        case tv
+        case streaming
+    }
+
     struct ScheduleRequest: Equatable {
         let day: Date
         let countryCode: String
@@ -46,6 +51,7 @@ final class TonightViewModel {
         }
     }
     private(set) var state: TonightState = .loading
+    private(set) var failedSource: Source?
     private var loadedRequest: ScheduleRequest?
 
     init(
@@ -125,18 +131,20 @@ final class TonightViewModel {
         guard loadedRequest != request else { return }
         loadedRequest = nil
         state = .loading
-        do {
-            let schedule = try await service.fetchSchedule(date: request.day, countryCode: request.countryCode)
-            let webSchedule = try await service.fetchWebSchedule(date: request.day)
-            if Task.isCancelled { return }
-            state = .loaded(transformer.transform(
-                schedule: schedule,
-                webSchedule: webSchedule,
-                countryCode: request.countryCode))
-            loadedRequest = request
-        } catch {
-            if Task.isCancelled { return }
+        let schedule = try? await service.fetchSchedule(date: request.day, countryCode: request.countryCode)
+        let webSchedule = try? await service.fetchWebSchedule(date: request.day)
+        if Task.isCancelled { return }
+        guard schedule != nil || webSchedule != nil else {
             state = .failed
+            return
+        }
+        failedSource = schedule == nil ? .tv : webSchedule == nil ? .streaming : nil
+        state = .loaded(transformer.transform(
+            schedule: schedule ?? [],
+            webSchedule: webSchedule ?? [],
+            countryCode: request.countryCode))
+        if failedSource == nil {
+            loadedRequest = request
         }
     }
 }

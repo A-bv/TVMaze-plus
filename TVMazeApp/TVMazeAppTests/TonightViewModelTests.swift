@@ -155,6 +155,49 @@ struct TonightViewModelTests {
 
         #expect(sut.state == .failed)
     }
+
+    @Test func viewModel_whenOnlyStreamingFails_keepsTheTVListings() async throws {
+        let service = try makeService(scheduleCountryCode: "US")
+        service.webScheduleError = TVMazeAPIServiceError.invalidResponse
+        let sut = makeSut(service: service)
+
+        await sut.loadSchedule()
+
+        guard case .loaded(let tonight) = sut.state else {
+            Issue.record("The guide is not loaded")
+            return
+        }
+        #expect(tonight.timeSlots == (try makeTonight()).timeSlots)
+        #expect(sut.failedSource == .streaming)
+    }
+
+    @Test func viewModel_whenOnlyTVFails_keepsTheStreamingShows() async throws {
+        let service = try makeService(scheduleCountryCode: "US")
+        service.scheduleError = TVMazeAPIServiceError.invalidResponse
+        let sut = makeSut(service: service)
+
+        await sut.loadSchedule()
+
+        guard case .loaded(let tonight) = sut.state else {
+            Issue.record("The guide is not loaded")
+            return
+        }
+        #expect(tonight.streaming == (try makeTonight()).streaming)
+        #expect(sut.failedSource == .tv)
+    }
+
+    @Test func viewModel_whenASourceFailed_loadsItAgainNextTime() async throws {
+        let service = try makeService(scheduleCountryCode: "US")
+        service.webScheduleError = TVMazeAPIServiceError.invalidResponse
+        let sut = makeSut(service: service)
+
+        await sut.loadSchedule()
+        service.webScheduleError = nil
+        await sut.loadSchedule()
+
+        #expect(sut.state == .loaded(try makeTonight()))
+        #expect(sut.failedSource == nil)
+    }
 }
 
 extension TonightViewModelTests {

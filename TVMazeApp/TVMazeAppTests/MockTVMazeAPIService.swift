@@ -18,6 +18,8 @@ final class MockTVMazeAPIService: TVMazeAPIService {
     var crewCredits: [PersonCrewCreditModel] = []
     var guestCredits: [PersonGuestCreditModel] = []
     var schedules: [String: [ScheduleEpisodeModel]] = [:]
+    var scheduleError: Error?
+    var webScheduleError: Error?
     var webSchedule: [ScheduleEpisodeModel] = []
     var upNext: [Int: ShowUpNextModel] = [:]
     private(set) var fetchCallCount = 0
@@ -61,11 +63,13 @@ final class MockTVMazeAPIService: TVMazeAPIService {
 
     func fetchSchedule(date: Date, countryCode: String) async throws -> [ScheduleEpisodeModel] {
         requestedCountryCodes.append(countryCode)
+        if let scheduleError { throw scheduleError }
         return try respond(with: schedules[countryCode, default: []])
     }
 
     func fetchWebSchedule(date: Date) async throws -> [ScheduleEpisodeModel] {
-        try respond(with: webSchedule)
+        if let webScheduleError { throw webScheduleError }
+        return try respond(with: webSchedule)
     }
 
     func fetchUpNext(showID: Int) async throws -> ShowUpNextModel {

@@ -167,11 +167,13 @@ struct TonightView: View {
             ProgressView()
                 .frame(maxWidth: .infinity)
         case .failed:
-            LoadingErrorView {
-                await viewModel.loadSchedule()
-            }
+            loadingError
         case .loaded(let tonight):
-            if !tonight.streaming.isEmpty {
+            if viewModel.failedSource == .streaming {
+                DetailSection(title: Constants.streamingTitle) {
+                    loadingError
+                }
+            } else if !tonight.streaming.isEmpty {
                 DetailSection(title: Constants.streamingTitle) {
                     ShowCarousel(
                         items: tonight.streaming,
@@ -183,13 +185,25 @@ struct TonightView: View {
                     }
                 }
             }
-            TimelineSection(
-                title: viewModel.timelineTitle,
-                regionName: viewModel.region.name,
-                timeZone: tonight.timeZone,
-                timeZoneName: tonight.timeZoneName,
-                spokenTimeZoneName: tonight.spokenTimeZoneName(in: .current),
-                timeSlots: tonight.timeSlots)
+            if viewModel.failedSource == .tv {
+                DetailSection(title: viewModel.timelineTitle) {
+                    loadingError
+                }
+            } else {
+                TimelineSection(
+                    title: viewModel.timelineTitle,
+                    regionName: viewModel.region.name,
+                    timeZone: tonight.timeZone,
+                    timeZoneName: tonight.timeZoneName,
+                    spokenTimeZoneName: tonight.spokenTimeZoneName(in: .current),
+                    timeSlots: tonight.timeSlots)
+            }
+        }
+    }
+
+    private var loadingError: some View {
+        LoadingErrorView {
+            await viewModel.loadSchedule()
         }
     }
 }
