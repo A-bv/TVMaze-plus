@@ -14,6 +14,7 @@ struct TestHostApp: App {
 
     init() {
         UIView.setAnimationsEnabled(false)
+        UserDefaults.standard.removeObject(forKey: "countryCode")
     }
 
     var body: some Scene {

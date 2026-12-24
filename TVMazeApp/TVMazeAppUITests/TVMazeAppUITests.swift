@@ -42,6 +42,17 @@ final class TVMazeAppUITests: XCTestCase {
         static let guestName = "Karen Aldridge"
         static let knownForTitle = "Known for"
         static let castTitle = "Cast"
+        static let peopleScope = "People"
+        static let personSearch = "adam"
+        static let personName = "Adam Scott"
+        static let settingsTitle = "Settings"
+        static let regionTitle = "Region"
+        static let backButton = "BackButton"
+        static let doneTitle = "Done"
+        static let otherRegion = "Australia"
+        static let frenchTonightTitle = "À la télé ce soir"
+        static let frenchFavoritesTab = "Favoris"
+        static let frenchEmptyFavoritesTitle = "Aucun favori pour l’instant"
     }
 
     override func setUpWithError() throws {
@@ -158,6 +169,49 @@ final class TVMazeAppUITests: XCTestCase {
         app.buttons[Constants.retryTitle].tap()
 
         XCTAssertTrue(errorMessage.waitForNonExistence(timeout: Constants.timeout))
+    }
+
+    @MainActor
+    func testTitlesAreInFrenchOnAFrenchIPhone() {
+        let app = launchedApp(language: "fr", locale: "fr_FR")
+        XCTAssertTrue(listingsTitle(Constants.frenchTonightTitle, in: app).waitForExistence(timeout: Constants.timeout))
+
+        openTab(Constants.frenchFavoritesTab, in: app)
+
+        XCTAssertTrue(app.staticTexts[Constants.frenchEmptyFavoritesTitle].waitForExistence(timeout: Constants.timeout))
+    }
+
+    @MainActor
+    func testPeopleSearchOpensAPerson() {
+        let app = launchedApp()
+        openTab(Constants.searchTab, in: app)
+        app.buttons[Constants.peopleScope].tap()
+        search(Constants.personSearch, in: app)
+        let person = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", Constants.personName)).firstMatch
+        XCTAssertTrue(person.waitForExistence(timeout: Constants.timeout))
+
+        person.tap()
+
+        XCTAssertTrue(app.staticTexts[Constants.knownForTitle].waitForExistence(timeout: Constants.timeout))
+    }
+
+    @MainActor
+    func testChangingTheRegionChangesTheListings() {
+        let app = launchedApp()
+        XCTAssertTrue(listingsTitle(Constants.tonightTitle, in: app).waitForExistence(timeout: Constants.timeout))
+        app.navigationBars.buttons[Constants.settingsTitle].tap()
+        let region = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", Constants.regionTitle)).firstMatch
+        XCTAssertTrue(region.waitForExistence(timeout: Constants.timeout))
+        region.tap()
+        let otherRegion = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", Constants.otherRegion)).firstMatch
+        XCTAssertTrue(otherRegion.waitForExistence(timeout: Constants.timeout))
+        otherRegion.tap()
+        app.navigationBars.buttons[Constants.backButton].tap()
+        app.buttons[Constants.doneTitle].tap()
+
+        let title = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH %@ AND label CONTAINS %@", Constants.tonightTitle, Constants.otherRegion)).firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: Constants.timeout))
     }
 
     @MainActor
@@ -278,9 +332,9 @@ final class TVMazeAppUITests: XCTestCase {
     }
 
     @MainActor
-    private func launchedApp() -> XCUIApplication {
+    private func launchedApp(language: String = "en", locale: String = "en_US") -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         app.launch()
         return app
     }
