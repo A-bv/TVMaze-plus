@@ -8,7 +8,7 @@
 import Foundation
 
 final class TVMazeAPIServiceImpl: TVMazeAPIService {
-    private enum Constant {
+    private enum Constants {
         static let successCode = 200
         static let tooManyRequestsCode = 429
         static let serverErrorCodes = 500...599
@@ -39,60 +39,60 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
     private let session: DataSession
     private let retryDelay: Duration
 
-    init(session: DataSession = URLSession.shared, retryDelay: Duration = Constant.retryDelay) {
+    init(session: DataSession = URLSession.shared, retryDelay: Duration = Constants.retryDelay) {
         self.session = session
         self.retryDelay = retryDelay
     }
 
     func fetchShows(name: String) async throws -> [ShowSearchModel] {
         try await fetch(
-            path: Constant.showSearchPath,
-            queryItems: [URLQueryItem(name: Constant.searchQueryName, value: name)])
+            path: Constants.showSearchPath,
+            queryItems: [URLQueryItem(name: Constants.searchQueryName, value: name)])
     }
 
     func fetchShow(id: Int) async throws -> ShowDetailModel {
-        try await fetch(path: Constant.showPath + String(id), queryItems: embedQueryItems(Constant.showEmbeds))
+        try await fetch(path: Constants.showPath + String(id), queryItems: embedQueryItems(Constants.showEmbeds))
     }
 
     func fetchEpisode(id: Int) async throws -> EpisodeDetailModel {
-        try await fetch(path: Constant.episodePath + String(id), queryItems: embedQueryItems(Constant.episodeEmbeds))
+        try await fetch(path: Constants.episodePath + String(id), queryItems: embedQueryItems(Constants.episodeEmbeds))
     }
 
     func fetchPeople(name: String) async throws -> [PersonSearchModel] {
         try await fetch(
-            path: Constant.peopleSearchPath,
-            queryItems: [URLQueryItem(name: Constant.searchQueryName, value: name)])
+            path: Constants.peopleSearchPath,
+            queryItems: [URLQueryItem(name: Constants.searchQueryName, value: name)])
     }
 
     func fetchCastCredits(personID: Int) async throws -> [PersonCastCreditModel] {
-        try await fetchPersonCredits(personID: personID, path: Constant.castCreditsPath, embed: Constant.showEmbed)
+        try await fetchPersonCredits(personID: personID, path: Constants.castCreditsPath, embed: Constants.showEmbed)
     }
 
     func fetchCrewCredits(personID: Int) async throws -> [PersonCrewCreditModel] {
-        try await fetchPersonCredits(personID: personID, path: Constant.crewCreditsPath, embed: Constant.showEmbed)
+        try await fetchPersonCredits(personID: personID, path: Constants.crewCreditsPath, embed: Constants.showEmbed)
     }
 
     func fetchGuestCredits(personID: Int) async throws -> [PersonGuestCreditModel] {
-        try await fetchPersonCredits(personID: personID, path: Constant.guestCreditsPath, embed: Constant.episodeEmbed)
+        try await fetchPersonCredits(personID: personID, path: Constants.guestCreditsPath, embed: Constants.episodeEmbed)
     }
 
     func fetchSchedule(date: Date, countryCode: String) async throws -> [ScheduleEpisodeModel] {
         try await fetch(
-            path: Constant.schedulePath,
+            path: Constants.schedulePath,
             queryItems: [
-                URLQueryItem(name: Constant.dateQueryName, value: formatDay(date)),
-                URLQueryItem(name: Constant.countryQueryName, value: countryCode)
+                URLQueryItem(name: Constants.dateQueryName, value: formatDay(date)),
+                URLQueryItem(name: Constants.countryQueryName, value: countryCode)
             ])
     }
 
     func fetchWebSchedule(date: Date) async throws -> [ScheduleEpisodeModel] {
         try await fetch(
-            path: Constant.webSchedulePath,
-            queryItems: [URLQueryItem(name: Constant.dateQueryName, value: formatDay(date))])
+            path: Constants.webSchedulePath,
+            queryItems: [URLQueryItem(name: Constants.dateQueryName, value: formatDay(date))])
     }
 
     func fetchUpNext(showID: Int) async throws -> ShowUpNextModel {
-        try await fetch(path: Constant.showPath + String(showID), queryItems: embedQueryItems(Constant.upNextEmbeds))
+        try await fetch(path: Constants.showPath + String(showID), queryItems: embedQueryItems(Constants.upNextEmbeds))
     }
 
     private func formatDay(_ date: Date) -> String {
@@ -101,16 +101,16 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
 
     private func fetchPersonCredits<Model: Decodable>(personID: Int, path: String, embed: String) async throws -> Model {
         try await fetch(
-            path: Constant.personPath + String(personID) + path,
-            queryItems: [URLQueryItem(name: Constant.singleEmbedQueryName, value: embed)])
+            path: Constants.personPath + String(personID) + path,
+            queryItems: [URLQueryItem(name: Constants.singleEmbedQueryName, value: embed)])
     }
 
     private func embedQueryItems(_ embeds: [String]) -> [URLQueryItem] {
-        embeds.map { URLQueryItem(name: Constant.embedQueryName, value: $0) }
+        embeds.map { URLQueryItem(name: Constants.embedQueryName, value: $0) }
     }
 
     private func fetch<Model: Decodable>(path: String, queryItems: [URLQueryItem]) async throws -> Model {
-        guard let endpoint = URL(string: Constant.baseURL + path) else {
+        guard let endpoint = URL(string: Constants.baseURL + path) else {
             throw TVMazeAPIServiceError.invalidURL
         }
 
@@ -146,12 +146,12 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
     private func load(_ request: URLRequest, canRetry: Bool = true) async throws -> Data {
         let (data, response) = try await session.data(for: request)
         switch (response as? HTTPURLResponse)?.statusCode {
-        case Constant.successCode:
+        case Constants.successCode:
             return data
-        case Constant.tooManyRequestsCode where canRetry:
+        case Constants.tooManyRequestsCode where canRetry:
             try await Task.sleep(for: retryDelay)
             return try await load(request, canRetry: false)
-        case Constant.tooManyRequestsCode, .some(Constant.serverErrorCodes):
+        case Constants.tooManyRequestsCode, .some(Constants.serverErrorCodes):
             throw TVMazeAPIServiceError.unavailable
         default:
             throw TVMazeAPIServiceError.invalidResponse
