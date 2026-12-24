@@ -117,8 +117,8 @@ Why not another architecture:
 ### Networking
 
 - **`async/await`:** the app waits for the API without freezing the screen.
-- **`Decodable`:** decodes only the fields the app uses, and the ones the API sometimes omits are optional, so a missing field does not break a screen.
-- **Typed errors:** a bad URL, a bad status and bad JSON each have their own error case, so tests check each one.
+- **`Decodable`:** turns the API's JSON into networking models. The fields the API sometimes omits are optional, so a missing one does not break a screen.
+- **Typed errors:** a bad URL, a bad status and bad JSON each have their own error case. Tests check the last two.
 - **Offline cache:** when a request fails, the Service reads the answer from `URLCache`, so the data of screens already seen opens offline.
 - **Pictures:** `PosterView` in the Design system loads them through the Session and its cache, without the Service.
 - **DataSession:** a protocol over `URLSession`, so tests give the service a fake session and run without internet.
