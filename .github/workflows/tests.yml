@@ -9,7 +9,7 @@ on:
 
 jobs:
   tests:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v5
       - name: Boot an iPhone 17 Pro simulator
