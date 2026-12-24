@@ -22,7 +22,10 @@ final class MockTVMazeAPIService: TVMazeAPIService {
     var webScheduleError: Error?
     var webSchedule: [ScheduleEpisodeModel] = []
     var upNext: [Int: ShowUpNextModel] = [:]
+    var pausedShowID: Int?
     private(set) var fetchCallCount = 0
+    private(set) var maxSimultaneousUpNextCount = 0
+    private var simultaneousUpNextCount = 0
     private(set) var requestedCountryCodes: [String] = []
 
     init(
@@ -73,7 +76,14 @@ final class MockTVMazeAPIService: TVMazeAPIService {
     }
 
     func fetchUpNext(showID: Int) async throws -> ShowUpNextModel {
-        try respond(with: upNext[showID])
+        simultaneousUpNextCount += 1
+        defer { simultaneousUpNextCount -= 1 }
+        maxSimultaneousUpNextCount = max(maxSimultaneousUpNextCount, simultaneousUpNextCount)
+        await Task.yield()
+        while showID == pausedShowID, !Task.isCancelled {
+            await Task.yield()
+        }
+        return try respond(with: upNext[showID])
     }
 
     private func respond<Model>(with model: Model?) throws -> Model {

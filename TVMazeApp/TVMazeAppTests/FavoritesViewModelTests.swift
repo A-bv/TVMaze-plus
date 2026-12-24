@@ -34,7 +34,7 @@ struct FavoritesViewModelTests {
 
         await sut.loadUpNext(showIDs: [1, 55350])
 
-        #expect(sut.refreshedShows.map(\.id) == [1, 55350])
+        #expect(Set(sut.refreshedShows.map(\.id)) == [1, 55350])
     }
 
     @Test func viewModel_updatesTheSavedShowsWithTheirLatestData() async throws {
@@ -89,6 +89,32 @@ struct FavoritesViewModelTests {
         await sut.loadUpNext(showIDs: [55350])
 
         #expect(sut.upNext.map(\.show.name) == ["Abbott Elementary"])
+    }
+
+    @Test(.timeLimit(.minutes(1))) func viewModel_whenAShowIsSlow_listsTheOthersMeanwhile() async throws {
+        let service = MockTVMazeAPIService()
+        service.upNext = [55350: try Fixtures.decode(ShowUpNextModel.self, named: "show_up_next_response")]
+        service.pausedShowID = 1
+        let sut = FavoritesViewModel(service: service)
+
+        let load = Task { await sut.loadUpNext(showIDs: [1, 55350]) }
+        while sut.upNext.isEmpty, !Task.isCancelled {
+            await Task.yield()
+        }
+
+        #expect(sut.upNext.map(\.show.name) == ["Abbott Elementary"])
+        service.pausedShowID = nil
+        await load.value
+    }
+
+    @Test func viewModel_withManyFavorites_limitsSimultaneousRequests() async {
+        let service = MockTVMazeAPIService()
+        let sut = FavoritesViewModel(service: service)
+
+        await sut.loadUpNext(showIDs: Array(1...12))
+
+        #expect(service.fetchCallCount == 12)
+        #expect(service.maxSimultaneousUpNextCount == 4)
     }
 
     @Test func viewModel_namesEverySortOrderDifferently() {

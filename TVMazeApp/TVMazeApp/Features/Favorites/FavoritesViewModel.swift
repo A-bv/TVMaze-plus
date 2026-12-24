@@ -12,6 +12,7 @@ import Observation
 final class FavoritesViewModel {
     private enum Constants {
         static let weekDayCount = 6
+        static let simultaneousRequests = 4
     }
 
     enum SortOrder: String, CaseIterable, Identifiable {
@@ -46,13 +47,34 @@ final class FavoritesViewModel {
     }
 
     func loadUpNext(showIDs: [Int]) async {
-        for showID in showIDs where !loadedShowIDs.contains(showID) {
-            guard let model = try? await service.fetchUpNext(showID: showID) else { continue }
-            if Task.isCancelled { return }
-            loadedShowIDs.insert(showID)
-            upNextByShow[showID] = transformer.transform(model)
-            refreshedShows.append(showTransformer.transform(model.show))
+        updateUpNext(showIDs: showIDs)
+        let missingShowIDs = showIDs.filter { !loadedShowIDs.contains($0) }
+        await withTaskGroup(of: (Int, ShowUpNextModel?).self) { group in
+            for (index, showID) in missingShowIDs.enumerated() {
+                if index >= Constants.simultaneousRequests, let (loadedID, model) = await group.next() {
+                    save(model, showID: loadedID, showIDs: showIDs)
+                }
+                group.addTask { (showID, await self.fetchUpNext(showID: showID)) }
+            }
+            for await (showID, model) in group {
+                save(model, showID: showID, showIDs: showIDs)
+            }
         }
+    }
+
+    private func fetchUpNext(showID: Int) async -> ShowUpNextModel? {
+        try? await service.fetchUpNext(showID: showID)
+    }
+
+    private func save(_ model: ShowUpNextModel?, showID: Int, showIDs: [Int]) {
+        guard let model, !Task.isCancelled else { return }
+        loadedShowIDs.insert(showID)
+        upNextByShow[showID] = transformer.transform(model)
+        refreshedShows.append(showTransformer.transform(model.show))
+        updateUpNext(showIDs: showIDs)
+    }
+
+    private func updateUpNext(showIDs: [Int]) {
         upNext = showIDs
             .compactMap { upNextByShow[$0] }
             .sorted { $0.airDate < $1.airDate }
