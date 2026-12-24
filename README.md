@@ -34,12 +34,14 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 
 ## Interface
 
+- **Soft Cinema design:** controls look raised or pressed, pictures move on scroll, and the font is SF Pro Rounded, as in the [design prototype](docs/design-prototype.pdf).
 - **Liquid Glass (iOS 26):** Apple's see-through material, used only on what floats over the content: the back button, the Settings button, the tab bar, labels over pictures and the season buttons.
 - **Tabs (iOS 18):** Search has its own round button beside the tab bar, as in Apple's apps.
 - **Search:** the standard iOS search bar, and the search runs when you tap Search on the keyboard.
 - **Empty states (iOS 17):** the system's empty screen says what to do before a search, after an error or when nothing is found.
 - **Localization (Xcode 15):** one String Catalog holds the English and French text.
 - **Translation (iOS 18):** a summary in another language has a Translate button, which translates it on the iPhone with Apple's Translation framework, so the language is downloaded only when asked.
+- **Accessibility:** VoiceOver reads each cell in one swipe, in English when its title is English. Text follows the user's chosen size.
 
 ## Architecture
 
