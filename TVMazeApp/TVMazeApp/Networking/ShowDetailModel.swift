@@ -30,7 +30,6 @@ struct ShowEmbedded: Decodable, Equatable {
 }
 
 struct Season: Decodable, Equatable {
-    let id: Int
     let number: Int
 }
 

@@ -21,7 +21,6 @@ enum FakeShowSearchData {
                 premiered: isUpcoming ? nil : "2021-09-17",
                 ended: withNilValues ? nil : "2022-09-17",
                 officialSite: withNilValues ? nil : "https://www.site.com",
-                schedule: ShowSchedule(time: "21:00", days: ["Friday"]),
                 rating: Rating(average: withNilValues ? nil : 5.4),
                 weight: 90,
                 network: nil,

@@ -17,7 +17,6 @@ struct Show: Decodable, Equatable {
     let premiered: String?
     let ended: String?
     let officialSite: String?
-    let schedule: ShowSchedule
     let rating: Rating
     let weight: Int
     let network: Channel?
@@ -25,11 +24,6 @@ struct Show: Decodable, Equatable {
     let image: ImageLinks?
     let summary: String?
     let updated: Int
-}
-
-struct ShowSchedule: Decodable, Equatable {
-    let time: String
-    let days: [String]
 }
 
 struct Channel: Decodable, Equatable {

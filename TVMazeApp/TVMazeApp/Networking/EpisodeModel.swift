@@ -10,7 +10,6 @@ struct Episode: Decodable, Equatable {
     let name: String
     let season: Int
     let number: Int?
-    let airdate: String?
     let airstamp: String?
     let runtime: Int?
     let rating: Rating

@@ -95,7 +95,6 @@ extension ShowTransformerTests {
             premiered: premiered,
             ended: ended,
             officialSite: nil,
-            schedule: ShowSchedule(time: "", days: []),
             rating: Rating(average: nil),
             weight: 0,
             network: nil,
