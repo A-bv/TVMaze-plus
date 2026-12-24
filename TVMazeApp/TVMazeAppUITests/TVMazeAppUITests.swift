@@ -42,6 +42,8 @@ final class TVMazeAppUITests: XCTestCase {
         static let guestName = "Karen Aldridge"
         static let knownForTitle = "Known for"
         static let castTitle = "Cast"
+        static let largestTextSize = "UICTContentSizeCategoryAccessibilityXXXL"
+        static let upNextTitle = "Up next"
         static let peopleScope = "People"
         static let personSearch = "adam"
         static let personName = "Adam Scott"
@@ -272,6 +274,23 @@ final class TVMazeAppUITests: XCTestCase {
         try auditAboveTabBar(app)
     }
 
+    @MainActor
+    func testGuideAndFavoritesHaveNoAccessibilityIssuesAtTheLargestTextSize() throws {
+        let app = launchedApp(textSize: Constants.largestTextSize)
+        XCTAssertTrue(listingsTitle(Constants.tonightTitle, in: app).waitForExistence(timeout: Constants.timeout))
+        try auditAboveTabBar(app)
+
+        openTab(Constants.favoritesTab, in: app)
+        openTab(Constants.searchTab, in: app)
+        search(in: app)
+        let addButton = app.buttons[Constants.addLabel].firstMatch
+        XCTAssertTrue(addButton.waitForExistence(timeout: Constants.timeout))
+        addButton.tap()
+        openTab(Constants.favoritesTab, in: app)
+        XCTAssertTrue(app.staticTexts[Constants.upNextTitle].waitForExistence(timeout: Constants.timeout))
+        try auditAboveTabBar(app)
+    }
+
     /// The favorite is read with its status after its name.
     /// At the largest text sizes the saved shows sit below Up next, off screen, where the grid hasn't loaded them yet.
     @MainActor
@@ -289,8 +308,8 @@ final class TVMazeAppUITests: XCTestCase {
         app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
     }
 
-    @MainActor
     /// At the largest text sizes the element may sit below the screen, so it scrolls to it first.
+    @MainActor
     private func tapWhenHittable(_ element: XCUIElement, in app: XCUIApplication) {
         for _ in 0..<Constants.maxScrolls where element.exists && !element.isHittable {
             app.swipeUp()
@@ -317,24 +336,29 @@ final class TVMazeAppUITests: XCTestCase {
             // On 402-point-wide iPhones the audit flags the Sunday tile's "SUN" and "20" even in black:
             // its own screenshot shows "SUN" in #4B5366 on #E9EDF3, a 6.9:1 contrast, above the 4.5:1 minimum.
             let isDayTileContrast = issue.auditType == .contrast && dayTiles.contains { $0.contains(element.frame) }
-            // At the largest text sizes the audit flags the episode's show line, white on the picture's shade:
-            // its own screenshot shows the lightest shade behind it at #57595B, a 7:1 contrast, above the 4.5:1 minimum.
             // At the largest text sizes the audit flags the Up next card's white texts, yet its own screenshots
             // show the date chip at #656970 (5.5:1) and the title on #1A1A1A (17:1), above the 4.5:1 minimum.
             let isUpNextCardText = issue.auditType == .contrast
                 && (upNextShows.contains(element.label) || element.label.range(of: Constants.airDatePattern, options: .regularExpression) != nil)
+            // At the largest text sizes the audit flags the episode's show line, white on the picture's shade:
+            // its own screenshot shows the lightest shade behind it at #57595B, a 7:1 contrast, above the 4.5:1 minimum.
             let isShadedShowLine = issue.auditType == .contrast && element.label.hasPrefix(Constants.streamingShow + " · ")
             // Episode codes are shown as "S9 E6" and spoken as "Season 9, episode 6":
             // the audit takes the longer spoken text for text cut off on screen.
             let isSpokenEpisodeCode = issue.auditType == .textClipped && element.label.contains(Constants.spokenSeason)
-            return isBarButtonText || isBarTitle || isDayTileContrast || isShadedShowLine || isUpNextCardText || isSpokenEpisodeCode || element.frame.maxY > floatingBarTop
+            // What scrolls under the floating tab bar is blurred on purpose.
+            let isUnderTabBar = element.frame.maxY > floatingBarTop
+            return isBarButtonText || isBarTitle || isDayTileContrast || isShadedShowLine || isUpNextCardText || isSpokenEpisodeCode || isUnderTabBar
         }
     }
 
     @MainActor
-    private func launchedApp(language: String = "en", locale: String = "en_US") -> XCUIApplication {
+    private func launchedApp(language: String = "en", locale: String = "en_US", textSize: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+        if let textSize {
+            app.launchArguments += ["-UIPreferredContentSizeCategoryName", textSize]
+        }
         app.launch()
         return app
     }
