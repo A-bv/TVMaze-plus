@@ -83,9 +83,9 @@ struct ShowTransformer {
     }
 
     private func cleanSummary(htmlSummary: String?) -> String {
-        guard let htmlSummary else {
+        guard let summary = htmlSummary?.strippingHTML(), !summary.isEmpty else {
             return Constants.noSummaryMessage
         }
-        return htmlSummary.strippingHTML()
+        return summary
     }
 }
