@@ -43,13 +43,20 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 
 ## Architecture
 
-The app follows MVVM (Model, View, ViewModel). The code has three roles:
+The app follows MVVM (Model, View, ViewModel). The code has five layers:
 
-- **Models** are types that hold data, like a show with its name, poster and rating. The app has three kinds, one per layer: networking, domain and persistence models.
-- **Views** are what the user sees and taps, like a list of shows or a search bar. In SwiftUI, they update automatically when their data changes.
-- **The ViewModel** holds the logic behind a screen, like loading search results or handling an error. It gives the views what to display, and since it has no UI, it can be tested without one.
+- **Entry** starts the app: the App.
+- **Presentation** is what the user sees and taps: the Screens, built from the pieces of the Design system.
+  - e.g. a list of shows, a search bar.
+- **Logic** is the work behind a screen: its ViewModel, and the Transformer that shapes data. A ViewModel has no UI code, so tests run it directly. A screen without logic has no ViewModel.
+  - e.g. the show screen has one, to load the show and handle an error. The settings screen has none.
+- **Persistence** saves data on the device: the Local store. A screen that saves and reads data uses it directly, because SwiftData handles that (the MV pattern, Model-View).
+  - e.g. the favorites. Their screen also has a ViewModel, which refreshes them from the API and sorts them.
+- **Networking** talks to the server: the Service fetches data, and the Session sends its requests and caches the answers. The Web API is the **Server**, outside the app.
 
-**SwiftData exception:** screens save and read persisted data (e.g. the favorites here) in the local store directly, not through a ViewModel, because SwiftData already handles that. This is the MV pattern (Model-View), and it's why the diagram has a direct arrow from the Screens to the Local store. A ViewModel is added only when there's extra logic: the Favorites screen has one to load fresh data from the API and sort the shows.
+In MVVM terms, a Screen is the View, and the Models are the plain data that the layers pass to each other.
+
+- e.g. a show with its name, poster and rating. It has three Models: a networking model as the Web API sends it, a domain model as the Screens show it, and a persistence model as the Local store saves it.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
@@ -68,7 +75,7 @@ The app follows MVVM (Model, View, ViewModel). The code has three roles:
 | Role | Kind | Name |
 | --- | --- | --- |
 | Design system | `LIBRARY` | [NeumorphicSwiftUI](https://github.com/A-bv/NeumorphicSwiftUI) and [ParallaxKit](https://github.com/A-bv/ParallaxKit), both by the author |
-| Web API | `EXTERNAL` | the [TVmaze API](https://www.tvmaze.com/api), at `api.tvmaze.com` |
+| Web API | `EXTERNAL` | the [TVmaze API](https://www.tvmaze.com/api), at `api.tvmaze.com`, and its pictures, at `static.tvmaze.com` |
 
 </details>
 
@@ -110,6 +117,7 @@ Why not another architecture:
 - **Observation (iOS 17):** `@Observable` makes the view update when the ViewModel changes. It replaces `ObservableObject`.
 - **Concurrency (Xcode 26):** code runs on the main thread by default (`MainActor` default isolation), so ViewModels need no `@MainActor` and the app passes Swift 6's strict concurrency checks.
 - **Loading and errors:** the ViewModel tracks both, so the screen shows a spinner or an error message.
+  - e.g. the show screen says whether the connection or the server failed.
 - **Transformer:** turns raw API data into the models the screens use, so an API change stays out of the screens.
   - e.g. an HTML summary becomes plain text.
 - **Dependency injection:** the Service sits behind a protocol and comes from the SwiftUI environment, so tests give a fake one.
@@ -118,8 +126,9 @@ Why not another architecture:
 
 - **`async/await`:** the app waits for the API without freezing the screen.
 - **`Decodable`:** turns the API's JSON into networking models. The fields the API sometimes omits are optional, so a missing one does not break a screen.
-- **Typed errors:** a bad URL, a bad status and bad JSON each have their own error case. Tests check the last two.
-- **Offline cache:** when a request fails, the Service reads the answer from `URLCache`, so the data of screens already seen opens offline.
+- **Typed errors:** a bad URL, a bad status, a busy or failing server and bad JSON each have their own error case. Tests check the last three.
+- **Offline cache:** when the network or the server fails, the Service reads the answer from `URLCache`, so a screen seen once opens offline.
+- **Retry:** when the API asks to slow down, the Service waits and tries once more.
 - **Pictures:** `PosterView` in the Design system loads them through the Session and its cache, without the Service.
 - **DataSession:** a protocol over `URLSession`, so tests give the service a fake session and run without internet.
 
