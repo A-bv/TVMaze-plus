@@ -1351,16 +1351,6 @@
         }
       }
     },
-    "Try a different search." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Essayez une autre recherche."
-          }
-        }
-      }
-    },
     "Try again" : {
       "localizations" : {
         "fr" : {

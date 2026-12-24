@@ -10,6 +10,8 @@ import SwiftUI
 
 @main
 struct TestHostApp: App {
+    private let session = FakeDataSession()
+
     init() {
         UIView.setAnimationsEnabled(false)
     }
@@ -18,8 +20,8 @@ struct TestHostApp: App {
         WindowGroup {
             MainTabView()
                 .softCinemaTheme()
-                .environment(\.tvMazeService, TVMazeAPIServiceImpl(session: FakeDataSession()))
-                .environment(\.dataSession, FakeDataSession())
+                .environment(\.tvMazeService, TVMazeAPIServiceImpl(session: session))
+                .environment(\.dataSession, session)
         }
         .modelContainer(for: SavedShowModel.self, inMemory: true)
     }

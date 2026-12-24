@@ -7,15 +7,18 @@
 
 import Foundation
 
-struct FakeDataSession: DataSession {
+final class FakeDataSession: DataSession {
     private enum Constants {
         static let noResultsSearch = "nothing"
         static let failingSearch = "fail"
+        static let failingOnceSearch = "unstable"
         static let upNextEmbed = "nextepisode"
         static let successCode = 200
         static let failureCode = 500
         static let emptyList = Data("[]".utf8)
     }
+
+    private var hasFailedOnce = false
 
     func data(for request: URLRequest) async throws -> (Data, URLResponse) {
         guard let url = request.url else { throw URLError(.badURL) }
@@ -24,6 +27,10 @@ struct FakeDataSession: DataSession {
         let embeds = query.compactMap(\.value)
 
         if search == Constants.failingSearch {
+            return (Data(), response(for: url, code: Constants.failureCode))
+        }
+        if search == Constants.failingOnceSearch, !hasFailedOnce {
+            hasFailedOnce = true
             return (Data(), response(for: url, code: Constants.failureCode))
         }
         if search == Constants.noResultsSearch {

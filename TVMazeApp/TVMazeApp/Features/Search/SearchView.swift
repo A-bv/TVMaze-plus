@@ -16,9 +16,6 @@ struct SearchView: View {
         static let peoplePrompt = String(localized: "Search a person")
         static let showsScope = String(localized: "Shows")
         static let peopleScope = String(localized: "People")
-        static let errorTitle = String(localized: "Something went wrong")
-        static let errorMessage = String(localized: "Try a different search.")
-        static let errorIcon = "exclamationmark.triangle"
         static let emptyTitle = String(localized: "Search for a show")
         static let emptyMessage = String(localized: "Type a show's name and press Search.")
         static let emptyIcon = "tv"
@@ -34,6 +31,7 @@ struct SearchView: View {
     @State private var viewModel: SearchViewModel
     @State private var searchText = ""
     @State private var submittedSearch = ""
+    @State private var submitCount = 0
     @State private var scope = SearchViewModel.SearchScope.shows
 
     init(service: TVMazeAPIService) {
@@ -58,6 +56,7 @@ struct SearchView: View {
             .searchable(text: $searchText, prompt: scope == .shows ? Constants.showsPrompt : Constants.peoplePrompt)
             .onSubmit(of: .search) {
                 submittedSearch = searchText
+                submitCount += 1
             }
             .onChange(of: searchText) {
                 if searchText.isEmpty {
@@ -69,7 +68,7 @@ struct SearchView: View {
                     AccessibilityNotification.Announcement(announcement).post()
                 }
             }
-            .task(id: SearchQuery(entry: submittedSearch, scope: scope)) {
+            .task(id: SearchQuery(entry: submittedSearch, scope: scope, submitCount: submitCount)) {
                 await viewModel.search(entry: submittedSearch, scope: scope)
             }
         }
@@ -108,10 +107,9 @@ struct SearchView: View {
                 systemImage: Constants.emptyIcon,
                 description: Text(Constants.emptyMessage))
         case .failed:
-            ContentUnavailableView(
-                Constants.errorTitle,
-                systemImage: Constants.errorIcon,
-                description: Text(Constants.errorMessage))
+            LoadingErrorView {
+                submitCount += 1
+            }
         case .loading:
             ProgressView()
         case .loaded(let shows, let entry) where shows.isEmpty:
@@ -158,6 +156,7 @@ struct SearchView: View {
 private struct SearchQuery: Equatable {
     let entry: String
     let scope: SearchViewModel.SearchScope
+    let submitCount: Int
 }
 
 #Preview {
