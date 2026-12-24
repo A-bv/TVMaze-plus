@@ -17,7 +17,7 @@ final class ShowDetailViewModel {
     enum DetailState: Equatable {
         case loading
         case loaded(ShowDetailItemModel)
-        case failed
+        case failed(LoadingFailure)
     }
 
     private let service: TVMazeAPIService
@@ -60,7 +60,7 @@ final class ShowDetailViewModel {
             state = .loaded(detail)
         } catch {
             if Task.isCancelled { return }
-            state = .failed
+            state = .failed(LoadingFailure(error))
         }
     }
 }

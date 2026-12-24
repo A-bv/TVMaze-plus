@@ -26,7 +26,7 @@ final class TonightViewModel {
     enum TonightState: Equatable {
         case loading
         case loaded(TonightItemModel)
-        case failed
+        case failed(LoadingFailure)
     }
 
     enum Source {
@@ -52,7 +52,7 @@ final class TonightViewModel {
         }
     }
     private(set) var state: TonightState = .loading
-    private(set) var failedSource: Source?
+    private(set) var failures: [Source: LoadingFailure] = [:]
     private var loadedRequest: ScheduleRequest?
     private var loadedAt = Date.distantPast
 
@@ -135,22 +135,37 @@ final class TonightViewModel {
             loadedRequest = nil
             state = .loading
         }
-        let schedule = try? await service.fetchSchedule(date: request.day, countryCode: request.countryCode)
-        let webSchedule = try? await service.fetchWebSchedule(date: request.day)
+        let schedule = await result(of: { try await service.fetchSchedule(date: request.day, countryCode: request.countryCode) })
+        let webSchedule = await result(of: { try await service.fetchWebSchedule(date: request.day) })
         if Task.isCancelled { return }
-        if isRefresh, schedule == nil || webSchedule == nil { return }
-        guard schedule != nil || webSchedule != nil else {
-            state = .failed
+        var failures: [Source: LoadingFailure] = [:]
+        if case .failure(let error) = schedule {
+            failures[.tv] = LoadingFailure(error)
+        }
+        if case .failure(let error) = webSchedule {
+            failures[.streaming] = LoadingFailure(error)
+        }
+        if isRefresh, !failures.isEmpty { return }
+        if let failure = failures[.tv], failures[.streaming] != nil {
+            state = .failed(failure)
             return
         }
-        failedSource = schedule == nil ? .tv : webSchedule == nil ? .streaming : nil
+        self.failures = failures
         state = .loaded(transformer.transform(
-            schedule: schedule ?? [],
-            webSchedule: webSchedule ?? [],
+            schedule: (try? schedule.get()) ?? [],
+            webSchedule: (try? webSchedule.get()) ?? [],
             countryCode: request.countryCode))
-        if failedSource == nil {
+        if failures.isEmpty {
             loadedRequest = request
             loadedAt = now
+        }
+    }
+
+    private func result(of load: () async throws -> [ScheduleEpisodeModel]) async -> Result<[ScheduleEpisodeModel], Error> {
+        do {
+            return .success(try await load())
+        } catch {
+            return .failure(error)
         }
     }
 

@@ -35,7 +35,7 @@ struct SearchViewModelTests {
 
         await sut.loadShows(entry: "girls")
 
-        #expect(sut.state == .failed)
+        #expect(sut.state == .failed(.service))
     }
 
     @Test func viewModel_whenSearchEnds_announcesTheResult() async {
@@ -127,7 +127,7 @@ struct SearchViewModelTests {
 
         await sut.search(entry: "adam scott", scope: .people)
 
-        #expect(sut.state == .failed)
+        #expect(sut.state == .failed(.service))
     }
 
     @Test func viewModel_whenScopeChanges_searchesAgain() async {

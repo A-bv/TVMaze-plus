@@ -35,7 +35,7 @@ struct EpisodeDetailViewModelTests {
 
         await sut.loadGuests()
 
-        #expect(sut.state == .failed)
+        #expect(sut.state == .failed(.service))
     }
 
     @Test func viewModel_onFirstEpisode_hasOnlyANextEpisode() {

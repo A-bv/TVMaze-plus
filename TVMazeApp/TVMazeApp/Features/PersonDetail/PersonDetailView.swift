@@ -67,8 +67,8 @@ struct PersonDetailView: View {
         case .loading:
             ProgressView()
                 .frame(maxWidth: .infinity)
-        case .failed:
-            LoadingErrorView {
+        case .failed(let failure):
+            LoadingErrorView(failure: failure) {
                 await viewModel.loadDetail(personID: person.id)
             }
         case .loaded(let detail):

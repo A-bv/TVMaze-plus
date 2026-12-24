@@ -329,12 +329,12 @@
         }
       }
     },
-    "Check your connection and try again." : {
+    "Check your internet connection." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vérifiez votre connexion et réessayez."
+            "value" : "Vérifiez votre connexion internet."
           }
         }
       }
@@ -1367,6 +1367,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayer"
+          }
+        }
+      }
+    },
+    "TVmaze can't answer right now." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TVmaze ne peut pas répondre pour le moment."
           }
         }
       }

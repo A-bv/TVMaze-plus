@@ -106,8 +106,8 @@ struct EpisodeDetailView: View {
         case .loading:
             ProgressView()
                 .frame(maxWidth: .infinity)
-        case .failed:
-            LoadingErrorView {
+        case .failed(let failure):
+            LoadingErrorView(failure: failure) {
                 await viewModel.loadGuests()
             }
         case .loaded(let guests):

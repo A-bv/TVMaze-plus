@@ -166,12 +166,12 @@ struct TonightView: View {
         case .loading:
             ProgressView()
                 .frame(maxWidth: .infinity)
-        case .failed:
-            loadingError
+        case .failed(let failure):
+            loadingError(failure)
         case .loaded(let tonight):
-            if viewModel.failedSource == .streaming {
+            if let failure = viewModel.failures[.streaming] {
                 DetailSection(title: Constants.streamingTitle) {
-                    loadingError
+                    loadingError(failure)
                 }
             } else if !tonight.streaming.isEmpty {
                 DetailSection(title: Constants.streamingTitle) {
@@ -185,9 +185,9 @@ struct TonightView: View {
                     }
                 }
             }
-            if viewModel.failedSource == .tv {
+            if let failure = viewModel.failures[.tv] {
                 DetailSection(title: viewModel.timelineTitle) {
-                    loadingError
+                    loadingError(failure)
                 }
             } else {
                 TimelineSection(
@@ -201,8 +201,8 @@ struct TonightView: View {
         }
     }
 
-    private var loadingError: some View {
-        LoadingErrorView {
+    private func loadingError(_ failure: LoadingFailure) -> some View {
+        LoadingErrorView(failure: failure) {
             await viewModel.loadSchedule()
         }
     }

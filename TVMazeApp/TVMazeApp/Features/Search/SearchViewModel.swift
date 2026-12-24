@@ -21,7 +21,7 @@ final class SearchViewModel {
         case loading
         case loaded(shows: [ShowItemModel], entry: String)
         case loadedPeople(people: [PersonItemModel], entry: String)
-        case failed
+        case failed(LoadingFailure)
     }
 
     private let service: TVMazeAPIService
@@ -65,7 +65,7 @@ final class SearchViewModel {
             state = .loaded(shows: results.map { transformer.transform($0.show) }, entry: entry)
         } catch {
             if Task.isCancelled { return }
-            state = .failed
+            state = .failed(LoadingFailure(error))
         }
     }
 
@@ -79,7 +79,7 @@ final class SearchViewModel {
             state = .loadedPeople(people: results.map { personTransformer.transform($0.person) }, entry: entry)
         } catch {
             if Task.isCancelled { return }
-            state = .failed
+            state = .failed(LoadingFailure(error))
         }
     }
 }

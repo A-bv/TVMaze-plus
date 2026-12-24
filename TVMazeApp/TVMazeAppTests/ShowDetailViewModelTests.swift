@@ -63,7 +63,7 @@ struct ShowDetailViewModelTests {
 
         await sut.loadDetail(showID: 44933)
 
-        #expect(sut.state == .failed)
+        #expect(sut.state == .failed(.service))
     }
 
     @Test func viewModel_whenDetailIsAlreadyLoaded_doesNotLoadAgain() async throws {

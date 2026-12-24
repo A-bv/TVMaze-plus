@@ -106,8 +106,8 @@ struct SearchView: View {
                 Constants.emptyTitle,
                 systemImage: Constants.emptyIcon,
                 description: Text(Constants.emptyMessage))
-        case .failed:
-            LoadingErrorView {
+        case .failed(let failure):
+            LoadingErrorView(failure: failure) {
                 submitCount += 1
             }
         case .loading:

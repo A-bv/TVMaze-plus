@@ -152,7 +152,7 @@ struct TonightViewModelTests {
 
         await sut.loadSchedule()
 
-        #expect(sut.state == .failed)
+        #expect(sut.state == .failed(.service))
     }
 
     @Test func viewModel_whenOnlyStreamingFails_keepsTheTVListings() async throws {
@@ -167,7 +167,7 @@ struct TonightViewModelTests {
             return
         }
         #expect(tonight.timeSlots == (try makeTonight()).timeSlots)
-        #expect(sut.failedSource == .streaming)
+        #expect(sut.failures == [.streaming: .service])
     }
 
     @Test func viewModel_whenOnlyTVFails_keepsTheStreamingShows() async throws {
@@ -182,7 +182,7 @@ struct TonightViewModelTests {
             return
         }
         #expect(tonight.streaming == (try makeTonight()).streaming)
-        #expect(sut.failedSource == .tv)
+        #expect(sut.failures == [.tv: .service])
     }
 
     @Test func viewModel_whenASourceFailed_loadsItAgainNextTime() async throws {
@@ -195,7 +195,7 @@ struct TonightViewModelTests {
         await sut.loadSchedule()
 
         #expect(sut.state == .loaded(try makeTonight()))
-        #expect(sut.failedSource == nil)
+        #expect(sut.failures.isEmpty)
     }
 
     @Test func viewModel_whenTheDayChanges_movesTonightToTheNewDay() async throws {
