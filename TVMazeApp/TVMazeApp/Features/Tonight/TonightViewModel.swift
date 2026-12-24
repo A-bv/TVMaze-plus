@@ -12,6 +12,7 @@ import Observation
 final class TonightViewModel {
     private enum Constants {
         static let dayCount = 7
+        static let refreshInterval: TimeInterval = 3600
         static let fallbackCountryCode = "US"
         static let tonightTitle = String(localized: "On TV tonight")
         static let tonightPick = String(localized: "Tonight's pick")
@@ -42,7 +43,7 @@ final class TonightViewModel {
     private let defaults: UserDefaults
     private let transformer = TonightTransformer()
 
-    let days: [Date]
+    private(set) var days: [Date]
     let regions: [RegionItemModel]
     var selectedDay: Date
     var countryCode: String {
@@ -53,6 +54,7 @@ final class TonightViewModel {
     private(set) var state: TonightState = .loading
     private(set) var failedSource: Source?
     private var loadedRequest: ScheduleRequest?
+    private var loadedAt = Date.distantPast
 
     init(
         service: TVMazeAPIService,
@@ -70,11 +72,8 @@ final class TonightViewModel {
         regions = Constants.countryCodes
             .map { RegionItemModel(code: $0) }
             .sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
-        let today = Calendar.current.startOfDay(for: now)
-        days = (0..<Constants.dayCount).compactMap {
-            Calendar.current.date(byAdding: .day, value: $0, to: today)
-        }
-        selectedDay = today
+        days = Self.week(from: now)
+        selectedDay = Calendar.current.startOfDay(for: now)
     }
 
     var isTonight: Bool {
@@ -126,14 +125,20 @@ final class TonightViewModel {
             .joined(separator: Constants.separator)
     }
 
-    func loadSchedule() async {
+    /// Loads the listings. Old ones stay on screen while they are refreshed.
+    func loadSchedule(now: Date = .now) async {
+        updateDays(now: now)
         let request = request
-        guard loadedRequest != request else { return }
-        loadedRequest = nil
-        state = .loading
+        let isRefresh = loadedRequest == request
+        if isRefresh, now.timeIntervalSince(loadedAt) < Constants.refreshInterval { return }
+        if !isRefresh {
+            loadedRequest = nil
+            state = .loading
+        }
         let schedule = try? await service.fetchSchedule(date: request.day, countryCode: request.countryCode)
         let webSchedule = try? await service.fetchWebSchedule(date: request.day)
         if Task.isCancelled { return }
+        if isRefresh, schedule == nil || webSchedule == nil { return }
         guard schedule != nil || webSchedule != nil else {
             state = .failed
             return
@@ -145,6 +150,23 @@ final class TonightViewModel {
             countryCode: request.countryCode))
         if failedSource == nil {
             loadedRequest = request
+            loadedAt = now
+        }
+    }
+
+    private func updateDays(now: Date) {
+        let week = Self.week(from: now)
+        guard week != days, let today = week.first else { return }
+        if isTonight || !week.contains(selectedDay) {
+            selectedDay = today
+        }
+        days = week
+    }
+
+    private static func week(from now: Date) -> [Date] {
+        let today = Calendar.current.startOfDay(for: now)
+        return (0..<Constants.dayCount).compactMap {
+            Calendar.current.date(byAdding: .day, value: $0, to: today)
         }
     }
 }

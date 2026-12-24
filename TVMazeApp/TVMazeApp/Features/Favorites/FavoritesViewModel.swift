@@ -13,6 +13,7 @@ final class FavoritesViewModel {
     private enum Constants {
         static let weekDayCount = 6
         static let simultaneousRequests = 4
+        static let refreshInterval: TimeInterval = 3600
     }
 
     enum SortOrder: String, CaseIterable, Identifiable {
@@ -36,7 +37,7 @@ final class FavoritesViewModel {
     private let service: TVMazeAPIService
     private let transformer = UpNextTransformer()
     private let showTransformer = ShowTransformer()
-    private var loadedShowIDs: Set<Int> = []
+    private var loadDates: [Int: Date] = [:]
     private var upNextByShow: [Int: UpNextItemModel] = [:]
 
     private(set) var upNext: [UpNextItemModel] = []
@@ -46,18 +47,21 @@ final class FavoritesViewModel {
         self.service = service
     }
 
-    func loadUpNext(showIDs: [Int]) async {
+    /// Loads the shows never loaded, and those loaded too long ago.
+    func loadUpNext(showIDs: [Int], now: Date = .now) async {
         updateUpNext(showIDs: showIDs)
-        let missingShowIDs = showIDs.filter { !loadedShowIDs.contains($0) }
+        let outdatedShowIDs = showIDs.filter {
+            now.timeIntervalSince(loadDates[$0] ?? .distantPast) >= Constants.refreshInterval
+        }
         await withTaskGroup(of: (Int, ShowUpNextModel?).self) { group in
-            for (index, showID) in missingShowIDs.enumerated() {
+            for (index, showID) in outdatedShowIDs.enumerated() {
                 if index >= Constants.simultaneousRequests, let (loadedID, model) = await group.next() {
-                    save(model, showID: loadedID, showIDs: showIDs)
+                    save(model, showID: loadedID, showIDs: showIDs, now: now)
                 }
                 group.addTask { (showID, await self.fetchUpNext(showID: showID)) }
             }
             for await (showID, model) in group {
-                save(model, showID: showID, showIDs: showIDs)
+                save(model, showID: showID, showIDs: showIDs, now: now)
             }
         }
     }
@@ -66,11 +70,13 @@ final class FavoritesViewModel {
         try? await service.fetchUpNext(showID: showID)
     }
 
-    private func save(_ model: ShowUpNextModel?, showID: Int, showIDs: [Int]) {
+    private func save(_ model: ShowUpNextModel?, showID: Int, showIDs: [Int], now: Date) {
         guard let model, !Task.isCancelled else { return }
-        loadedShowIDs.insert(showID)
+        let show = showTransformer.transform(model.show)
+        loadDates[showID] = now
         upNextByShow[showID] = transformer.transform(model)
-        refreshedShows.append(showTransformer.transform(model.show))
+        refreshedShows.removeAll { $0.id == show.id }
+        refreshedShows.append(show)
         updateUpNext(showIDs: showIDs)
     }
 

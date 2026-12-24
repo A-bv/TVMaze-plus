@@ -97,7 +97,7 @@ struct TonightView: View {
                     EpisodeDetailView(episode: pick.episode, show: pick.show, service: service)
                 }
             }
-            .task(id: viewModel.request) {
+            .foregroundTask(id: viewModel.request) {
                 await viewModel.loadSchedule()
             }
         }

@@ -75,7 +75,7 @@ struct FavoritesView: View {
                         }
                     }
                 }
-                .task(id: favorites.map(\.id)) {
+                .foregroundTask(id: favorites.map(\.id)) {
                     await viewModel.loadUpNext(showIDs: favorites.map(\.id))
                 }
                 .onChange(of: viewModel.refreshedShows) {

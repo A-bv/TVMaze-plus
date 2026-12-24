@@ -12,7 +12,6 @@ import Testing
 @MainActor
 struct TonightViewModelTests {
     @Test func viewModel_offersAWeekStartingToday() {
-        let now = Date(timeIntervalSince1970: 1_794_300_000)
         let sut = makeSut(now: now)
 
         #expect(sut.days.count == 7)
@@ -198,9 +197,59 @@ struct TonightViewModelTests {
         #expect(sut.state == .loaded(try makeTonight()))
         #expect(sut.failedSource == nil)
     }
+
+    @Test func viewModel_whenTheDayChanges_movesTonightToTheNewDay() async throws {
+        let service = try makeService(scheduleCountryCode: "US")
+        let sut = makeSut(service: service, now: now)
+        let tomorrow = now.addingTimeInterval(86_400)
+
+        await sut.loadSchedule(now: now)
+        await sut.loadSchedule(now: tomorrow)
+
+        #expect(sut.days.first == Calendar.current.startOfDay(for: tomorrow))
+        #expect(sut.isTonight)
+        #expect(service.requestedCountryCodes == ["US", "US"])
+    }
+
+    @Test func viewModel_whenTheDayChanges_keepsAnotherSelectedDay() async {
+        let sut = makeSut(now: now)
+        let selectedDay = sut.days[2]
+        sut.selectedDay = selectedDay
+
+        await sut.loadSchedule(now: now.addingTimeInterval(86_400))
+
+        #expect(sut.selectedDay == selectedDay)
+        #expect(sut.days[1] == selectedDay)
+    }
+
+    @Test func viewModel_whenTheListingsAreOld_refreshesThem() async throws {
+        let service = try makeService(scheduleCountryCode: "US")
+        let sut = makeSut(service: service, now: now)
+
+        await sut.loadSchedule(now: now)
+        await sut.loadSchedule(now: now.addingTimeInterval(3600))
+
+        #expect(service.requestedCountryCodes == ["US", "US"])
+    }
+
+    @Test func viewModel_whenARefreshFails_keepsTheListings() async throws {
+        let service = try makeService(scheduleCountryCode: "US")
+        let sut = makeSut(service: service, now: now)
+
+        await sut.loadSchedule(now: now)
+        service.scheduleError = TVMazeAPIServiceError.invalidResponse
+        service.webScheduleError = TVMazeAPIServiceError.invalidResponse
+        await sut.loadSchedule(now: now.addingTimeInterval(3600))
+
+        #expect(sut.state == .loaded(try makeTonight()))
+    }
 }
 
 extension TonightViewModelTests {
+    private var now: Date {
+        Date(timeIntervalSince1970: 1_794_300_000)
+    }
+
     @discardableResult
     private func makeSut(
         service: TVMazeAPIService = MockTVMazeAPIService(),

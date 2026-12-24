@@ -69,6 +69,20 @@ struct FavoritesViewModelTests {
         #expect(service.fetchCallCount == 2)
     }
 
+    @Test func viewModel_whenAShowWasLoadedLongAgo_refreshesIt() async throws {
+        let service = MockTVMazeAPIService()
+        service.upNext = [55350: try Fixtures.decode(ShowUpNextModel.self, named: "show_up_next_response")]
+        let sut = FavoritesViewModel(service: service)
+        let now = Date.now
+
+        await sut.loadUpNext(showIDs: [55350], now: now)
+        service.upNext = [55350: try UpNextFixtures.make(showID: 55350, hasNextEpisode: false)]
+        await sut.loadUpNext(showIDs: [55350], now: now.addingTimeInterval(3600))
+
+        #expect(sut.upNext.isEmpty)
+        #expect(sut.refreshedShows.map(\.id) == [55350])
+    }
+
     @Test func viewModel_whenAShowIsRemoved_dropsItsNextEpisode() async throws {
         let service = MockTVMazeAPIService()
         service.upNext = [55350: try Fixtures.decode(ShowUpNextModel.self, named: "show_up_next_response")]
