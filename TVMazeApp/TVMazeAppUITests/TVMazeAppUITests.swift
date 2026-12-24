@@ -14,6 +14,8 @@ final class TVMazeAppUITests: XCTestCase {
         static let failingSearch = "fail"
         static let failingOnceSearch = "unstable"
         static let retryTitle = "Try again"
+        static let addFailingShowLabel = "Add to favorites, Der ingen skulle tru at nokon kunne bu"
+        static let refreshErrorMessage = "Some shows couldn't be updated."
         static let noResultsTitle = "No Results"
         static let errorTitle = "Something went wrong"
         static let dayLabelPattern = "\\w+, \\w+ \\d+"
@@ -137,6 +139,25 @@ final class TVMazeAppUITests: XCTestCase {
         search("", in: app)
 
         XCTAssertTrue(app.buttons[Constants.addLabel].firstMatch.waitForExistence(timeout: Constants.timeout))
+    }
+
+    @MainActor
+    func testFailedFavoritesRefreshCanBeRetried() throws {
+        let app = launchedApp()
+        openTab(Constants.favoritesTab, in: app)
+        openTab(Constants.searchTab, in: app)
+        search(in: app)
+        let addButton = app.buttons[Constants.addFailingShowLabel]
+        XCTAssertTrue(addButton.waitForExistence(timeout: Constants.timeout))
+        addButton.tap()
+
+        openTab(Constants.favoritesTab, in: app)
+        let errorMessage = app.staticTexts[Constants.refreshErrorMessage]
+        XCTAssertTrue(errorMessage.waitForExistence(timeout: Constants.timeout))
+        try auditAboveTabBar(app)
+        app.buttons[Constants.retryTitle].tap()
+
+        XCTAssertTrue(errorMessage.waitForNonExistence(timeout: Constants.timeout))
     }
 
     @MainActor

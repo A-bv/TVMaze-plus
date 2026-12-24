@@ -12,6 +12,7 @@ final class FakeDataSession: DataSession {
         static let noResultsSearch = "nothing"
         static let failingSearch = "fail"
         static let failingOnceSearch = "unstable"
+        static let failingTwiceShowPath = "/shows/33172"
         static let upNextEmbed = "nextepisode"
         static let successCode = 200
         static let failureCode = 500
@@ -19,6 +20,8 @@ final class FakeDataSession: DataSession {
     }
 
     private var hasFailedOnce = false
+    /// Once when the show is saved, and once when Favorites opens.
+    private var remainingShowFailures = 2
 
     func data(for request: URLRequest) async throws -> (Data, URLResponse) {
         guard let url = request.url else { throw URLError(.badURL) }
@@ -31,6 +34,10 @@ final class FakeDataSession: DataSession {
         }
         if search == Constants.failingOnceSearch, !hasFailedOnce {
             hasFailedOnce = true
+            return (Data(), response(for: url, code: Constants.failureCode))
+        }
+        if url.path == Constants.failingTwiceShowPath, remainingShowFailures > 0 {
+            remainingShowFailures -= 1
             return (Data(), response(for: url, code: Constants.failureCode))
         }
         if search == Constants.noResultsSearch {

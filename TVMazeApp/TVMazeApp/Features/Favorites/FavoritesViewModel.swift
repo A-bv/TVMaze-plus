@@ -42,6 +42,7 @@ final class FavoritesViewModel {
 
     private(set) var upNext: [UpNextItemModel] = []
     private(set) var refreshedShows: [ShowItemModel] = []
+    private(set) var hasRefreshFailed = false
 
     init(service: TVMazeAPIService) {
         self.service = service
@@ -50,6 +51,7 @@ final class FavoritesViewModel {
     /// Loads the shows never loaded, and those loaded too long ago.
     func loadUpNext(showIDs: [Int], now: Date = .now) async {
         updateUpNext(showIDs: showIDs)
+        hasRefreshFailed = false
         let outdatedShowIDs = showIDs.filter {
             now.timeIntervalSince(loadDates[$0] ?? .distantPast) >= Constants.refreshInterval
         }
@@ -64,6 +66,8 @@ final class FavoritesViewModel {
                 save(model, showID: showID, showIDs: showIDs, now: now)
             }
         }
+        if Task.isCancelled { return }
+        hasRefreshFailed = outdatedShowIDs.contains { loadDates[$0] != now }
     }
 
     private func fetchUpNext(showID: Int) async -> ShowUpNextModel? {

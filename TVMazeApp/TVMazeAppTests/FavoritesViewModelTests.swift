@@ -105,6 +105,33 @@ struct FavoritesViewModelTests {
         #expect(sut.upNext.map(\.show.name) == ["Abbott Elementary"])
     }
 
+    @Test func viewModel_whenARefreshFails_keepsTheShowsAndSaysSo() async throws {
+        let service = MockTVMazeAPIService()
+        service.upNext = [55350: try Fixtures.decode(ShowUpNextModel.self, named: "show_up_next_response")]
+        let sut = FavoritesViewModel(service: service)
+        let now = Date.now
+
+        await sut.loadUpNext(showIDs: [55350], now: now)
+        #expect(!sut.hasRefreshFailed)
+        service.upNext = [:]
+        await sut.loadUpNext(showIDs: [55350], now: now.addingTimeInterval(3600))
+
+        #expect(sut.hasRefreshFailed)
+        #expect(sut.upNext.map(\.show.name) == ["Abbott Elementary"])
+    }
+
+    @Test func viewModel_whenARetrySucceeds_clearsTheFailure() async throws {
+        let service = MockTVMazeAPIService()
+        let sut = FavoritesViewModel(service: service)
+
+        await sut.loadUpNext(showIDs: [55350])
+        #expect(sut.hasRefreshFailed)
+        service.upNext = [55350: try Fixtures.decode(ShowUpNextModel.self, named: "show_up_next_response")]
+        await sut.loadUpNext(showIDs: [55350])
+
+        #expect(!sut.hasRefreshFailed)
+    }
+
     @Test(.timeLimit(.minutes(1))) func viewModel_whenAShowIsSlow_listsTheOthersMeanwhile() async throws {
         let service = MockTVMazeAPIService()
         service.upNext = [55350: try Fixtures.decode(ShowUpNextModel.self, named: "show_up_next_response")]

@@ -48,6 +48,7 @@ struct FavoritesView: View {
     @Query(sort: \SavedShowModel.savedAt, order: .reverse) private var favorites: [SavedShowModel]
     @State private var viewModel: FavoritesViewModel
     @State private var isEditing = false
+    @State private var retryCount = 0
     @AppStorage("favoritesLayout") private var layout = Layout.grid
     @AppStorage("favoritesSortOrder") private var sortOrder = FavoritesViewModel.SortOrder.dateAdded
 
@@ -75,7 +76,7 @@ struct FavoritesView: View {
                         }
                     }
                 }
-                .foregroundTask(id: favorites.map(\.id)) {
+                .foregroundTask(id: RefreshRequest(showIDs: favorites.map(\.id), retryCount: retryCount)) {
                     await viewModel.loadUpNext(showIDs: favorites.map(\.id))
                 }
                 .onChange(of: viewModel.refreshedShows) {
@@ -99,6 +100,11 @@ struct FavoritesView: View {
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
+                    if viewModel.hasRefreshFailed {
+                        RefreshErrorRow {
+                            retryCount += 1
+                        }
+                    }
                     if !viewModel.upNext.isEmpty {
                         UpNextSection(upNext: viewModel.upNext)
                     }
@@ -137,6 +143,11 @@ struct FavoritesView: View {
     private var sortedFavorites: [SavedShowModel] {
         viewModel.sorted(favorites, by: sortOrder)
     }
+}
+
+private struct RefreshRequest: Equatable {
+    let showIDs: [Int]
+    let retryCount: Int
 }
 
 #Preview {
