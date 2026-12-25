@@ -22,7 +22,7 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 ## Features
 
 - See what's on TV tonight, with a pick of the night and new episodes on streaming.
-- Check the listings for the next six days, in 16 regions.
+- Check the listings for the next six days, in 16 regions you choose from in Settings.
 - Search for shows and people.
 - Open a show to see its episodes, cast, crew and pictures.
 - Open an episode to see its guests and crew.
@@ -30,18 +30,17 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 - Save shows to your favorites, shown as a grid or a list and sorted by date added, next episode, name or rating.
 - See when the next episode of each favorite airs.
 - Open screens you've already seen, even offline.
-- Choose the region of the listings in Settings.
 - Use the app in English or French, in light or dark mode.
 
 ## Interface
 
-- **Soft Cinema design:** controls look raised or pressed, pictures move on scroll, and the font is SF Pro Rounded, as in the [design prototype](docs/design-prototype.pdf).
+- **Soft Cinema design:** controls look raised or pressed, the picture at the top of a page stretches when you pull it down, and the font is SF Pro Rounded, as in the [design prototype](docs/design-prototype.pdf).
 - **Liquid Glass (iOS 26):** Apple's see-through material, used only on what floats over the content: the back button, the Settings button, the tab bar, labels over pictures and the season buttons.
 - **Tabs (iOS 18):** Search has its own round button beside the tab bar, as in Apple's apps.
 - **Search:** the standard iOS search bar, and the search runs when you tap Search on the keyboard.
 - **Empty states (iOS 17):** the system's empty screen says what to do before a search, after an error or when nothing is found.
-- **Localization (Xcode 15):** one String Catalog holds the English and French text.
-- **Translation (iOS 18):** a summary in another language has a Translate button, which translates it on the iPhone with Apple's Translation framework, so the language is downloaded only when asked.
+- **Localization (Xcode 15):** one String Catalog holds the text in both languages.
+- **Translation (iOS 18):** a Translate button translates a summary written in another language, on the iPhone.
 - **Accessibility:** VoiceOver reads each cell in one swipe, in English when its title is English. Text follows the user's chosen size.
 
 ## Architecture
@@ -160,16 +159,15 @@ Replace `iPhone 17 Pro` with any iPhone simulator on iOS 26.5 or later listed by
 
 ## Tests
 
-- **Swift Testing:** `@Test` marks a test, `#expect` checks a result or an error, and `#require` stops a test early when something it needs is missing.
-- **Coverage:** unit tests cover the service, the ViewModels, the Transformers and the models with mocks, and the saved favorites with an in-memory database, all without internet.
-- **Real API data:** the tests decode JSON recorded from the real API, including a show with every optional field empty or missing, so decoding is checked against what the API really sends.
-- **UI tests:** `XCUIAutomation` runs a test version of the app on recorded JSON through the Guide, search, favorites, empty results and errors, so the tests need no network and the app holds no test code. They use XCTest, since Swift Testing can't drive the UI.
-- **Accessibility audit:** `performAccessibilityAudit` checks the Guide, search results, show, episode, person and favorites screens, then the Guide and favorites again at the largest text size. The few results it leaves out, such as the contrast it misreads on pictures, are explained in [the UI tests](TVMazeApp/TVMazeAppUITests/TVMazeAppUITests.swift).
-- **Continuous integration:** GitHub Actions runs the unit and UI tests on every push to main and every pull request that changes more than the docs. A failing test gets up to three tries, so a slow machine does not fail the run. The Tests badge shows the result.
+- **Unit tests:** Swift Testing checks the API calls, the logic of the screens, the data models and the saved favorites, without internet.
+- **Real API data:** the tests read answers recorded from the real API, including a show with its optional fields empty or missing.
+- **UI tests:** a separate test version of the app runs on the same kind of recorded answers, through the Guide, search, favorites, empty results and errors.
+- **Accessibility tests:** Apple's audit checks every main screen, then the Guide and favorites again at the largest text size. What it leaves out is explained in [the tests](TVMazeApp/TVMazeAppUITests/TVMazeAppUITests.swift).
+- **Continuous integration:** GitHub Actions runs all the tests on every push to main and pull request that changes more than the docs.
 
 ## Privacy
 
-- **Privacy manifest:** `PrivacyInfo.xcprivacy` declares that the app reads `UserDefaults` only for its own settings (reason CA92.1), and that it collects no data and doesn't track.
+- **Privacy manifest:** it declares that the app collects no data and doesn't track.
 
 ## Author
 
@@ -177,6 +175,6 @@ Built and maintained by [A-bv](https://github.com/A-bv) · [LinkedIn](https://ww
 
 ## License
 
-The code is under the MIT license. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
 
-The show and people data comes from [TVmaze](https://www.tvmaze.com) under the [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) license, and the app credits TVmaze as its source.
+The show and people data comes from [TVmaze](https://www.tvmaze.com) under the [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) license.
