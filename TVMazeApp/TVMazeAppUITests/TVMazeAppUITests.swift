@@ -368,6 +368,7 @@ final class TVMazeAppUITests: XCTestCase {
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: Constants.timeout))
         field.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: Constants.timeout))
         field.typeText(text + "\n")
     }
 
