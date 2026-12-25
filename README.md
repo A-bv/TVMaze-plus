@@ -111,8 +111,6 @@ Why not another architecture:
 
 - **Screen updates:** each view keeps its ViewModel in `@State`, so SwiftUI keeps the same one across redraws.
 - **Navigation:** a `NavigationLink` inside a `NavigationStack` opens each detail screen, so the app needs no coordinator.
-- **Soft Cinema design:** NeumorphicSwiftUI makes controls look raised or pressed, ParallaxKit moves pictures on scroll, and the font is SF Pro Rounded, as in the [design prototype](docs/design-prototype.pdf).
-- **Accessibility:** VoiceOver reads each cell in one swipe, in English when its title is English, stops at each section, and chooses the day in a single element. Text follows the user's chosen size.
 
 ### Logic
 
