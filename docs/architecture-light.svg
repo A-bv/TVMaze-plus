@@ -32,7 +32,7 @@
   <rect class="bg" x="0" y="0" width="920" height="1268"/>
   <text class="hl" x="16" y="38">TVMaze-plus · MVVM architecture</text>
   <text class="story" x="16" y="62">A screen that needs the API sends what the user does to its ViewModel, which asks the Service for data and turns it into domain models.</text>
-  <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the colour of A's card</text>
+  <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the color of A's card</text>
   <path class="link dash c2" d="M318,98 L366,98" marker-end="url(#a-c2)"/><text class="lg" x="376" y="102">A sets up B when the app starts</text>
   <path class="card" d="M618,94 V103 A13,5 0 0 0 644,103 V94"/><ellipse class="store-top" cx="631" cy="94" rx="13" ry="5"/><text class="lg" x="654" y="102">keeps data</text>
   <rect class="pill p-kb" x="16.0" y="114.5" width="50.5" height="16" rx="8"/><text class="k kb" x="23.0" y="126" textLength="36.5">FILES</text><text class="lg" x="74.5" y="126">the app's own code</text>
