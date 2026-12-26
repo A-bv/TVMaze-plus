@@ -50,7 +50,7 @@
   <rect class="band" x="100" y="668" width="340" height="284" rx="14"/>
   <text class="layer" x="116" y="690">LOGIC</text>
   <text class="sub" x="179.0" y="690">the work behind each screen</text>
-  <rect class="band" x="560" y="184" width="340" height="134" rx="14"/>
+  <rect class="band" x="560" y="184" width="340" height="154" rx="14"/>
   <text class="layer" x="576" y="206">PERSISTENCE</text>
   <text class="sub" x="700.2" y="206">saved on the device</text>
   <rect class="band" x="560" y="668" width="340" height="264" rx="14"/>
@@ -63,7 +63,7 @@
   <rect class="h-c2" x="108" y="221" width="4" height="70" rx="2"/>
   <text class="nm" x="124" y="240">App</text>
   <rect class="go" x="368" y="226" width="54" height="18" rx="9"/><text class="go-t" x="395" y="238.8" text-anchor="middle" textLength="36">START</text>
-  <text class="ds" x="124" y="260">Starts the app, its local store and its cache.</text>
+  <text class="ds" x="124" y="260">Creates the local store and sizes the cache.</text>
   <rect class="pill p-kb" x="124" y="269.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="281" textLength="36.5">FILES</text><text class="tn" x="182.5" y="281">App/NameApp.swift</text>
   <rect class="card" x="108" y="378" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c3" x="108" y="381" width="4" height="90" rx="2"/>
@@ -88,11 +88,12 @@
   <text class="ds" x="124" y="888">Turns networking models into domain models.</text>
   <rect class="pill p-kb" x="124" y="897.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="909" textLength="36.5">FILES</text><text class="tn" x="182.5" y="909">Features/*/NameTransformer.swift</text>
   <rect class="pill p-kb" x="124" y="917.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="929" textLength="36.5">FILES</text><text class="tn" x="182.5" y="929">Shared/NameTransformer.swift</text>
-  <path class="card" d="M568,230 V296 A162.0,12 0 0 0 892,296 V230 Z" filter="url(#sh)"/>
+  <path class="card" d="M568,230 V316 A162.0,12 0 0 0 892,316 V230 Z" filter="url(#sh)"/>
   <ellipse class="store-top" cx="730.0" cy="230" rx="162.0" ry="12"/>
   <text class="nm" x="584" y="254">Local store</text>
   <text class="ds" x="584" y="274">Keeps saved data on the device.</text>
-  <rect class="pill p-kp" x="584" y="283.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="295" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="295">SwiftData (@Model, @Query)</text>
+  <rect class="pill p-kb" x="584" y="283.5" width="50.5" height="16" rx="8"/><text class="k kb" x="591" y="295" textLength="36.5">FILES</text><text class="tn" x="642.5" y="295">Features/*/SavedNameModel.swift</text>
+  <rect class="pill p-kp" x="584" y="303.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="315" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="315">SwiftData (@Model, @Query)</text>
   <rect class="card" x="568" y="702" width="324" height="76" rx="10" filter="url(#sh)"/>
   <rect class="h-c0" x="568" y="705" width="4" height="70" rx="2"/>
   <text class="nm" x="584" y="724">Service</text>
@@ -112,7 +113,7 @@
   <path class="link dash c2" d="M432.0,256.0 L471.0,256.0 M529.0,256.0 L568.0,256.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="256.0" r="3.2"/>
   <path class="link dash c2" d="M432.0,275.0 C445.6,275.0 445.6,453.9 445.6,632.8 M445.6,652.8 C445.6,761.0 445.6,869.2 568.0,869.2" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="275.0" r="3.2"/>
   <path class="link c3" d="M270.0,474.0 L270.0,488.0 M270.0,508.0 L270.0,522.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="270.0" cy="474.0" r="3.2"/>
-  <path class="link c3" d="M432.0,406.8 C500.0,406.8 500.0,380.4 500.0,353.9 M500.0,333.9 C500.0,307.4 500.0,281.0 568.0,281.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="432.0" cy="406.8" r="3.2"/>
+  <path class="link c3" d="M432.0,406.8 C500.0,406.8 500.0,383.9 500.0,360.9 M500.0,340.9 C500.0,317.9 500.0,295.0 568.0,295.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="432.0" cy="406.8" r="3.2"/>
   <path class="link c3" d="M108.0,426.0 C40.0,426.0 57.0,502.0 57.0,578.0 M57.0,598.0 C57.0,674.0 40.0,750.0 108.0,750.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="108.0" cy="426.0" r="3.2"/>
   <path class="link c6" d="M270.0,798.0 L270.0,812.0 M270.0,832.0 L270.0,846.0" marker-end="url(#a-c6)"/><circle class="start h-c6" cx="270.0" cy="798.0" r="3.2"/>
   <path class="link c6" d="M432.0,750.0 L456.0,750.0 M544.0,750.0 L568.0,750.0" marker-end="url(#a-c6)"/><circle class="start h-c6" cx="432.0" cy="750.0" r="3.2"/>
@@ -123,7 +124,7 @@
   <rect class="lbl-bg" x="471.0" y="247.0" width="58.0" height="18"/><text class="lbl t-c2" x="500.0" y="259.6" text-anchor="middle">creates</text>
   <rect class="lbl-bg" x="398.6" y="632.8" width="94.0" height="20.0"/><text class="lbl t-c2" x="445.6" y="646.4" text-anchor="middle">sizes the cache</text>
   <text class="lbl t-c3" x="270.0" y="501.6" text-anchor="middle">reuse</text>
-  <rect class="lbl-bg" x="459.0" y="333.9" width="82.0" height="20.0"/><text class="lbl t-c3" x="500.0" y="347.5" text-anchor="middle">read and save</text>
+  <rect class="lbl-bg" x="459.0" y="340.9" width="82.0" height="20.0"/><text class="lbl t-c3" x="500.0" y="354.5" text-anchor="middle">read and save</text>
   <rect class="lbl-bg" x="17.5" y="578.0" width="79.0" height="20.0"/><text class="lbl t-c3" x="57.0" y="591.6" text-anchor="middle">send actions</text>
   <text class="lbl t-c6" x="270.0" y="825.6" text-anchor="middle">maps data</text>
   <rect class="lbl-bg" x="456.0" y="741.0" width="88.0" height="18"/><text class="lbl t-c6" x="500.0" y="753.6" text-anchor="middle">asks for data</text>
