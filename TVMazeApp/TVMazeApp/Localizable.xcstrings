@@ -569,6 +569,16 @@
         }
       }
     },
+    "Go to the search field" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aller au champ de recherche"
+          }
+        }
+      }
+    },
     "Grid" : {
       "localizations" : {
         "fr" : {

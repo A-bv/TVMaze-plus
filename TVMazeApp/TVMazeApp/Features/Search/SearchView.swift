@@ -14,6 +14,7 @@ struct SearchView: View {
         static let title = String(localized: "Search")
         static let showsPrompt = String(localized: "Search a show")
         static let peoplePrompt = String(localized: "Search a person")
+        static let spokenFieldShortcut = String(localized: "Go to the search field")
         static let showsScope = String(localized: "Shows")
         static let peopleScope = String(localized: "People")
         static let emptyTitle = String(localized: "Search for a show")
@@ -25,14 +26,17 @@ struct SearchView: View {
         static let rowSpacing: CGFloat = 14
         static let scopeSpacing: CGFloat = 12
         static let favoritePadding: CGFloat = 12
+        static let fieldShortcutHeight: CGFloat = 16
     }
 
     @Environment(\.tvMazeService) private var service
+    @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
     @State private var viewModel: SearchViewModel
     @State private var searchText = ""
     @State private var submittedSearch = ""
     @State private var submitCount = 0
     @State private var scope = SearchViewModel.SearchScope.shows
+    @FocusState private var isFieldFocused: Bool
 
     init(service: TVMazeAPIService) {
         _viewModel = State(initialValue: SearchViewModel(service: service))
@@ -47,6 +51,9 @@ struct SearchView: View {
                     .padding([.horizontal, .top])
                     .accessibilityAddTraits(.isHeader)
                 scopePicker
+                    .overlay(alignment: .bottom) {
+                        if isVoiceOverOn { fieldShortcut }
+                    }
                 content
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
@@ -54,6 +61,7 @@ struct SearchView: View {
             .navigationTitle(Constants.title)
             .toolbarVisibility(.hidden, for: .navigationBar)
             .searchable(text: $searchText, prompt: scope == .shows ? Constants.showsPrompt : Constants.peoplePrompt)
+            .searchFocused($isFieldFocused)
             .onSubmit(of: .search) {
                 submittedSearch = searchText
                 submitCount += 1
@@ -91,6 +99,18 @@ struct SearchView: View {
             }
         }
         .padding()
+    }
+
+    /// iOS places the search field after the results and the tab bar, a long way for VoiceOver.
+    private var fieldShortcut: some View {
+        Button {
+            isFieldFocused = true
+        } label: {
+            Color.clear
+                .contentShape(.rect)
+        }
+        .frame(height: Constants.fieldShortcutHeight)
+        .accessibilityLabel(Constants.spokenFieldShortcut)
     }
 
     @ViewBuilder
