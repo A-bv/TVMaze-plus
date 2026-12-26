@@ -150,7 +150,7 @@ Replace `iPhone 17 Pro` with any iPhone simulator on iOS 26.5 or later listed by
 - **Real API data:** the tests read answers recorded from the real API, including a show with its optional fields empty or missing.
 - **UI tests:** a separate test version of the app runs on the same kind of recorded answers, through the Guide, search, favorites, empty results and errors.
 - **Accessibility tests:** Apple's audit checks every main screen, then the Guide and favorites again at the largest text size. What it leaves out is explained in [the tests](TVMazeApp/TVMazeAppUITests/TVMazeAppUITests.swift).
-- **Continuous integration:** GitHub Actions runs all the tests on every push to main and pull request that changes more than the docs.
+- **CI:** GitHub Actions runs all the tests on every push to `main` and pull request that changes more than the docs.
 
 ## Privacy
 
@@ -162,6 +162,4 @@ Built and maintained by [A-bv](https://github.com/A-bv) · [LinkedIn](https://ww
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
-
-The show and people data comes from [TVmaze](https://www.tvmaze.com) under the [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) license.
+MIT. See [LICENSE](LICENSE). The show and people data comes from [TVmaze](https://www.tvmaze.com) under the [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) license.
