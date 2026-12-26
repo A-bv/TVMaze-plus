@@ -9,7 +9,7 @@ import ParallaxKit
 import SwiftUI
 
 extension ParallaxCarouselStyle {
-    static func card(reducesMotion: Bool) -> ParallaxCarouselStyle {
-        ParallaxCarouselStyle(cardWidthInset: 90, cornerRadius: 24, parallaxDistance: reducesMotion ? 0 : 50)
+    static var card: ParallaxCarouselStyle {
+        ParallaxCarouselStyle(cardWidthInset: 90, cornerRadius: 24, parallaxDistance: 50)
     }
 }

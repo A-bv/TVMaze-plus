@@ -22,7 +22,6 @@ struct UpNextSection: View {
     let upNext: [UpNextItemModel]
 
     @Environment(\.tvMazeService) private var service
-    @Environment(\.accessibilityReduceMotion) private var reducesMotion
     @ScaledMetric(relativeTo: .title3) private var height = Constants.height
 
     var body: some View {
@@ -32,7 +31,7 @@ struct UpNextSection: View {
     }
 
     private var carousel: some View {
-        ParallaxCarousel(upNext, style: .card(reducesMotion: reducesMotion)) { item in
+        ParallaxCarousel(upNext, style: .card) { item in
             PosterView(url: item.backgroundURL)
         } overlay: { item in
             NavigationLink {

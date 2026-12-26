@@ -22,11 +22,10 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
     let spokenDetails: (Item, Locale) -> AttributedString
     @ViewBuilder let destination: (Item) -> Destination
 
-    @Environment(\.accessibilityReduceMotion) private var reducesMotion
     @ScaledMetric(relativeTo: .headline) private var height = Constants.height
 
     var body: some View {
-        ParallaxCarousel(items, style: .card(reducesMotion: reducesMotion)) { item in
+        ParallaxCarousel(items, style: .card) { item in
             PosterView(url: show(item).largePosterURL)
         } overlay: { item in
             NavigationLink {
