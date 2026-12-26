@@ -30,17 +30,13 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 - Save shows to your favorites, shown as a grid or a list and sorted by date added, next episode, name or rating.
 - See when the next episode of each favorite airs.
 - Open screens you've already seen, even offline.
+- Translate a summary written in another language, on the iPhone.
 - Use the app in English or French, in light or dark mode.
 
-## Interface
+## Design
 
-- **Soft Cinema design:** controls look raised or pressed, the picture at the top of a page stretches when you pull it down, and the font is SF Pro Rounded, as in the [design prototype](docs/design-prototype.pdf).
+- **Soft Cinema:** controls look raised or pressed, the picture at the top of a page stretches when you pull it down, and the font is SF Pro Rounded, as in the [design prototype](docs/design-prototype.pdf).
 - **Liquid Glass (iOS 26):** Apple's see-through material, used only on what floats over the content: the back button, the Settings button, the tab bar, labels over pictures and the season buttons.
-- **Tabs (iOS 18):** Search has its own round button beside the tab bar, as in Apple's apps.
-- **Search:** the standard iOS search bar, and the search runs when you tap Search on the keyboard.
-- **Empty states (iOS 17):** the system's empty screen says what to do before a search, after an error or when nothing is found.
-- **Localization (Xcode 15):** one String Catalog holds the text in both languages.
-- **Translation (iOS 18):** a Translate button translates a summary written in another language, on the iPhone.
 
 ## Architecture
 
