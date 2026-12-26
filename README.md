@@ -41,7 +41,6 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
 - **Empty states (iOS 17):** the system's empty screen says what to do before a search, after an error or when nothing is found.
 - **Localization (Xcode 15):** one String Catalog holds the text in both languages.
 - **Translation (iOS 18):** a Translate button translates a summary written in another language, on the iPhone.
-- **Accessibility:** VoiceOver reads each cell in one swipe, in English when its title is English. Text follows the user's chosen size.
 
 ## Architecture
 
@@ -151,6 +150,14 @@ Replace `iPhone 17 Pro` with any iPhone simulator on iOS 26.5 or later listed by
 - **UI tests:** a separate test version of the app runs on the same kind of recorded answers, through the Guide, search, favorites, empty results and errors.
 - **Accessibility tests:** Apple's audit checks every main screen, then the Guide and favorites again at the largest text size. What it leaves out is explained in [the tests](TVMazeApp/TVMazeAppUITests/TVMazeAppUITests.swift).
 - **CI:** GitHub Actions runs all the tests on every push to `main` and pull request that changes more than the docs.
+
+## Accessibility
+
+**Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
+
+- **Works:** VoiceOver reads each cell in one swipe, in English when its title is English. Text follows the user's chosen size.
+- **To fix:** the app stays in portrait, and the white title at the top can be hard to read over a light picture.
+- **Not checked:** keyboard, Switch Control and Voice Control.
 
 ## Privacy
 
