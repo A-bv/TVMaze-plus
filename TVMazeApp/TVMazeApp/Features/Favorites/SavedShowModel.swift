@@ -16,6 +16,7 @@ final class SavedShowModel {
     var years: String
     var status: String
     var channel: String?
+    var isStreaming: Bool?
     var genres: String
     var rating: String?
     var largePosterURL: URL?
@@ -33,6 +34,7 @@ final class SavedShowModel {
         years = show.years
         status = show.status
         channel = show.channel
+        isStreaming = show.isStreaming
         genres = show.genres
         rating = show.rating
         largePosterURL = show.largePosterURL
@@ -49,6 +51,7 @@ final class SavedShowModel {
         years = show.years
         status = show.status
         channel = show.channel
+        isStreaming = show.isStreaming
         genres = show.genres
         rating = show.rating
         largePosterURL = show.largePosterURL
@@ -67,6 +70,7 @@ final class SavedShowModel {
             years: years,
             status: status,
             channel: channel,
+            isStreaming: isStreaming,
             genres: genres,
             rating: rating,
             largePosterURL: largePosterURL,

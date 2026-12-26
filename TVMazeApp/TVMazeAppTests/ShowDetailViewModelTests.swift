@@ -54,7 +54,9 @@ struct ShowDetailViewModelTests {
     @Test func viewModel_subtitlesTheShowWithTheFieldsItHas() {
         let sut = makeSut(service: MockTVMazeAPIService())
 
-        #expect(sut.subtitle(of: makeShow(channel: "Apple TV")) == "2022 – 2025 · Ended · Apple TV")
+        #expect(sut.subtitle(of: makeShow(channel: "Apple TV", isStreaming: true)) == "2022 – 2025 · Ended · " + String(localized: "Streaming on \("Apple TV")"))
+        #expect(sut.subtitle(of: makeShow(channel: "AMC", isStreaming: false)) == "2022 – 2025 · Ended · " + String(localized: "On TV: \("AMC")"))
+        #expect(sut.subtitle(of: makeShow(channel: "AMC")) == "2022 – 2025 · Ended · AMC")
         #expect(sut.subtitle(of: makeShow(channel: nil)) == "2022 – 2025 · Ended")
     }
 
@@ -87,7 +89,7 @@ extension ShowDetailViewModelTests {
         try Fixtures.decode(ShowDetailModel.self, named: "show_detail_response")
     }
 
-    private func makeShow(channel: String?) -> ShowItemModel {
+    private func makeShow(channel: String?, isStreaming: Bool? = nil) -> ShowItemModel {
         ShowItemModel(
             id: 44933,
             name: "Severance",
@@ -95,6 +97,7 @@ extension ShowDetailViewModelTests {
             years: "2022 – 2025",
             status: "Ended",
             channel: channel,
+            isStreaming: isStreaming,
             genres: "",
             rating: nil,
             largePosterURL: nil,

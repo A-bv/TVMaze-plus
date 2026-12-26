@@ -859,6 +859,16 @@
         }
       }
     },
+    "On TV: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À la télé sur %@"
+          }
+        }
+      }
+    },
     "People" : {
       "localizations" : {
         "fr" : {
@@ -1237,6 +1247,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sport"
+          }
+        }
+      }
+    },
+    "Streaming on %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En streaming sur %@"
           }
         }
       }

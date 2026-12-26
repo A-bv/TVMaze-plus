@@ -22,7 +22,7 @@ extension ShowItemModel {
         .spoken([
             AttributedString(spokenYears(in: locale)),
             locale.isAppLanguage ? AttributedString(status) : nil,
-            spokenChannel(in: locale)
+            channelLabel(in: locale).map { AttributedString($0) }
         ])
     }
 

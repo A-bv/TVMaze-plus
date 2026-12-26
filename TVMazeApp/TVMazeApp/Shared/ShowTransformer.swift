@@ -57,6 +57,7 @@ struct ShowTransformer {
             years: buildTimeRange(start: show.premiered, end: show.ended),
             status: Constants.statuses[show.status] ?? show.status,
             channel: show.network?.name ?? show.webChannel?.name,
+            isStreaming: show.network == nil,
             genres: show.genres.map { Constants.genres[$0] ?? $0 }.joined(separator: ", "),
             rating: show.rating.average.map { String(format: "%.1f", $0) },
             largePosterURL: makeURL(string: show.image?.original),

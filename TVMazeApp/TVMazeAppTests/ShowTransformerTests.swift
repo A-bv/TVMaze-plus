@@ -19,6 +19,7 @@ struct ShowTransformerTests {
         #expect(transformedShow.years == "2021 – 2022")
         #expect(transformedShow.rating == "5.4")
         #expect(transformedShow.channel == "channel")
+        #expect(transformedShow.isStreaming == true)
         #expect(transformedShow.summary == "Text test.")
         #expect(transformedShow.websiteURL == URL(string: "https://www.site.com"))
         #expect(transformedShow.lastUpdated == Date(timeIntervalSince1970: 1790843609))
@@ -59,6 +60,13 @@ struct ShowTransformerTests {
         #expect(sut.transform(show).years == "2025")
     }
 
+    @Test func transformer_withTVNetwork_isNotStreaming() {
+        let sut = makeSut()
+        let show = makeShow(status: "Running", premiered: "2025-01-10", ended: nil, network: Channel(name: "AMC", country: nil))
+
+        #expect(sut.transform(show).isStreaming == false)
+    }
+
     @Test func transformer_withKnownStatus_translatesIt() {
         let sut = makeSut()
         let show = makeShow(status: "Running", premiered: "2025-01-10", ended: nil)
@@ -82,7 +90,7 @@ extension ShowTransformerTests {
         try #require(FakeShowSearchData.makeShows(withNilValues: withNilValues, isUpcoming: isUpcoming).first).show
     }
 
-    private func makeShow(status: String, premiered: String, ended: String?, summary: String? = nil) -> Show {
+    private func makeShow(status: String, premiered: String, ended: String?, summary: String? = nil, network: Channel? = nil) -> Show {
         Show(
             id: 0,
             url: "www.maze-url.com",
@@ -97,7 +105,7 @@ extension ShowTransformerTests {
             officialSite: nil,
             rating: Rating(average: nil),
             weight: 0,
-            network: nil,
+            network: network,
             webChannel: nil,
             image: nil,
             summary: summary,
