@@ -409,16 +409,6 @@
         }
       }
     },
-    "Date picker" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sélecteur de date"
-          }
-        }
-      }
-    },
     "Died %@" : {
       "localizations" : {
         "fr" : {
@@ -1281,12 +1271,12 @@
         }
       }
     },
-    "Swipe left or right. Double-tap to confirm." : {
+    "Swipe left or right to adjust. Double-tap to confirm." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Balayez horizontalement. Touchez deux fois pour confirmer."
+            "value" : "Balayez horizontalement pour ajuster. Tapez deux fois pour confirmer."
           }
         }
       }

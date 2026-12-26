@@ -15,41 +15,51 @@ struct DayStrip: View {
         static let cornerRadius: CGFloat = 12
         static let weekdayKerning: CGFloat = 0.5
         static let wrappedColumnCounts = [4, 3]
-        static let spokenLabel = String(localized: "Date picker")
-        static let spokenDayHint = String(localized: "Swipe left or right. Double-tap to confirm.")
     }
 
     let days: [Date]
     @Binding var selectedDay: Date
 
+    @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
+    @State private var adjustedIndex: Int?
+
     var body: some View {
-        SpokenGroup(
-            label: Constants.spokenLabel,
-            value: String(localized: "Selected date: \(spokenName(of: selectedDay))"),
-            firstIndex: days.firstIndex(of: selectedDay) ?? 0
-        ) { focusedDay, leave in
-            ColumnsLayout(columnCounts: [max(days.count, 1)] + Constants.wrappedColumnCounts) {
-                ForEach(days, id: \.self) { day in
-                    dayToggle(for: day, onSelect: leave)
-                        .spokenGroupElement(
-                            days.firstIndex(of: day),
-                            focus: focusedDay,
-                            hint: selectedDay == day ? Constants.spokenDayHint : nil)
-                }
+        ColumnsLayout(columnCounts: [max(days.count, 1)] + Constants.wrappedColumnCounts) {
+            ForEach(days, id: \.self) { day in
+                dayToggle(for: day)
             }
-            .transformEnvironment(\.neumorphicMetrics) { metrics in
-                metrics.cornerRadius = Constants.cornerRadius
-            }
+        }
+        .transformEnvironment(\.neumorphicMetrics) { metrics in
+            metrics.cornerRadius = Constants.cornerRadius
+        }
+        .accessibilityHidden(isVoiceOverOn)
+        .overlay {
+            if isVoiceOverOn { spokenPicker }
         }
     }
 
-    private func dayToggle(for day: Date, onSelect: (() -> Void)?) -> some View {
+    private var spokenPicker: some View {
+        VStack {
+            SpokenPicker(
+                instructions: String(localized: "Swipe left or right to adjust. Double-tap to confirm."),
+                options: days.map(spokenName(of:)),
+                selectedIndex: days.firstIndex(of: selectedDay) ?? 0,
+                adjustedIndex: $adjustedIndex,
+                label: { String(localized: "Selected date: \($0)") },
+                onConfirm: { selectedDay = days[$0] })
+        }
+        .accessibilityElement(children: .contain)
+    }
+
+    /// The chosen day, or the one VoiceOver is on while it changes the date.
+    private var shownDay: Date {
+        adjustedIndex.map { days[$0] } ?? selectedDay
+    }
+
+    private func dayToggle(for day: Date) -> some View {
         Toggle(isOn: Binding(
-            get: { selectedDay == day },
-            set: { _ in
-                selectedDay = day
-                onSelect?()
-            }
+            get: { shownDay == day },
+            set: { _ in selectedDay = day }
         )) {
             VStack(spacing: Constants.textSpacing) {
                 Text(weekdayName(of: day))
@@ -59,7 +69,7 @@ struct DayStrip: View {
                     .foregroundStyle(.secondaryText)
                 Text(day.formatted(.dateTime.day()))
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(selectedDay == day ? Color.accentColor : Color.primary)
+                    .foregroundStyle(shownDay == day ? Color.accentColor : Color.primary)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, Constants.verticalPadding)
