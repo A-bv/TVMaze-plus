@@ -67,7 +67,7 @@ On the diagram, the Screens are the Views. The Models are the data the parts pas
 
 | Role | Kind | Name |
 | --- | --- | --- |
-| Design system | `LIBRARY` | [NeumorphicSwiftUI](https://github.com/A-bv/NeumorphicSwiftUI) and [ParallaxKit](https://github.com/A-bv/ParallaxKit), both by the author |
+| Design system | `LIBRARY` | [NeumorphicSwiftUI](https://github.com/A-bv/NeumorphicSwiftUI) and [ParallaxKit](https://github.com/A-bv/ParallaxKit), both by the author; [ImageIO](https://developer.apple.com/documentation/imageio), for shrinking pictures; [NaturalLanguage](https://developer.apple.com/documentation/naturallanguage), for detecting a text's language; [Translation](https://developer.apple.com/documentation/translation), for translating summaries; [UIKit](https://developer.apple.com/documentation/uikit), for the navigation bar's fonts and the VoiceOver date picker |
 | Web API | `EXTERNAL` | the [TVmaze API](https://www.tvmaze.com/api), at `api.tvmaze.com`, and its pictures, at `static.tvmaze.com` |
 
 </details>
