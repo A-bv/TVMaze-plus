@@ -34,7 +34,7 @@ struct GuestAppearancesSection: View {
                             .font(.caption)
                             .foregroundStyle(.tint)
                     }
-                    .spokenTitle(appearance.episode.name, details: appearance.spokenDetails(in:))
+                    .spokenTitle(appearance.episode.spokenTitle, showName: appearance.showName, details: appearance.spokenDetails(in:))
                 }
             }
 

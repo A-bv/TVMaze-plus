@@ -49,7 +49,7 @@ struct EpisodeDetailView: View {
                 title: episode.name,
                 subtitle: "\(showName)\(Constants.separator)\(episode.code)",
                 scrollOffset: scrollOffset)
-            .spokenTitle(episode.spokenTitle) { episode.spokenHeaderDetails(showName: showName, in: $0) }
+            .spokenTitle(episode.spokenTitle, showName: showName) { episode.spokenHeaderDetails(showName: showName, in: $0) }
             .heroShade()
         } content: {
             VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
