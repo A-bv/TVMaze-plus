@@ -101,7 +101,7 @@ On the diagram, the Screens are the Views.
 - **Concurrency (Xcode 26):** the app's code runs on the main thread by default (`MainActor` isolation), and passes Swift 6's strict concurrency checks.
 - **States:** a ViewModel that loads a screen is loading, loaded or failed, and the screen shows each one.
   - e.g. `LoadingFailure` tells the screen whether the connection or the server failed.
-- **Transformer:** turns the raw API data into what the screens show, so an API change doesn't affect them.
+- **Transformer:** turns the raw API data into what the screens show, so the screens don't depend on the API's format.
   - e.g. `ShowTransformer` removes a summary's HTML tags.
 - **Dependency injection:** the Service and the Session are protocols held in the SwiftUI environment, so a fake can replace each one.
 
