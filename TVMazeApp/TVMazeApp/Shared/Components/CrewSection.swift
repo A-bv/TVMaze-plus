@@ -16,13 +16,12 @@ struct CrewSection<Destination: View>: View {
     let crew: [CreditItemModel]
     @ViewBuilder let destination: (PersonItemModel) -> Destination
 
-    @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
-    @State private var isExpanded = false
+    private let collapse = ListCollapse(limit: Constants.collapsedCount)
 
     var body: some View {
         DetailSection(title: Constants.title) {
             VStack(spacing: 0) {
-                ForEach(visibleCrew) { credit in
+                ForEach(collapse.visible(crew)) { credit in
                     NavigationLink {
                         destination(credit.person)
                     } label: {
@@ -33,18 +32,9 @@ struct CrewSection<Destination: View>: View {
                 }
             }
 
-            if isCollapsible {
-                ShowAllButton(count: crew.count, isExpanded: $isExpanded)
+            if collapse.applies(to: crew) {
+                ShowAllButton(count: crew.count, isExpanded: collapse.$isExpanded)
             }
         }
-    }
-
-    /// VoiceOver goes through the whole list, with no button to look for.
-    private var isCollapsible: Bool {
-        !isVoiceOverOn && crew.count > Constants.collapsedCount
-    }
-
-    private var visibleCrew: [CreditItemModel] {
-        isCollapsible && !isExpanded ? Array(crew.prefix(Constants.collapsedCount)) : crew
     }
 }

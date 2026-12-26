@@ -18,8 +18,7 @@ struct TimeSlotView: View {
     let timeZone: TimeZone
 
     @Environment(\.tvMazeService) private var service
-    @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
-    @State private var isExpanded = false
+    private let collapse = ListCollapse(limit: Constants.collapsedCount)
 
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.rowSpacing) {
@@ -28,7 +27,7 @@ struct TimeSlotView: View {
                 .monospacedDigit()
                 .foregroundStyle(Color.accentColor)
                 .accessibilityAddTraits(.isHeader)
-            ForEach(visibleEntries) { entry in
+            ForEach(collapse.visible(timeSlot.entries)) { entry in
                 NavigationLink {
                     EpisodeDetailView(episode: entry.episode, show: entry.show, service: service)
                 } label: {
@@ -37,26 +36,17 @@ struct TimeSlotView: View {
                 .buttonStyle(.plain)
                 .accessibilityInputLabels([entry.show.name])
             }
-            if isCollapsible {
-                if !isExpanded {
+            if collapse.applies(to: timeSlot.entries) {
+                if !collapse.isExpanded {
                     peek
                 }
-                ShowAllButton(count: timeSlot.entries.count, isExpanded: $isExpanded.animation())
+                ShowAllButton(count: timeSlot.entries.count, isExpanded: collapse.$isExpanded.animation())
             }
         }
     }
 
     private var airTime: String {
         timeSlot.time.formatted(Date.FormatStyle(date: .omitted, time: .shortened, timeZone: timeZone))
-    }
-
-    /// VoiceOver goes through every program, with no button to look for.
-    private var isCollapsible: Bool {
-        !isVoiceOverOn && timeSlot.entries.count > Constants.collapsedCount
-    }
-
-    private var visibleEntries: [ScheduleItemModel] {
-        isCollapsible && !isExpanded ? Array(timeSlot.entries.prefix(Constants.collapsedCount)) : timeSlot.entries
     }
 
     private var peek: some View {

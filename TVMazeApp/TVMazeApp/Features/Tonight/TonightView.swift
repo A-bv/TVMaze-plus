@@ -12,15 +12,12 @@ import SwiftUI
 struct TonightView: View {
     private enum Constants {
         static let title = String(localized: "Guide")
-        static let spokenTitle = String(localized: "\(title) screen")
         static let streamingTitle = String(localized: "New on streaming")
         static let settingsTitle = String(localized: "Settings")
         static let settingsIcon = "gearshape"
         static let sectionSpacing: CGFloat = 32
         static let contentTopPadding: CGFloat = 24
-        static let spokenSettingsTitle = String(localized: "App settings")
-        static let titlePriority = 2.0
-        static let settingsPriority = 1.0
+        static let spokenBarPriority = 1.0
     }
 
     @Environment(\.tvMazeService) private var service
@@ -28,10 +25,7 @@ struct TonightView: View {
     @State private var viewModel: TonightViewModel
     @State private var isShowingSettings = false
     @State private var isShowingPick = false
-    @State private var titleFrame = CGRect.zero
-    @State private var settingsButtonFrame = CGRect.zero
-    @State private var headerFrame = CGRect.zero
-    @State private var contentTop: CGFloat = 0
+    @State private var frames = TonightFrames()
 
     init(service: TVMazeAPIService) {
         _viewModel = State(initialValue: TonightViewModel(service: service))
@@ -47,7 +41,7 @@ struct TonightView: View {
                     header(scrollOffset: scrollOffset)
                         .accessibilityHidden(isVoiceOverOn)
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
-                            headerFrame = frame
+                            frames.header = frame
                         }
                 } content: {
                     VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
@@ -57,12 +51,18 @@ struct TonightView: View {
                     }
                     .padding([.horizontal, .bottom])
                     .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { minY in
-                        contentTop = minY
+                        frames.contentTop = minY
                     }
                 }
                 if isVoiceOverOn {
-                    spokenBar
-                        .accessibilitySortPriority(Constants.titlePriority)
+                    TonightSpokenBar(
+                        title: Constants.title,
+                        pick: viewModel.pick,
+                        spokenPick: viewModel.spokenPick(in:),
+                        frames: frames,
+                        showSettings: showSettings,
+                        showPick: showPick)
+                        .accessibilitySortPriority(Constants.spokenBarPriority)
                 }
             }
             .background(.surface)
@@ -74,7 +74,7 @@ struct TonightView: View {
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityHidden(isVoiceOverOn)
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
-                            titleFrame = frame
+                            frames.title = frame
                         }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -84,7 +84,7 @@ struct TonightView: View {
                         .buttonBorderShape(.circle)
                         .accessibilityHidden(isVoiceOverOn)
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
-                            settingsButtonFrame = frame
+                            frames.settingsButton = frame
                         }
                 }
                 .sharedBackgroundVisibility(.hidden)
@@ -101,36 +101,6 @@ struct TonightView: View {
                 await viewModel.loadSchedule()
             }
         }
-    }
-
-    private var spokenBar: some View {
-        ZStack(alignment: .topLeading) {
-            SpokenBarItem(
-                label: { _ in AttributedString(Constants.spokenTitle) },
-                traits: .isHeader,
-                itemFrame: titleFrame)
-                .accessibilitySortPriority(Constants.titlePriority)
-            SpokenBarItem(
-                label: { _ in AttributedString(Constants.spokenSettingsTitle) },
-                traits: .isButton,
-                itemFrame: settingsButtonFrame,
-                action: showSettings)
-                .accessibilitySortPriority(Constants.settingsPriority)
-            if let pick = viewModel.pick {
-                SpokenBarItem(
-                    title: pick.show.name,
-                    label: { viewModel.spokenPick(in: $0) ?? AttributedString() },
-                    traits: .isButton,
-                    itemFrame: pickFrame,
-                    action: showPick)
-            }
-        }
-        .ignoresSafeArea()
-    }
-
-    /// The suggestion's picture, down to where the content starts.
-    private var pickFrame: CGRect {
-        headerFrame.divided(atDistance: max(0, contentTop - headerFrame.minY), from: .minYEdge).slice
     }
 
     private func showPick() {

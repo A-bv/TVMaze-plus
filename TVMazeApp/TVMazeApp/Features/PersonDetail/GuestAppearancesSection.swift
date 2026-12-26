@@ -17,13 +17,12 @@ struct GuestAppearancesSection: View {
 
     let appearances: [GuestAppearanceItemModel]
 
-    @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
-    @State private var isExpanded = false
+    private let collapse = ListCollapse(limit: Constants.collapsedCount)
 
     var body: some View {
         DetailSection(title: Constants.title) {
             VStack(alignment: .leading, spacing: Constants.spacing) {
-                ForEach(visibleAppearances) { appearance in
+                ForEach(collapse.visible(appearances)) { appearance in
                     VStack(alignment: .leading, spacing: Constants.textSpacing) {
                         Text(appearance.episode.name)
                             .font(.subheadline.weight(.semibold))
@@ -38,18 +37,9 @@ struct GuestAppearancesSection: View {
                 }
             }
 
-            if isCollapsible {
-                ShowAllButton(count: appearances.count, isExpanded: $isExpanded)
+            if collapse.applies(to: appearances) {
+                ShowAllButton(count: appearances.count, isExpanded: collapse.$isExpanded)
             }
         }
-    }
-
-    /// VoiceOver goes through the whole list, with no button to look for.
-    private var isCollapsible: Bool {
-        !isVoiceOverOn && appearances.count > Constants.collapsedCount
-    }
-
-    private var visibleAppearances: [GuestAppearanceItemModel] {
-        isCollapsible && !isExpanded ? Array(appearances.prefix(Constants.collapsedCount)) : appearances
     }
 }
