@@ -19,6 +19,8 @@ struct PersonMedallion: View {
 
     let credit: CreditItemModel
 
+    @ScaledMetric(relativeTo: .footnote) private var width = Constants.width
+
     var body: some View {
         VStack(spacing: Constants.spacing) {
             PosterView(url: credit.person.imageURL, placeholderIcon: Constants.placeholderIcon)
@@ -39,7 +41,7 @@ struct PersonMedallion: View {
         .lineLimit(Constants.lineLimit)
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)
-        .frame(width: Constants.width, alignment: .top)
+        .frame(width: width, alignment: .top)
         .spokenTitle(credit.person.name) { .role(credit.role, in: $0) }
     }
 }

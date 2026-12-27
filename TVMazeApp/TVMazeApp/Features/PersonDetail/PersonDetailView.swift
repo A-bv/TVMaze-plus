@@ -48,7 +48,7 @@ struct PersonDetailView: View {
     }
 
     private var tiles: some View {
-        StatTileRow {
+        AdaptiveRow {
             if let age = viewModel.age(of: person) {
                 StatTile(title: Constants.ageTitle, value: String(age))
             }

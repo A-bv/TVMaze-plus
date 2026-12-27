@@ -1,5 +1,5 @@
 //
-//  StatTileRow.swift
+//  AdaptiveRow.swift
 //  TVMazeApp
 //
 //  Created by Alexandre Bevilacqua on 11.12.2026.
@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-/// Lays stat tiles side by side, and stacks them at accessibility text sizes so their values stay whole.
-struct StatTileRow<Content: View>: View {
+/// Lays views side by side, and stacks them at accessibility text sizes so their words stay whole.
+struct AdaptiveRow<Content: View>: View {
     private enum Constants {
         static var spacing: CGFloat { 14 }
     }
@@ -24,7 +24,7 @@ struct StatTileRow<Content: View>: View {
         layout {
             content()
         }
-        // Gives every tile the height of the tallest one.
+        // Gives every view the height of the tallest one.
         .fixedSize(horizontal: false, vertical: true)
     }
 }

@@ -86,7 +86,7 @@ struct EpisodeDetailView: View {
     private var tiles: some View {
         let episode = viewModel.episode
 
-        return StatTileRow {
+        return AdaptiveRow {
             StatTile(
                 title: Constants.ratingTitle,
                 value: episode.rating,

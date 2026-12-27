@@ -34,7 +34,7 @@ struct ShowOverviewSection: View {
                     .foregroundStyle(.secondaryText)
             }
 
-            StatTileRow {
+            AdaptiveRow {
                 StatTile(
                     title: Constants.ratingTitle,
                     value: show.rating,
@@ -47,19 +47,21 @@ struct ShowOverviewSection: View {
                     value: detail?.runtime?.runtimeText)
             }
 
-            HStack(spacing: Constants.tileSpacing) {
+            AdaptiveRow {
                 FavoriteToggle(show: show)
                 if let url = show.websiteURL {
-                    Link(destination: url) {
-                        Image(systemName: Constants.websiteIcon)
-                            .frame(width: Constants.iconSize, height: Constants.iconSize)
+                    HStack(spacing: Constants.tileSpacing) {
+                        Link(destination: url) {
+                            Image(systemName: Constants.websiteIcon)
+                                .frame(width: Constants.iconSize, height: Constants.iconSize)
+                        }
+                        .accessibilityLabel(Constants.websiteTitle)
+                        ShareLink(item: url) {
+                            Image(systemName: Constants.shareIcon)
+                                .frame(width: Constants.iconSize, height: Constants.iconSize)
+                        }
+                        .accessibilityLabel(Constants.shareTitle)
                     }
-                    .accessibilityLabel(Constants.websiteTitle)
-                    ShareLink(item: url) {
-                        Image(systemName: Constants.shareIcon)
-                            .frame(width: Constants.iconSize, height: Constants.iconSize)
-                    }
-                    .accessibilityLabel(Constants.shareTitle)
                 }
             }
             .font(.title3)

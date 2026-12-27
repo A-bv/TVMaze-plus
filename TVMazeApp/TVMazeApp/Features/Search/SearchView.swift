@@ -24,7 +24,6 @@ struct SearchView: View {
         static let emptyPeopleMessage = String(localized: "Type a person's name and press Search.")
         static let emptyPeopleIcon = "person"
         static let rowSpacing: CGFloat = 14
-        static let scopeSpacing: CGFloat = 12
         static let favoritePadding: CGFloat = 12
         static let fieldShortcutHeight: CGFloat = 16
     }
@@ -83,7 +82,7 @@ struct SearchView: View {
     }
 
     private var scopePicker: some View {
-        HStack(spacing: Constants.scopeSpacing) {
+        AdaptiveRow {
             ForEach(SearchViewModel.SearchScope.allCases, id: \.self) { option in
                 Toggle(isOn: Binding(
                     get: { scope == option },
