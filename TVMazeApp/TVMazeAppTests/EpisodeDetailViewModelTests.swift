@@ -79,6 +79,18 @@ struct EpisodeDetailViewModelTests {
 
         #expect(sut.state == .loading)
     }
+
+    @Test func viewModel_whenGuestsAreAlreadyLoaded_doesNotLoadAgain() async throws {
+        let service = MockTVMazeAPIService()
+        service.episodeDetail = try Fixtures.decode(EpisodeDetailModel.self, named: "episode_detail_response")
+        let episodes = makeEpisodes()
+        let sut = makeSut(episode: episodes[0], episodes: episodes, service: service)
+
+        await sut.loadGuests()
+        await sut.loadGuests()
+
+        #expect(service.requestedEpisodeIDs == [episodes[0].id])
+    }
 }
 
 extension EpisodeDetailViewModelTests {

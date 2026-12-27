@@ -48,6 +48,7 @@ final class EpisodeDetailViewModel {
     }
 
     func loadGuests() async {
+        if case .loaded = state { return }
         let episodeID = episode.id
         do {
             let model = try await service.fetchEpisode(id: episodeID)
