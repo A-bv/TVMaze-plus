@@ -331,8 +331,6 @@ final class TVMazeAppUITests: XCTestCase {
             guard let element = issue.element else { return false }
             // System bar buttons keep their size and show the Large Content Viewer instead.
             let isBarButtonText = issue.auditType == .dynamicType && navigationBar.contains(element.frame)
-            // The white title sits on a picture, which doesn't load in tests.
-            let isBarTitle = issue.auditType == .contrast && navigationBar.contains(element.frame)
             // On 402-point-wide iPhones the audit flags the Sunday tile's "SUN" and "20" even in black:
             // its own screenshot shows "SUN" in #4B5366 on #E9EDF3, a 6.9:1 contrast, above the 4.5:1 minimum.
             let isDayTileContrast = issue.auditType == .contrast && dayTiles.contains { $0.contains(element.frame) }
@@ -348,7 +346,7 @@ final class TVMazeAppUITests: XCTestCase {
             let isSpokenEpisodeCode = issue.auditType == .textClipped && element.label.contains(Constants.spokenSeason)
             // What scrolls under the floating tab bar is blurred on purpose.
             let isUnderTabBar = element.frame.maxY > floatingBarTop
-            return isBarButtonText || isBarTitle || isDayTileContrast || isShadedShowLine || isUpNextCardText || isSpokenEpisodeCode || isUnderTabBar
+            return isBarButtonText || isDayTileContrast || isShadedShowLine || isUpNextCardText || isSpokenEpisodeCode || isUnderTabBar
         }
     }
 

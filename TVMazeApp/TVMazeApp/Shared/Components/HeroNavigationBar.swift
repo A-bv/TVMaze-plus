@@ -10,6 +10,8 @@ import SwiftUI
 struct HeroNavigationBar: ViewModifier {
     private enum Constants {
         static let barHeight: CGFloat = 120
+        static let shadeHeight: CGFloat = 180
+        static let shadeOpacity = 0.6
     }
 
     let title: String
@@ -19,6 +21,9 @@ struct HeroNavigationBar: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            .overlay(alignment: .top) {
+                if !isPastHeader { shade }
+            }
             .onScrollGeometryChange(for: Bool.self) { geometry in
                 geometry.contentOffset.y > HeroImage.height - Constants.barHeight
             } action: { _, isPast in
@@ -30,6 +35,15 @@ struct HeroNavigationBar: ViewModifier {
             .toolbarBackgroundVisibility(isPastHeader ? .visible : .hidden, for: .navigationBar)
             .toolbarColorScheme(isPastHeader ? colorScheme : .dark, for: .navigationBar)
             .scrollEdgeEffectHidden(!isPastHeader, for: .top)
+    }
+
+    /// Keeps the white title readable over a light picture.
+    private var shade: some View {
+        let color = Color.black.opacity(Constants.shadeOpacity)
+        return LinearGradient(colors: [color, color, .clear], startPoint: .top, endPoint: .bottom)
+            .frame(height: Constants.shadeHeight)
+            .ignoresSafeArea(edges: .top)
+            .allowsHitTesting(false)
     }
 }
 

@@ -15,8 +15,6 @@ struct UpNextSection: View {
         static let horizontalBleed: CGFloat = -16
         static let textSpacing: CGFloat = 3
         static let lineLimit = 2
-        static let shadeOpacity = 0.85
-        static let shadeFadeHeight: CGFloat = 48
     }
 
     let upNext: [UpNextItemModel]
@@ -69,21 +67,10 @@ struct UpNextSection: View {
             }
             .foregroundStyle(.white)
             .padding([.horizontal, .bottom])
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background { shade }
+            .cardShade()
         }
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .contentShape(.rect)
-    }
-
-    private var shade: some View {
-        let color = Color.black.opacity(Constants.shadeOpacity)
-        return VStack(spacing: 0) {
-            LinearGradient(colors: [.clear, color], startPoint: .top, endPoint: .bottom)
-                .frame(height: Constants.shadeFadeHeight)
-            color
-        }
-        .padding(.top, -Constants.shadeFadeHeight)
     }
 }

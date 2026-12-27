@@ -13,7 +13,6 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
         static var height: CGFloat { 200 }
         static var horizontalBleed: CGFloat { -16 }
         static var textSpacing: CGFloat { 2 }
-        static var shadeOpacity: Double { 0.8 }
     }
 
     let items: [Item]
@@ -40,13 +39,8 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.leading)
                 .padding()
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
-                .background {
-                    LinearGradient(
-                        colors: [.clear, .black.opacity(Constants.shadeOpacity)],
-                        startPoint: .center,
-                        endPoint: .bottom)
-                }
+                .cardShade()
+                .frame(maxHeight: .infinity, alignment: .bottom)
                 .contentShape(.rect)
                 .spokenTitle(show(item).name) { spokenDetails(item, $0) }
             }
