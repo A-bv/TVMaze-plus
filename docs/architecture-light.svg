@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1268" width="920" height="1268" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1268" width="1000" height="1268" role="img" aria-labelledby="title desc">
   <title id="title">TVMaze-plus architecture</title>
-  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. App starts Screens and the Local store, and sizes the cache the Session uses. Screens use the Design system, the ViewModel and the Local store. The Design system uses the Session. The ViewModel uses the Transformer and the Service. The Service uses the Session. The Session uses the Web API.</desc>
+  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. When the app starts, the App starts the Views, creates the Local store and sets up the Session's cache. Views reuse the Design system, read and save in the Local store, and send actions to their ViewModel. The ViewModel maps data with the Transformer, updates the Local store and asks the Service for data. The Service sends requests through the Session, which reaches the Web API over HTTPS. The Design system loads pictures through the Session.</desc>
   <style>
     .bg { fill: #ffffff; }
     .band { fill: #f3f5f8; }
@@ -29,9 +29,9 @@
     .link.c0 { stroke: #0b7f86; } .h-c0 { fill: #0b7f86; } .t-c0 { fill: #0b7f86; } .link.c1 { stroke: #b3243b; } .h-c1 { fill: #b3243b; } .t-c1 { fill: #b3243b; } .link.c2 { stroke: #6b7a0f; } .h-c2 { fill: #6b7a0f; } .t-c2 { fill: #6b7a0f; } .link.c3 { stroke: #c2359b; } .h-c3 { fill: #c2359b; } .t-c3 { fill: #c2359b; } .link.c5 { stroke: #4a5568; } .h-c5 { fill: #4a5568; } .t-c5 { fill: #4a5568; } .link.c6 { stroke: #5746af; } .h-c6 { fill: #5746af; } .t-c6 { fill: #5746af; }
   </style>
   <defs><marker id="a-c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c5" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c6" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
-  <rect class="bg" x="0" y="0" width="920" height="1268"/>
-  <text class="hl" x="16" y="38">TVMaze-plus · MVVM architecture</text>
-  <text class="story" x="16" y="62">A screen that needs the API sends what the user does to its ViewModel, which asks the Service for data and turns it into domain models.</text>
+  <rect class="bg" x="0" y="0" width="1000" height="1268"/>
+  <text class="hl" x="16" y="38">TVMaze-plus · Native iOS app · MVVM architecture</text>
+  <text class="story" x="16" y="62">The app is split into layers, each with its own job.</text>
   <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the color of A's card</text>
   <path class="link dash c2" d="M318,98 L366,98" marker-end="url(#a-c2)"/><text class="lg" x="376" y="102">A sets up B when the app starts</text>
   <path class="card" d="M618,94 V103 A13,5 0 0 0 644,103 V94"/><ellipse class="store-top" cx="631" cy="94" rx="13" ry="5"/><text class="lg" x="654" y="102">keeps data</text>
@@ -50,100 +50,102 @@
   <rect class="band" x="100" y="668" width="340" height="284" rx="14"/>
   <text class="layer" x="116" y="690">LOGIC</text>
   <text class="sub" x="179.0" y="690">the work behind each screen</text>
-  <rect class="band" x="560" y="184" width="340" height="154" rx="14"/>
-  <text class="layer" x="576" y="206">PERSISTENCE</text>
-  <text class="sub" x="700.2" y="206">saved on the device</text>
-  <rect class="band" x="560" y="668" width="340" height="264" rx="14"/>
-  <text class="layer" x="576" y="690">NETWORKING</text>
-  <text class="sub" x="690.0" y="690">talking to the server</text>
-  <rect class="band" x="560" y="972" width="340" height="120" rx="14"/>
-  <text class="layer" x="576" y="994">SERVER</text>
-  <text class="sub" x="649.2" y="994">outside the app</text>
+  <rect class="band" x="640" y="184" width="340" height="154" rx="14"/>
+  <text class="layer" x="656" y="206">PERSISTENCE</text>
+  <text class="sub" x="780.2" y="206">saved on the device</text>
+  <rect class="band" x="640" y="668" width="340" height="264" rx="14"/>
+  <text class="layer" x="656" y="690">NETWORKING</text>
+  <text class="sub" x="770.0" y="690">talking to the server</text>
+  <rect class="band" x="640" y="972" width="340" height="120" rx="14"/>
+  <text class="layer" x="656" y="994">SERVER</text>
+  <text class="sub" x="729.2" y="994">outside the app</text>
   <rect class="card" x="108" y="218" width="324" height="76" rx="10" filter="url(#sh)"/>
   <rect class="h-c2" x="108" y="221" width="4" height="70" rx="2"/>
   <text class="nm" x="124" y="240">App</text>
   <rect class="go" x="368" y="226" width="54" height="18" rx="9"/><text class="go-t" x="395" y="238.8" text-anchor="middle" textLength="36">START</text>
-  <text class="ds" x="124" y="260">Creates the local store and sizes the cache.</text>
+  <text class="ds" x="124" y="260">Creates the app's shared parts.</text>
   <rect class="pill p-kb" x="124" y="269.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="281" textLength="36.5">FILES</text><text class="tn" x="182.5" y="281">App/NameApp.swift</text>
   <rect class="card" x="108" y="378" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c3" x="108" y="381" width="4" height="90" rx="2"/>
-  <text class="nm" x="124" y="400">Screens</text>
-  <text class="ds" x="124" y="420">Show content and open the next screen.</text>
+  <text class="nm" x="124" y="400">Views</text>
+  <text class="ds" x="124" y="420">Show the data and open the next screen.</text>
   <rect class="pill p-kb" x="124" y="429.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="441" textLength="36.5">FILES</text><text class="tn" x="182.5" y="441">Features/*/NameView.swift</text>
-  <rect class="pill p-kp" x="124" y="449.5" width="78.9" height="16" rx="8"/><text class="k kp" x="131" y="461" textLength="64.9">FRAMEWORK</text><text class="tn" x="210.9" y="461">SwiftUI, NavigationStack</text>
+  <rect class="pill p-kp" x="124" y="449.5" width="78.9" height="16" rx="8"/><text class="k kp" x="131" y="461" textLength="64.9">FRAMEWORK</text><text class="tn" x="210.9" y="461">SwiftUI</text>
   <rect class="card" x="108" y="522" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c1" x="108" y="525" width="4" height="90" rx="2"/>
   <text class="nm" x="124" y="544">Design system</text>
   <text class="ds" x="124" y="564">Provides the styles and pieces that screens reuse.</text>
   <rect class="pill p-kb" x="124" y="573.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="585" textLength="36.5">FILES</text><text class="tn" x="182.5" y="585">Shared/*/Name.swift</text>
-  <rect class="pill p-kp" x="124" y="593.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="605" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="605">design kits</text>
+  <rect class="pill p-kp" x="124" y="593.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="605" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="605">custom packages</text>
   <rect class="card" x="108" y="702" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c6" x="108" y="705" width="4" height="90" rx="2"/>
   <text class="nm" x="124" y="724">ViewModel</text>
-  <text class="ds" x="124" y="744">Holds one screen's logic and state.</text>
+  <text class="ds" x="124" y="744">Handles the logic behind one screen.</text>
   <rect class="pill p-kb" x="124" y="753.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="765" textLength="36.5">FILES</text><text class="tn" x="182.5" y="765">Features/*/NameViewModel.swift</text>
-  <rect class="pill p-kp" x="124" y="773.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="785" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="785">Observation (@Observable)</text>
+  <rect class="pill p-kp" x="124" y="773.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="785" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="785">Observation</text>
   <rect class="card" x="108" y="846" width="324" height="96" rx="10" filter="url(#sh)"/>
   <text class="nm" x="124" y="868">Transformer</text>
-  <text class="ds" x="124" y="888">Turns networking models into domain models.</text>
+  <text class="ds" x="124" y="888">Turns the API's data into the app's own.</text>
   <rect class="pill p-kb" x="124" y="897.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="909" textLength="36.5">FILES</text><text class="tn" x="182.5" y="909">Features/*/NameTransformer.swift</text>
   <rect class="pill p-kb" x="124" y="917.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="929" textLength="36.5">FILES</text><text class="tn" x="182.5" y="929">Shared/NameTransformer.swift</text>
-  <path class="card" d="M568,230 V316 A162.0,12 0 0 0 892,316 V230 Z" filter="url(#sh)"/>
-  <ellipse class="store-top" cx="730.0" cy="230" rx="162.0" ry="12"/>
-  <text class="nm" x="584" y="254">Local store</text>
-  <text class="ds" x="584" y="274">Keeps saved data on the device.</text>
-  <rect class="pill p-kb" x="584" y="283.5" width="50.5" height="16" rx="8"/><text class="k kb" x="591" y="295" textLength="36.5">FILES</text><text class="tn" x="642.5" y="295">Features/*/SavedNameModel.swift</text>
-  <rect class="pill p-kp" x="584" y="303.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="315" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="315">SwiftData (@Model, @Query)</text>
-  <rect class="card" x="568" y="702" width="324" height="76" rx="10" filter="url(#sh)"/>
-  <rect class="h-c0" x="568" y="705" width="4" height="70" rx="2"/>
-  <text class="nm" x="584" y="724">Service</text>
-  <text class="ds" x="584" y="744">Calls the API and decodes its answers.</text>
-  <rect class="pill p-kb" x="584" y="753.5" width="50.5" height="16" rx="8"/><text class="k kb" x="591" y="765" textLength="36.5">FILES</text><text class="tn" x="642.5" y="765">Networking/NameService*.swift</text>
-  <rect class="card" x="568" y="826" width="324" height="96" rx="10" filter="url(#sh)"/>
-  <rect class="h-c5" x="568" y="829" width="4" height="90" rx="2"/>
-  <text class="nm" x="584" y="848">Session</text>
-  <text class="ds" x="584" y="868">Sends requests and caches the answers.</text>
-  <rect class="pill p-kp" x="584" y="877.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="889" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="889">URLSession, URLCache</text>
-  <rect class="pill p-kb" x="584" y="897.5" width="50.5" height="16" rx="8"/><text class="k kb" x="591" y="909" textLength="36.5">FILES</text><text class="tn" x="642.5" y="909">Networking/NameSession.swift</text>
-  <rect class="card" x="568" y="1006" width="324" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="584" y="1028">Web API</text>
-  <text class="ds" x="584" y="1048">Provides the data, as JSON over HTTPS.</text>
-  <rect class="pill p-kn" x="584" y="1057.5" width="71.8" height="16" rx="8"/><text class="k kn" x="591" y="1069" textLength="57.8">EXTERNAL</text><text class="tn" x="663.8" y="1069">remote server</text>
+  <path class="card" d="M648,230 V316 A162.0,12 0 0 0 972,316 V230 Z" filter="url(#sh)"/>
+  <ellipse class="store-top" cx="810.0" cy="230" rx="162.0" ry="12"/>
+  <text class="nm" x="664" y="254">Local store</text>
+  <text class="ds" x="664" y="274">Keeps saved data on the device.</text>
+  <rect class="pill p-kb" x="664" y="283.5" width="50.5" height="16" rx="8"/><text class="k kb" x="671" y="295" textLength="36.5">FILES</text><text class="tn" x="722.5" y="295">Features/*/SavedNameModel.swift</text>
+  <rect class="pill p-kp" x="664" y="303.5" width="64.7" height="16" rx="8"/><text class="k kp" x="671" y="315" textLength="50.7">LIBRARY</text><text class="tn" x="736.7" y="315">SwiftData</text>
+  <rect class="card" x="648" y="702" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <rect class="h-c0" x="648" y="705" width="4" height="70" rx="2"/>
+  <text class="nm" x="664" y="724">Service</text>
+  <text class="ds" x="664" y="744">Calls the API and decodes its answers.</text>
+  <rect class="pill p-kb" x="664" y="753.5" width="50.5" height="16" rx="8"/><text class="k kb" x="671" y="765" textLength="36.5">FILES</text><text class="tn" x="722.5" y="765">Networking/NameService*.swift</text>
+  <rect class="card" x="648" y="826" width="324" height="96" rx="10" filter="url(#sh)"/>
+  <rect class="h-c5" x="648" y="829" width="4" height="90" rx="2"/>
+  <text class="nm" x="664" y="848">Session</text>
+  <text class="ds" x="664" y="868">Sends requests and caches the answers.</text>
+  <rect class="pill p-kp" x="664" y="877.5" width="64.7" height="16" rx="8"/><text class="k kp" x="671" y="889" textLength="50.7">LIBRARY</text><text class="tn" x="736.7" y="889">URLSession</text>
+  <rect class="pill p-kb" x="664" y="897.5" width="50.5" height="16" rx="8"/><text class="k kb" x="671" y="909" textLength="36.5">FILES</text><text class="tn" x="722.5" y="909">Networking/NameSession.swift</text>
+  <rect class="card" x="648" y="1006" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="664" y="1028">Web API</text>
+  <text class="ds" x="664" y="1048">Provides the data, as JSON over HTTPS.</text>
+  <rect class="pill p-kn" x="664" y="1057.5" width="71.8" height="16" rx="8"/><text class="k kn" x="671" y="1069" textLength="57.8">EXTERNAL</text><text class="tn" x="743.8" y="1069">remote server</text>
   <path class="link dash c2" d="M383.4,294.0 L383.4,314.0 M383.4,334.0 L383.4,378.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="383.4" cy="294.0" r="3.2"/>
-  <path class="link dash c2" d="M432.0,256.0 L471.0,256.0 M529.0,256.0 L568.0,256.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="256.0" r="3.2"/>
-  <path class="link dash c2" d="M432.0,275.0 C445.6,275.0 445.6,453.9 445.6,632.8 M445.6,652.8 C445.6,761.0 445.6,869.2 568.0,869.2" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="275.0" r="3.2"/>
+  <path class="link dash c2" d="M432.0,256.0 L511.0,256.0 M569.0,256.0 L648.0,256.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="256.0" r="3.2"/>
+  <path class="link dash c2" d="M432.0,275.0 L450.0,275.0 C460.8,275.0 468.0,286.5 468.0,303.8 L468.0,632.3 M468.0,652.3 L468.0,652.3 C468.0,799.7 532.8,898.0 630.0,898.0 L648.0,898.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="275.0" r="3.2"/>
   <path class="link c3" d="M270.0,474.0 L270.0,488.0 M270.0,508.0 L270.0,522.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="270.0" cy="474.0" r="3.2"/>
-  <path class="link c3" d="M432.0,406.8 C500.0,406.8 500.0,383.9 500.0,360.9 M500.0,340.9 C500.0,317.9 500.0,295.0 568.0,295.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="432.0" cy="406.8" r="3.2"/>
-  <path class="link c3" d="M108.0,426.0 C40.0,426.0 57.0,502.0 57.0,578.0 M57.0,598.0 C57.0,674.0 40.0,750.0 108.0,750.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="108.0" cy="426.0" r="3.2"/>
+  <path class="link c3" d="M432.0,406.8 L450.0,406.8 C497.5,406.8 529.2,386.2 529.2,355.4 L529.2,355.4 M529.2,335.4 L529.2,335.4 C529.2,304.6 569.5,284.0 630.0,284.0 L648.0,284.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="432.0" cy="406.8" r="3.2"/>
+  <path class="link c3" d="M108.0,426.0 L90.0,426.0 C70.2,426.0 57.0,447.1 57.0,478.8 L57.0,578.0 M57.0,598.0 L57.0,697.2 C57.0,728.9 70.2,750.0 90.0,750.0 L108.0,750.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="108.0" cy="426.0" r="3.2"/>
   <path class="link c6" d="M270.0,798.0 L270.0,812.0 M270.0,832.0 L270.0,846.0" marker-end="url(#a-c6)"/><circle class="start h-c6" cx="270.0" cy="798.0" r="3.2"/>
-  <path class="link c6" d="M432.0,750.0 L456.0,750.0 M544.0,750.0 L568.0,750.0" marker-end="url(#a-c6)"/><circle class="start h-c6" cx="432.0" cy="750.0" r="3.2"/>
-  <path class="link c0" d="M730.0,778.0 L730.0,792.0 M730.0,812.0 L730.0,826.0" marker-end="url(#a-c0)"/><circle class="start h-c0" cx="730.0" cy="778.0" r="3.2"/>
-  <path class="link c5" d="M843.4,922.0 L843.4,942.0 M843.4,962.0 L843.4,1006.0" marker-end="url(#a-c5)"/><circle class="start h-c5" cx="843.4" cy="922.0" r="3.2"/>
-  <path class="link c1" d="M432.0,570.0 C554.4,570.0 554.4,596.4 554.4,622.7 M554.4,642.7 C554.4,770.4 554.4,898.0 568.0,898.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="432.0" cy="570.0" r="3.2"/>
+  <path class="link c6" d="M432.0,750.0 L486.2,750.0 M574.2,750.0 L648.0,750.0" marker-end="url(#a-c6)"/><circle class="start h-c6" cx="432.0" cy="750.0" r="3.2"/>
+  <path class="link c0" d="M810.0,778.0 L810.0,792.0 M810.0,812.0 L810.0,826.0" marker-end="url(#a-c0)"/><circle class="start h-c0" cx="810.0" cy="778.0" r="3.2"/>
+  <path class="link c5" d="M923.4,922.0 L923.4,942.0 M923.4,962.0 L923.4,1006.0" marker-end="url(#a-c5)"/><circle class="start h-c5" cx="923.4" cy="922.0" r="3.2"/>
+  <path class="link c1" d="M432.0,570.0 L450.0,570.0 C532.5,570.0 587.5,656.8 587.5,786.9 L587.5,786.9 M587.5,806.9 L587.5,806.9 C587.5,844.3 604.5,869.2 630.0,869.2 L648.0,869.2" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="432.0" cy="570.0" r="3.2"/>
+  <path class="link c6" d="M432.0,721.2 L450.0,721.2 C547.2,721.2 612.0,617.5 612.0,462.0 L612.0,431.4 M612.0,411.4 L612.0,340.3 C612.0,323.0 619.2,311.5 630.0,311.5 L648.0,311.5" marker-end="url(#a-c6)"/><circle class="start h-c6" cx="432.0" cy="721.2" r="3.2"/>
   <text class="lbl t-c2" x="383.4" y="327.6" text-anchor="middle">starts</text>
-  <rect class="lbl-bg" x="471.0" y="247.0" width="58.0" height="18"/><text class="lbl t-c2" x="500.0" y="259.6" text-anchor="middle">creates</text>
-  <rect class="lbl-bg" x="398.6" y="632.8" width="94.0" height="20.0"/><text class="lbl t-c2" x="445.6" y="646.4" text-anchor="middle">sizes the cache</text>
+  <rect class="lbl-bg" x="511.0" y="247.0" width="58.0" height="18"/><text class="lbl t-c2" x="540.0" y="259.6" text-anchor="middle">creates</text>
+  <rect class="lbl-bg" x="427.0" y="632.3" width="82.0" height="20.0"/><text class="lbl t-c2" x="468.0" y="645.9" text-anchor="middle">sets up cache</text>
   <text class="lbl t-c3" x="270.0" y="501.6" text-anchor="middle">reuse</text>
-  <rect class="lbl-bg" x="459.0" y="340.9" width="82.0" height="20.0"/><text class="lbl t-c3" x="500.0" y="354.5" text-anchor="middle">read and save</text>
+  <rect class="lbl-bg" x="488.2" y="335.4" width="82.0" height="20.0"/><text class="lbl t-c3" x="529.2" y="349.0" text-anchor="middle">read and save</text>
   <rect class="lbl-bg" x="17.5" y="578.0" width="79.0" height="20.0"/><text class="lbl t-c3" x="57.0" y="591.6" text-anchor="middle">send actions</text>
   <text class="lbl t-c6" x="270.0" y="825.6" text-anchor="middle">maps data</text>
-  <rect class="lbl-bg" x="456.0" y="741.0" width="88.0" height="18"/><text class="lbl t-c6" x="500.0" y="753.6" text-anchor="middle">asks for data</text>
-  <text class="lbl t-c0" x="730.0" y="805.6" text-anchor="middle">sends requests</text>
-  <text class="lbl t-c5" x="843.4" y="955.6" text-anchor="middle">HTTPS</text>
-  <rect class="lbl-bg" x="508.9" y="622.7" width="91.0" height="20.0"/><text class="lbl t-c1" x="554.4" y="636.3" text-anchor="middle">loads pictures</text>
-  <rect class="band" x="16" y="1132" width="888" height="120" rx="14"/>
+  <rect class="lbl-bg" x="486.2" y="741.0" width="88.0" height="18"/><text class="lbl t-c6" x="530.2" y="753.6" text-anchor="middle">asks for data</text>
+  <text class="lbl t-c0" x="810.0" y="805.6" text-anchor="middle">sends requests</text>
+  <text class="lbl t-c5" x="923.4" y="955.6" text-anchor="middle">HTTPS</text>
+  <rect class="lbl-bg" x="542.0" y="786.9" width="91.0" height="20.0"/><text class="lbl t-c1" x="587.5" y="800.5" text-anchor="middle">loads pictures</text>
+  <rect class="lbl-bg" x="586.0" y="411.4" width="52.0" height="20.0"/><text class="lbl t-c6" x="612.0" y="425.0" text-anchor="middle">updates</text>
+  <rect class="band" x="16" y="1132" width="968" height="120" rx="14"/>
   <text class="layer" x="32" y="1154">PLATFORM</text>
   <text class="sub" x="125.6" y="1154">what everything above is written in and runs on</text>
-  <rect class="card" x="24.0" y="1166" width="282.7" height="76" rx="10" filter="url(#sh)"/>
+  <rect class="card" x="24.0" y="1166" width="309.3" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="40.0" y="1188">Language</text>
   <text class="ds" x="40.0" y="1208">All the code is Swift 6.</text>
   <rect class="pill p-ko" x="40.0" y="1217.5" width="71.8" height="16" rx="8"/><text class="k ko" x="47.0" y="1229" textLength="57.8">LANGUAGE</text><text class="tn" x="119.8" y="1229">Swift</text>
-  <rect class="card" x="318.7" y="1166" width="282.7" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="334.7" y="1188">SwiftUI</text>
-  <text class="ds" x="334.7" y="1208">Builds the iPhone screens.</text>
-  <rect class="pill p-kp" x="334.7" y="1217.5" width="78.9" height="16" rx="8"/><text class="k kp" x="341.7" y="1229" textLength="64.9">FRAMEWORK</text><text class="tn" x="421.6" y="1229">SwiftUI</text>
-  <rect class="card" x="613.3" y="1166" width="282.7" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="629.3" y="1188">Xcode</text>
-  <text class="ds" x="629.3" y="1208">Builds, runs and tests the app.</text>
-  <rect class="pill p-kg" x="629.3" y="1217.5" width="43.4" height="16" rx="8"/><text class="k kg" x="636.3" y="1229" textLength="29.4">TOOL</text><text class="tn" x="680.7" y="1229">Xcode</text>
+  <rect class="card" x="345.3" y="1166" width="309.3" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="361.3" y="1188">SwiftUI</text>
+  <text class="ds" x="361.3" y="1208">Builds the iPhone screens.</text>
+  <rect class="pill p-kp" x="361.3" y="1217.5" width="78.9" height="16" rx="8"/><text class="k kp" x="368.3" y="1229" textLength="64.9">FRAMEWORK</text><text class="tn" x="448.2" y="1229">SwiftUI</text>
+  <rect class="card" x="666.7" y="1166" width="309.3" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="682.7" y="1188">Xcode</text>
+  <text class="ds" x="682.7" y="1208">Builds, runs and tests the app.</text>
+  <rect class="pill p-kg" x="682.7" y="1217.5" width="43.4" height="16" rx="8"/><text class="k kg" x="689.7" y="1229" textLength="29.4">TOOL</text><text class="tn" x="734.1" y="1229">Xcode</text>
 </svg>
