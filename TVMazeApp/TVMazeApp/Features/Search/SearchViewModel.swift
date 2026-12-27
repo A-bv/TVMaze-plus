@@ -36,7 +36,8 @@ final class SearchViewModel {
 
     var announcement: String? {
         switch state {
-        case .idle, .loading, .failed: nil
+        case .idle, .failed: nil
+        case .loading: String(localized: "Loading")
         case .loaded(let shows, _): String(localized: "\(shows.count) results")
         case .loadedPeople(let people, _): String(localized: "\(people.count) results")
         }
