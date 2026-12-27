@@ -122,6 +122,22 @@ struct TonightViewModelTests {
         #expect(service.requestedCountryCodes == ["US", "US"])
     }
 
+    @Test func viewModel_whenTheFirstDayAnswersLast_keepsTheSelectedDay() async throws {
+        let service = try makeService(scheduleCountryCode: "US")
+        let sut = makeSut(service: service)
+        service.pausedDay = sut.selectedDay
+        let firstDay = Task { await sut.loadSchedule() }
+        while service.requestedCountryCodes.isEmpty { await Task.yield() }
+
+        sut.selectedDay = sut.days[1]
+        await sut.loadSchedule()
+        service.schedules = [:]
+        service.pausedDay = nil
+        await firstDay.value
+
+        #expect(sut.state == .loaded(try makeTonight()))
+    }
+
     @Test func viewModel_whenAnotherDayIsSelected_isNotTonight() {
         let sut = makeSut()
 

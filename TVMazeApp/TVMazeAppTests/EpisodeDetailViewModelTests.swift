@@ -60,6 +60,25 @@ struct EpisodeDetailViewModelTests {
         #expect(sut.previousEpisode == episodes[1])
         #expect(sut.nextEpisode == nil)
     }
+
+    @Test(arguments: [true, false])
+    func viewModel_whenTheFirstEpisodeAnswersLast_keepsTheSelectedEpisodesGuests(firstFails: Bool) async throws {
+        let service = MockTVMazeAPIService()
+        let episodes = makeEpisodes()
+        let sut = makeSut(episode: episodes[0], episodes: episodes, service: service)
+        service.pausedEpisodeID = episodes[0].id
+        let firstEpisode = Task { await sut.loadGuests() }
+        while service.requestedEpisodeIDs.isEmpty { await Task.yield() }
+
+        sut.select(episodes[1])
+        if !firstFails {
+            service.episodeDetail = try Fixtures.decode(EpisodeDetailModel.self, named: "episode_detail_response")
+        }
+        service.pausedEpisodeID = nil
+        await firstEpisode.value
+
+        #expect(sut.state == .loading)
+    }
 }
 
 extension EpisodeDetailViewModelTests {

@@ -48,12 +48,13 @@ final class EpisodeDetailViewModel {
     }
 
     func loadGuests() async {
+        let episodeID = episode.id
         do {
-            let model = try await service.fetchEpisode(id: episode.id)
-            if Task.isCancelled { return }
+            let model = try await service.fetchEpisode(id: episodeID)
+            if Task.isCancelled || episodeID != episode.id { return }
             state = .loaded(transformer.transform(model))
         } catch {
-            if Task.isCancelled { return }
+            if Task.isCancelled || episodeID != episode.id { return }
             state = .failed(LoadingFailure(error))
         }
     }

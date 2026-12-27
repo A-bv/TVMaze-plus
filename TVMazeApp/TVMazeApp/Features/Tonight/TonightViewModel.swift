@@ -138,7 +138,7 @@ final class TonightViewModel {
         async let tvResult = result(of: { try await service.fetchSchedule(date: request.day, countryCode: request.countryCode) })
         async let streamingResult = result(of: { try await service.fetchWebSchedule(date: request.day) })
         let (schedule, webSchedule) = await (tvResult, streamingResult)
-        if Task.isCancelled { return }
+        if Task.isCancelled || request != self.request { return }
         var failures: [Source: LoadingFailure] = [:]
         if case .failure(let error) = schedule {
             failures[.tv] = LoadingFailure(error)

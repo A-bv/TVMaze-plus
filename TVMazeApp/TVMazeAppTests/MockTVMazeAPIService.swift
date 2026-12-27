@@ -24,10 +24,13 @@ final class MockTVMazeAPIService: TVMazeAPIService {
     var webSchedule: [ScheduleEpisodeModel] = []
     var upNext: [Int: ShowUpNextModel] = [:]
     var pausedShowID: Int?
+    var pausedEpisodeID: Int?
+    var pausedDay: Date?
     private(set) var fetchCallCount = 0
     private(set) var maxSimultaneousUpNextCount = 0
     private var simultaneousUpNextCount = 0
     private(set) var requestedCountryCodes: [String] = []
+    private(set) var requestedEpisodeIDs: [Int] = []
 
     init(
         mockedShows: [ShowSearchModel] = [],
@@ -46,7 +49,11 @@ final class MockTVMazeAPIService: TVMazeAPIService {
     }
 
     func fetchEpisode(id: Int) async throws -> EpisodeDetailModel {
-        try respond(with: episodeDetail)
+        requestedEpisodeIDs.append(id)
+        while id == pausedEpisodeID {
+            await Task.yield()
+        }
+        return try respond(with: episodeDetail)
     }
 
     func fetchPeople(name: String) async throws -> [PersonSearchModel] {
@@ -67,6 +74,9 @@ final class MockTVMazeAPIService: TVMazeAPIService {
 
     func fetchSchedule(date: Date, countryCode: String) async throws -> [ScheduleEpisodeModel] {
         requestedCountryCodes.append(countryCode)
+        while date == pausedDay {
+            await Task.yield()
+        }
         if let scheduleError { throw scheduleError }
         return try respond(with: schedules[countryCode, default: []])
     }
