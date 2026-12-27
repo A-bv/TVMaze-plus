@@ -76,6 +76,7 @@ struct DayStrip: View {
         }
         .toggleStyle(NeumorphicToggleStyle())
         .accessibilityLabel(spokenName(of: day))
+        .accessibilityInputLabels([spokenName(of: day), "\(weekdayName(of: day)) \(day.formatted(.dateTime.day()))"])
         .spokenAsChoice(isSelected: selectedDay == day)
     }
 

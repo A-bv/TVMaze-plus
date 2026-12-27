@@ -64,5 +64,6 @@ struct AroundEpisodeSection: View {
             }
         }
         .buttonStyle(NeumorphicButtonStyle())
+        .accessibilityInputLabels([episode.name])
     }
 }

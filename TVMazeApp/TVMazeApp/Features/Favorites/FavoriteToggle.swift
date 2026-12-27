@@ -45,6 +45,7 @@ struct FavoriteToggle: View {
         }
         .toggleStyle(NeumorphicToggleStyle())
         .accessibilityLabel(saved == nil ? Constants.addTitle : Constants.removeTitle)
+        .accessibilityInputLabels(saved == nil ? [Constants.addTitle] : [Constants.savedTitle, Constants.removeTitle])
         .spokenAsButton()
     }
 }
