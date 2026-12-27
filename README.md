@@ -151,9 +151,7 @@ Replace `iPhone 17 Pro` with any iPhone simulator on iOS 26.5 or later listed by
 
 **Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, four still open.
 
-- **Works:** VoiceOver in the Guide and in Search, larger text, and a keyboard on the main paths.
-- **Limits:** the app stays in portrait, and a keyboard may skip a show's episodes. iOS draws two things too pale: the search field's hint in light mode, and the back arrow over a white picture.
-- **Not checked:** Voice Control and Switch Control.
+**To reach 3/3:** let the app rotate, let a keyboard reach every episode, and make the search field's hint and the back arrow easier to see.
 
 ## Privacy
 
