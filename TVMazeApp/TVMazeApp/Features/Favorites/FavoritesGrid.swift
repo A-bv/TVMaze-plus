@@ -46,7 +46,7 @@ struct FavoritesGrid: View {
                     if isEditing {
                         RemoveFavoriteButton(favorite: favorite, style: .badge)
                             .offset(x: Constants.badgeOffset, y: Constants.badgeOffset)
-                            .transition(.scale.combined(with: .opacity))
+                            .transition(.opacity)
                     }
                 }
                 .contextMenu {

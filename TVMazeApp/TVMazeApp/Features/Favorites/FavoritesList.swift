@@ -35,7 +35,7 @@ struct FavoritesList: View {
                     if isEditing {
                         RemoveFavoriteButton(favorite: favorite, style: .badge)
                             .padding(.trailing, Constants.badgePadding)
-                            .transition(.scale.combined(with: .opacity))
+                            .transition(.opacity)
                     }
                 }
                 .contextMenu {
