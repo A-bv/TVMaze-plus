@@ -96,7 +96,7 @@ struct FavoritesView: View {
             ContentUnavailableView(
                 Constants.emptyTitle,
                 systemImage: Constants.emptyIcon,
-                description: Text(Constants.emptyMessage))
+                description: Text(Constants.emptyMessage).foregroundStyle(.secondaryText))
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: Constants.sectionSpacing) {

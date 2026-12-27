@@ -65,6 +65,7 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Color.surfaceGradientStart)
             }
+            .foregroundStyle(.primary, .secondaryText)
             .scrollContentBackground(.hidden)
             .background(.surface)
             .navigationTitle(Constants.title)

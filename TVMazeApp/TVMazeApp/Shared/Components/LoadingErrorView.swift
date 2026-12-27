@@ -23,6 +23,7 @@ struct LoadingErrorView: View {
             Label(Constants.title, systemImage: Constants.icon)
         } description: {
             Text(failure.message)
+                .foregroundStyle(.secondaryText)
         } actions: {
             Button(Constants.retryTitle) {
                 Task { await retry() }
