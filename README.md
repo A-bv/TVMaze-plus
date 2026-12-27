@@ -149,11 +149,11 @@ Replace `iPhone 17 Pro` with any iPhone simulator on iOS 26.5 or later listed by
 
 ## Accessibility
 
-**Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, four still open.
 
-- **Works:** VoiceOver reads each cell in one swipe, in English when its title is English. Text follows the user's chosen size.
-- **To fix:** the app stays in portrait, and the white title at the top can be hard to read over a light picture.
-- **Not checked:** keyboard, Switch Control and Voice Control.
+- **Works:** VoiceOver in the Guide and in Search, larger text, and a keyboard on the main paths.
+- **Limits:** the app stays in portrait, and a keyboard may skip a show's episodes. iOS draws two things too pale: the search field's hint in light mode, and the back arrow over a white picture.
+- **Not checked:** Voice Control and Switch Control.
 
 ## Privacy
 
