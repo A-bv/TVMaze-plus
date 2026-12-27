@@ -5,7 +5,7 @@
 //  Created by Alexandre Bevilacqua on 10.11.2026.
 //
 
-struct Show: Decodable, Equatable {
+nonisolated struct Show: Decodable, Equatable {
     let id: Int
     let url: String
     let name: String
@@ -26,22 +26,22 @@ struct Show: Decodable, Equatable {
     let updated: Int
 }
 
-struct Channel: Decodable, Equatable {
+nonisolated struct Channel: Decodable, Equatable {
     let name: String
     let country: Country?
 }
 
-struct Country: Decodable, Equatable {
+nonisolated struct Country: Decodable, Equatable {
     let name: String
     let code: String
     let timezone: String
 }
 
-struct ImageLinks: Decodable, Equatable {
+nonisolated struct ImageLinks: Decodable, Equatable {
     let medium: String
     let original: String
 }
 
-struct Rating: Decodable, Equatable {
+nonisolated struct Rating: Decodable, Equatable {
     let average: Double?
 }

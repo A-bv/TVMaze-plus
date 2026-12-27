@@ -99,7 +99,7 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
         date.formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
     }
 
-    private func fetchPersonCredits<Model: Decodable>(personID: Int, path: String, embed: String) async throws -> Model {
+    private func fetchPersonCredits<Model: Decodable & Sendable>(personID: Int, path: String, embed: String) async throws -> Model {
         try await fetch(
             path: Constants.personPath + String(personID) + path,
             queryItems: [URLQueryItem(name: Constants.singleEmbedQueryName, value: embed)])
@@ -109,14 +109,18 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
         embeds.map { URLQueryItem(name: Constants.embedQueryName, value: $0) }
     }
 
-    private func fetch<Model: Decodable>(path: String, queryItems: [URLQueryItem]) async throws -> Model {
+    private func fetch<Model: Decodable & Sendable>(path: String, queryItems: [URLQueryItem]) async throws -> Model {
         guard let endpoint = URL(string: Constants.baseURL + path) else {
             throw TVMazeAPIServiceError.invalidURL
         }
 
         let url = endpoint.appending(queryItems: queryItems)
         let data = try await data(from: url)
+        return try await decode(data)
+    }
 
+    @concurrent
+    private nonisolated func decode<Model: Decodable & Sendable>(_ data: Data) async throws -> Model {
         do {
             return try JSONDecoder().decode(Model.self, from: data)
         } catch {

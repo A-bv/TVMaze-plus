@@ -5,7 +5,7 @@
 //  Created by Alexandre Bevilacqua on 10.11.2026.
 //
 
-struct Episode: Decodable, Equatable {
+nonisolated struct Episode: Decodable, Equatable {
     let id: Int
     let name: String
     let season: Int
@@ -17,7 +17,7 @@ struct Episode: Decodable, Equatable {
     let summary: String?
 }
 
-struct EpisodeDetailModel: Decodable, Equatable {
+nonisolated struct EpisodeDetailModel: Decodable, Equatable {
     let episode: Episode
     let embedded: EpisodeEmbedded
 
@@ -32,12 +32,12 @@ struct EpisodeDetailModel: Decodable, Equatable {
     }
 }
 
-struct EpisodeEmbedded: Decodable, Equatable {
+nonisolated struct EpisodeEmbedded: Decodable, Equatable {
     let guestcast: [CastCredit]
     let guestcrew: [GuestCrewCredit]
 }
 
-struct GuestCrewCredit: Decodable, Equatable {
+nonisolated struct GuestCrewCredit: Decodable, Equatable {
     let guestCrewType: String
     let person: Person
 }

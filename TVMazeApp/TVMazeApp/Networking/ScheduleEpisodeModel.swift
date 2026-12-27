@@ -5,7 +5,7 @@
 //  Created by Alexandre Bevilacqua on 10.11.2026.
 //
 
-struct ScheduleEpisodeModel: Decodable, Equatable {
+nonisolated struct ScheduleEpisodeModel: Decodable, Equatable {
     let episode: Episode
     let airtime: String
     let show: Show

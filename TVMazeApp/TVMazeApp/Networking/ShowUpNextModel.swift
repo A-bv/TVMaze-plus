@@ -5,7 +5,7 @@
 //  Created by Alexandre Bevilacqua on 10.11.2026.
 //
 
-struct ShowUpNextModel: Decodable, Equatable {
+nonisolated struct ShowUpNextModel: Decodable, Equatable {
     let show: Show
     let embedded: UpNextEmbedded
 
@@ -20,7 +20,7 @@ struct ShowUpNextModel: Decodable, Equatable {
     }
 }
 
-struct UpNextEmbedded: Decodable, Equatable {
+nonisolated struct UpNextEmbedded: Decodable, Equatable {
     let nextepisode: Episode?
     let images: [GalleryImage]
 }

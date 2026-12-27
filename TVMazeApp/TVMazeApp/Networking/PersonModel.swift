@@ -5,7 +5,7 @@
 //  Created by Alexandre Bevilacqua on 10.11.2026.
 //
 
-struct Person: Decodable, Equatable {
+nonisolated struct Person: Decodable, Equatable {
     let id: Int
     let name: String
     let country: Country?
