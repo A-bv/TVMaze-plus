@@ -10,7 +10,8 @@ import Foundation
 struct ShowTransformer {
     private enum Constants {
         static let noSummaryMessage = String(localized: "No summary available.")
-        static let unknownYear = String(localized: "Upcoming")
+        static let upcoming = String(localized: "Upcoming")
+        static let upcomingStatus = "In Development"
         static let statuses = [
             "Running": String(localized: "Running"),
             "Ended": String(localized: "Ended"),
@@ -54,7 +55,7 @@ struct ShowTransformer {
             id: show.id,
             name: show.name,
             posterURL: makeURL(string: show.image?.medium),
-            years: buildTimeRange(start: show.premiered, end: show.ended),
+            years: buildTimeRange(of: show),
             status: Constants.statuses[show.status] ?? show.status,
             channel: show.network?.name ?? show.webChannel?.name,
             isStreaming: show.network == nil,
@@ -68,11 +69,12 @@ struct ShowTransformer {
             lastUpdated: Date(timeIntervalSince1970: TimeInterval(show.updated)))
     }
 
-    private func buildTimeRange(start: String?, end: String?) -> String {
-        guard let startYear = start?.split(separator: "-").first else {
-            return Constants.unknownYear
+    /// Empty when TVmaze doesn't know when a show already on air started.
+    private func buildTimeRange(of show: Show) -> String {
+        guard let startYear = show.premiered?.split(separator: "-").first else {
+            return show.status == Constants.upcomingStatus ? Constants.upcoming : ""
         }
-        guard let endYear = end?.split(separator: "-").first, endYear != startYear else {
+        guard let endYear = show.ended?.split(separator: "-").first, endYear != startYear else {
             return String(startYear)
         }
         return "\(startYear) – \(endYear)"

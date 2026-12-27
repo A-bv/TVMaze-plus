@@ -46,6 +46,7 @@ final class ShowDetailViewModel {
     func subtitle(of show: ShowItemModel) -> String {
         [show.years, show.status, show.channelLabel()]
             .compactMap { $0 }
+            .filter { !$0.isEmpty }
             .joined(separator: Constants.separator)
     }
 

@@ -58,6 +58,7 @@ struct ShowDetailViewModelTests {
         #expect(sut.subtitle(of: makeShow(channel: "AMC", isStreaming: false)) == "2022 – 2025 · Ended · " + String(localized: "On TV: \("AMC")"))
         #expect(sut.subtitle(of: makeShow(channel: "AMC")) == "2022 – 2025 · Ended · AMC")
         #expect(sut.subtitle(of: makeShow(channel: nil)) == "2022 – 2025 · Ended")
+        #expect(sut.subtitle(of: makeShow(years: "", channel: nil)) == "Ended")
     }
 
     @Test func viewModel_whenDetailFails_isFailed() async {
@@ -89,12 +90,12 @@ extension ShowDetailViewModelTests {
         try Fixtures.decode(ShowDetailModel.self, named: "show_detail_response")
     }
 
-    private func makeShow(channel: String?, isStreaming: Bool? = nil) -> ShowItemModel {
+    private func makeShow(years: String = "2022 – 2025", channel: String?, isStreaming: Bool? = nil) -> ShowItemModel {
         ShowItemModel(
             id: 44933,
             name: "Severance",
             posterURL: nil,
-            years: "2022 – 2025",
+            years: years,
             status: "Ended",
             channel: channel,
             isStreaming: isStreaming,

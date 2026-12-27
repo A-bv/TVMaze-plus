@@ -53,6 +53,14 @@ struct ShowTransformerTests {
         #expect(transformedShow.language == "")
     }
 
+    @Test func transformer_withRunningShowWithoutPremiere_leavesTheYearsOut() throws {
+        let shows = try Fixtures.decode([ShowSearchModel].self, named: "girls_search_response")
+        let show = try #require(shows.last).show
+
+        #expect(show.premiered == nil)
+        #expect(makeSut().transform(show).years.isEmpty)
+    }
+
     @Test func transformer_withShowEndingTheYearItStarted_showsOneYear() {
         let sut = makeSut()
         let show = makeShow(status: "Ended", premiered: "2025-01-10", ended: "2025-03-28")

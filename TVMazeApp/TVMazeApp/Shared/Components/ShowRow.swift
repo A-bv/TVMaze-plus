@@ -33,7 +33,9 @@ struct ShowRow: View {
                 Text(show.name)
                     .font(.headline)
                     .foregroundStyle(Color.primary)
-                Text(show.years)
+                if !show.years.isEmpty {
+                    Text(show.years)
+                }
                 if let channel = show.channel {
                     Text(channel)
                 }
