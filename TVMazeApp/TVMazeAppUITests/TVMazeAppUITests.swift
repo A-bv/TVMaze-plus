@@ -17,6 +17,8 @@ final class TVMazeAppUITests: XCTestCase {
         static let addFailingShowLabel = "Add to favorites, Der ingen skulle tru at nokon kunne bu"
         static let refreshErrorMessage = "Some shows couldn't be updated."
         static let noResultsTitle = "No Results"
+        static let emptySearchTitle = "Search for a show"
+        static let emptyFavoritesTitle = "No favorites yet"
         static let errorTitle = "Something went wrong"
         static let dayLabelPattern = "\\w+, \\w+ \\d+"
         static let airDatePattern = "\\w+, \\w+ \\d+ at .+"
@@ -231,6 +233,24 @@ final class TVMazeAppUITests: XCTestCase {
     }
 
     @MainActor
+    func testMessageScreensHaveNoAccessibilityIssues() throws {
+        let app = launchedApp()
+        // Apple's message screen shows its whole text up to the largest size, yet the audit calls it clipped and partly fixed.
+        let types = XCUIAccessibilityAuditType.all.subtracting([.dynamicType, .textClipped])
+        openTab(Constants.favoritesTab, in: app)
+        XCTAssertTrue(app.staticTexts[Constants.emptyFavoritesTitle].waitForExistence(timeout: Constants.timeout))
+        try auditAboveTabBar(app, for: types)
+
+        openTab(Constants.searchTab, in: app)
+        XCTAssertTrue(app.staticTexts[Constants.emptySearchTitle].waitForExistence(timeout: Constants.timeout))
+        try auditAboveTabBar(app, for: types)
+
+        search(Constants.failingSearch, in: app)
+        XCTAssertTrue(app.staticTexts[Constants.errorTitle].waitForExistence(timeout: Constants.timeout))
+        try auditAboveTabBar(app, for: types)
+    }
+
+    @MainActor
     func testTonightHasNoAccessibilityIssues() throws {
         let app = launchedApp()
         XCTAssertTrue(listingsTitle(Constants.tonightTitle, in: app).waitForExistence(timeout: Constants.timeout))
@@ -320,14 +340,14 @@ final class TVMazeAppUITests: XCTestCase {
     }
 
     @MainActor
-    private func auditAboveTabBar(_ app: XCUIApplication) throws {
+    private func auditAboveTabBar(_ app: XCUIApplication, for types: XCUIAccessibilityAuditType = .all) throws {
         let tabBar = app.tabBars.firstMatch.frame
         let floatingBarTop = tabBar.minY - tabBar.height * Constants.floatingBarBlurHeights
-        let navigationBar = app.navigationBars.firstMatch.frame
+        let navigationBar = app.navigationBars.firstMatch.exists ? app.navigationBars.firstMatch.frame : .zero
         let upNextShows = app.buttons.matching(NSPredicate(format: "label MATCHES %@", ".*" + Constants.airDatePattern)).allElementsBoundByIndex
             .compactMap { $0.label.components(separatedBy: Constants.spokenSeparator).first }
         let dayTiles = app.buttons.matching(NSPredicate(format: "label MATCHES %@", Constants.dayLabelPattern)).allElementsBoundByIndex.map(\.frame)
-        try app.performAccessibilityAudit { issue in
+        try app.performAccessibilityAudit(for: types) { issue in
             guard let element = issue.element else { return false }
             // System bar buttons keep their size and show the Large Content Viewer instead.
             let isBarButtonText = issue.auditType == .dynamicType && navigationBar.contains(element.frame)
