@@ -1,6 +1,6 @@
 # TVMaze-plus
 
-**See what's on TV tonight, search shows and people, and keep favorites on device.**
+**An iOS app that helps you find what's on TV tonight and keep up with your favorite shows.**
 
 [![CI](https://github.com/A-bv/TVMaze-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/A-bv/TVMaze-plus/actions/workflows/ci.yml)
 [![UI tests](https://github.com/A-bv/TVMaze-plus/actions/workflows/ui-tests.yml/badge.svg)](https://github.com/A-bv/TVMaze-plus/actions/workflows/ui-tests.yml)
@@ -9,7 +9,7 @@
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-8E44AD)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its only dependencies are two design kits of my own, [NeumorphicSwiftUI](https://github.com/A-bv/NeumorphicSwiftUI) and [ParallaxKit](https://github.com/A-bv/ParallaxKit), added as Swift packages. It builds on [TVMazeApp](https://github.com/A-bv/TVMazeApp), a minimal version that searches shows and keeps favorites.
+The full version of [TVMazeApp](https://github.com/A-bv/TVMazeApp), a minimal app that searches shows and keeps favorites. The data comes from the [TVmaze API](https://www.tvmaze.com/api).
 
 <p align="center">
   <a href="docs/screenshots/tonight.png"><img src="docs/screenshots/tonight.png" width="160" alt="Guide tab with Scrubs as tonight's pick behind a large hero picture with rating, channel and time chips, a strip of seven days and new streaming shows"></a>
@@ -19,24 +19,16 @@ A native SwiftUI app built on the [TVmaze API](https://www.tvmaze.com/api). Its 
   <a href="docs/screenshots/show-dark.png"><img src="docs/screenshots/show-dark.png" width="160" alt="The Severance show screen in dark mode, saved in favorites"></a>
 </p>
 
+See also the [design prototype](docs/design-prototype.pdf).
+
 ## Features
 
-- See what's on TV tonight, with a pick of the night and new episodes on streaming.
-- Check the listings for the next six days, in 16 regions you choose from in Settings.
-- Search for shows and people.
-- Open a show to see its episodes, cast, crew and pictures.
-- Open an episode to see its guests and crew.
-- Open a person to see the shows they're known for.
-- Save shows to your favorites, shown as a grid or a list and sorted by date added, next episode, name or rating.
-- See when the next episode of each favorite airs.
-- Open screens you've already seen, even offline.
-- Translate a summary written in another language, on the iPhone.
-- Use the app in English or French, in light or dark mode.
+- **Guide:** see what's on tonight and in the next six days, in the region you choose.
+- **Search:** find a show or a person, then explore episodes, cast and pictures.
+- **Favorites:** save the shows you like and see when the next episode airs.
+- **Translation:** read a summary in English or French, translated on the iPhone.
 
-## Design
-
-- **Soft Cinema:** controls look raised or pressed, the picture at the top of a page stretches when you pull it down, and the font is SF Pro Rounded, as in the [design prototype](docs/design-prototype.pdf).
-- **Liquid Glass (iOS 26):** Apple's see-through material, used only on what floats over the content: the back button, the Settings button, the tab bar, labels over pictures and the season buttons.
+The screens you have already opened still work offline.
 
 ## Architecture
 
@@ -120,6 +112,25 @@ On the diagram, the Screens are the Views. The Models are the data the parts pas
 
 - **SwiftData (iOS 17):** `@Model` defines a saved favorite, `@Query` reads the favorites and refreshes the views, and the model context adds and removes them, so saving a favorite needs no ViewModel.
 
+## Tests
+
+- **Unit tests (Swift Testing):** the logic of the screens, the calls to the API and the saved favorites.
+- **UI tests (XCTest):** the main actions, empty results and errors.
+- **Accessibility tests (XCTest):** Apple's audit on every main screen, and on two of them at the largest text size.
+- **CI:** GitHub Actions runs them all when the code changes.
+
+The tests use answers recorded from the real API, so they never need the internet.
+
+## Accessibility
+
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, four still open.
+
+**To reach 3/3:** let the app rotate, let a keyboard reach every episode, and make the search field's hint and the back arrow easier to see.
+
+## Privacy
+
+The app collects no data and doesn't track.
+
 ## Build & run
 
 Requires Xcode 26.5 or later.
@@ -138,24 +149,6 @@ xcodebuild test -project TVMazeApp/TVMazeApp.xcodeproj -scheme TVMazeApp \
 ```
 
 Replace `iPhone 17 Pro` with any iPhone simulator on iOS 26.5 or later listed by `xcrun simctl list devices available`.
-
-## Tests
-
-- **Unit tests:** Swift Testing checks the API calls, the logic of the screens, the data models and the saved favorites, without internet.
-- **Real API data:** the tests read answers recorded from the real API, including a show with its optional fields empty or missing.
-- **UI tests:** a separate test version of the app runs on the same kind of recorded answers, through the Guide, search, favorites, empty results and errors.
-- **Accessibility tests:** Apple's audit checks every main screen, then the Guide and favorites again at the largest text size. What it leaves out is explained in [the tests](TVMazeApp/TVMazeAppUITests/TVMazeAppUITests.swift).
-- **CI:** GitHub Actions runs all the tests on every push to `main` and pull request that changes more than the docs.
-
-## Accessibility
-
-**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, four still open.
-
-**To reach 3/3:** let the app rotate, let a keyboard reach every episode, and make the search field's hint and the back arrow easier to see.
-
-## Privacy
-
-- **Privacy manifest:** it declares that the app collects no data and doesn't track.
 
 ## Author
 
