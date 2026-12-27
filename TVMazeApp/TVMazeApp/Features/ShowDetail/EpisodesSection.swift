@@ -17,6 +17,7 @@ struct EpisodesSection: View {
         static let seasonSpacing: CGFloat = 8
         static let seasonHorizontalPadding: CGFloat = 16
         static let seasonVerticalPadding: CGFloat = 9
+        static let selectionWidth: CGFloat = 2
         static let episodeSpacing: CGFloat = 16
     }
 
@@ -114,6 +115,11 @@ struct EpisodesSection: View {
                 .padding(.horizontal, Constants.seasonHorizontalPadding)
                 .padding(.vertical, Constants.seasonVerticalPadding)
                 .glassEffect(.regular.interactive(), in: .capsule)
+                .overlay {
+                    if isSelected {
+                        Capsule().strokeBorder(Color.accentColor, lineWidth: Constants.selectionWidth)
+                    }
+                }
         }
     }
 }
