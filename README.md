@@ -32,13 +32,11 @@ The screens you have already opened still work offline.
 
 ## Architecture
 
-The app follows MVVM.
-
 <p align="center">
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: when the app starts, the App starts the Views, creates the Local store and sets up the Session's cache. Views reuse the Design system, read and save in the Local store, and send actions to their ViewModel. The ViewModel maps data with the Transformer, updates the Local store and asks the Service for data. The Service sends requests through the Session, which reaches the Web API over HTTPS. The Design system loads pictures through the Session.">
+      <img src="docs/architecture-light.png" width="100%" alt="MVVM architecture diagram: when the app starts, the App starts the Views, creates the Local store and sets up the Session's cache. Views reuse the Design system, read and save in the Local store, and send actions to their ViewModel. The ViewModel maps data with the Transformer, updates the Local store and asks the Service for data. The Service sends requests through the Session, which reaches the Web API over HTTPS. The Design system loads pictures through the Session.">
     </picture>
   </a>
   <br>
@@ -102,12 +100,6 @@ The app keeps the answers it receives, e.g. the page of a show.
 
 - **How:** Apple's `URLCache` saves them on the iPhone. The app reads them when the network or the server fails.
 - **Why:** the user can reopen a screen without a connection.
-
-### Screens
-
-- **Observation (iOS 17):** Apple's latest way to update SwiftUI screens. A screen redraws when the data in its `@Observable` ViewModel changes.
-- **SwiftData (iOS 17):** Apple's latest way to save data on the iPhone. The screens stay up to date with it, e.g. the favorites.
-- **Liquid Glass (iOS 26):** Apple's see-through material, for what floats over the content, e.g. the Settings button.
 
 ### Concurrency
 
