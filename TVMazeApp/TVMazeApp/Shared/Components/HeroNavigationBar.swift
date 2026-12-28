@@ -17,6 +17,7 @@ struct HeroNavigationBar: ViewModifier {
     let title: String
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.isPresented) private var isPresented
     @State private var isPastHeader = false
 
     func body(content: Content) -> some View {
@@ -34,6 +35,18 @@ struct HeroNavigationBar: ViewModifier {
             .toolbarBackground(Color.surface, for: .navigationBar)
             .toolbarBackgroundVisibility(isPastHeader ? .visible : .hidden, for: .navigationBar)
             .toolbarColorScheme(isPastHeader ? colorScheme : .dark, for: .navigationBar)
+            .navigationBarBackButtonHidden()
+            .background {
+                if isPresented { SwipeBack() }
+            }
+            .toolbar {
+                if isPresented {
+                    ToolbarItem(placement: .topBarLeading) {
+                        HeroBackButton(color: isPastHeader ? .primary : .white)
+                    }
+                    .sharedBackgroundVisibility(.hidden)
+                }
+            }
             .scrollEdgeEffectHidden(!isPastHeader, for: .top)
     }
 

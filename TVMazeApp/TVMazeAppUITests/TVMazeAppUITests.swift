@@ -40,9 +40,11 @@ final class TVMazeAppUITests: XCTestCase {
         static let timeout: TimeInterval = 15
         static let scrollTimeout: TimeInterval = 2
         static let maxScrolls = 3
+        static let maxLandscapeScrolls = 8
         static let longPressDuration: TimeInterval = 1.2
         static let appLocale = Locale(identifier: "en_US")
         static let streamingShow = "Murdoch Mysteries"
+        static let episodeName = "A Date with Fate"
         static let guestCastTitle = "Guest cast"
         static let guestName = "Karen Aldridge"
         static let knownForTitle = "Known for"
@@ -55,6 +57,7 @@ final class TVMazeAppUITests: XCTestCase {
         static let settingsTitle = "Settings"
         static let regionTitle = "Region"
         static let backButton = "BackButton"
+        static let heroBackButton = "Back"
         static let doneTitle = "Done"
         static let otherRegion = "Australia"
         static let frenchTonightTitle = "À la télé ce soir"
@@ -329,6 +332,19 @@ final class TVMazeAppUITests: XCTestCase {
         try auditAboveTabBar(app)
     }
 
+    @MainActor
+    func testEpisodeClosesWithTheBackButtonAndWithASwipe() {
+        let app = launchedApp()
+        openEpisode(in: app)
+        app.buttons[Constants.heroBackButton].tap()
+        XCTAssertTrue(app.buttons[Constants.heroBackButton].waitForNonExistence(timeout: Constants.timeout))
+
+        openEpisode(in: app)
+        let leftEdge = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5))
+        leftEdge.press(forDuration: 0, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)))
+        XCTAssertTrue(app.buttons[Constants.heroBackButton].waitForNonExistence(timeout: Constants.timeout))
+    }
+
     /// The favorite is read with its status after its name.
     /// At the largest text sizes the saved shows sit below Up next, off screen, where the grid hasn't loaded them yet.
     @MainActor
@@ -347,6 +363,18 @@ final class TVMazeAppUITests: XCTestCase {
     }
 
     /// At the largest text sizes the element may sit below the screen, so it scrolls to it first.
+    @MainActor
+    private func openEpisode(in app: XCUIApplication) {
+        let card = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", Constants.streamingShow)).firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: Constants.timeout))
+        for _ in 0..<Constants.maxLandscapeScrolls where !card.isHittable {
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+            start.press(forDuration: 0, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)))
+        }
+        card.tap()
+        XCTAssertTrue(app.buttons[Constants.heroBackButton].waitForExistence(timeout: Constants.timeout))
+    }
+
     @MainActor
     private func tapWhenHittable(_ element: XCUIElement, in app: XCUIApplication) {
         for _ in 0..<Constants.maxScrolls where element.exists && !element.isHittable {
@@ -379,12 +407,15 @@ final class TVMazeAppUITests: XCTestCase {
             // At the largest text sizes the audit flags the episode's show line, white on the picture's shade:
             // its own screenshot shows the lightest shade behind it at #57595B, a 7:1 contrast, above the 4.5:1 minimum.
             let isShadedShowLine = issue.auditType == .contrast && element.label.hasPrefix(Constants.streamingShow + " · ")
+            // The audit sometimes flags the episode's title above the picture, white on its shade:
+            // its own screenshot shows the shade behind it at #525457, a 7:1 contrast, above the 4.5:1 minimum.
+            let isShadedTitle = issue.auditType == .contrast && element.label == Constants.episodeName && navigationBar.contains(element.frame)
             // Episode codes are shown as "S9 E6" and spoken as "Season 9, episode 6":
             // the audit takes the longer spoken text for text cut off on screen.
             let isSpokenEpisodeCode = issue.auditType == .textClipped && element.label.contains(Constants.spokenSeason)
             // What scrolls under the floating tab bar is blurred on purpose.
             let isUnderTabBar = element.frame.maxY > floatingBarTop
-            return isBarButtonText || isDayTileContrast || isShadedShowLine || isUpNextCardText || isSpokenEpisodeCode || isUnderTabBar
+            return isBarButtonText || isDayTileContrast || isShadedShowLine || isShadedTitle || isUpNextCardText || isSpokenEpisodeCode || isUnderTabBar
         }
     }
 
