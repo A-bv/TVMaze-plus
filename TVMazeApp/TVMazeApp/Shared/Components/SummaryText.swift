@@ -17,18 +17,28 @@ struct SummaryText: View {
         static let translateTitle = String(localized: "Translate")
         static let originalTitle = String(localized: "Show original")
         static let translateIcon = "translate"
+        static let failureMessage = String(localized: "This summary couldn't be translated.")
     }
 
     let summary: String
 
     @State private var translation: String?
     @State private var isShowingTranslation = false
+    @State private var hasFailed = false
     @State private var configuration: TranslationSession.Configuration?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
             Text(shownText)
                 .spokenLanguage(of: shownText)
+            if hasFailed {
+                Text(Constants.failureMessage)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondaryText)
+                    .onAppear {
+                        AccessibilityNotification.Announcement(Constants.failureMessage).post()
+                    }
+            }
             if let language = translatableLanguage {
                 Button(
                     isShowingTranslation ? Constants.originalTitle : Constants.translateTitle,
@@ -42,8 +52,11 @@ struct SummaryText: View {
         }
         .translationTask(configuration) { @Sendable [summary] session in
             // Off the main actor, where the session lives.
-            guard let response = try? await session.translate(summary) else { return }
-            await show(response.targetText)
+            do {
+                await show(try await session.translate(summary).targetText)
+            } catch {
+                await fail(with: error)
+            }
         }
     }
 
@@ -61,7 +74,14 @@ struct SummaryText: View {
         isShowingTranslation = true
     }
 
+    /// Says nothing when the user closed the screen or declined the language download.
+    private func fail(with error: Error) {
+        guard !Task.isCancelled, (error as? CocoaError)?.code != .userCancelled else { return }
+        hasFailed = true
+    }
+
     private func translate(from language: String) {
+        hasFailed = false
         if translation != nil {
             isShowingTranslation.toggle()
         } else if configuration == nil {

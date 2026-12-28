@@ -30,6 +30,9 @@ final class TVMazeAppUITests: XCTestCase {
         static let favoritesTab = "Favorites"
         static let searchTab = "Search"
         static let showName = "Girls"
+        static let frenchSearchTab = "Rechercher"
+        static let frenchTranslateTitle = "Traduire"
+        static let frenchTranslationError = "Ce résumé n'a pas pu être traduit."
         static let showRowLabel = "Girls"
         static let tonightTitle = "On TV tonight"
         static let tomorrowTitlePrefix = "On TV "
@@ -183,6 +186,21 @@ final class TVMazeAppUITests: XCTestCase {
         openTab(Constants.frenchFavoritesTab, in: app)
 
         XCTAssertTrue(app.staticTexts[Constants.frenchEmptyFavoritesTitle].waitForExistence(timeout: Constants.timeout))
+    }
+
+    /// The Simulator can't translate, so every translation fails there.
+    @MainActor
+    func testFailedTranslationShowsAMessage() {
+        let app = launchedApp(language: "fr", locale: "fr_FR")
+        openTab(Constants.frenchSearchTab, in: app)
+        search(in: app)
+        let show = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", Constants.showName)).firstMatch
+        XCTAssertTrue(show.waitForExistence(timeout: Constants.timeout))
+        show.tap()
+        let translateButton = app.buttons[Constants.frenchTranslateTitle]
+        XCTAssertTrue(translateButton.waitForExistence(timeout: Constants.timeout))
+        tapWhenHittable(translateButton, in: app)
+        XCTAssertTrue(app.staticTexts[Constants.frenchTranslationError].waitForExistence(timeout: Constants.timeout))
     }
 
     @MainActor

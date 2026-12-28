@@ -1341,6 +1341,16 @@
         }
       }
     },
+    "This summary couldn't be translated." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce résumé n'a pas pu être traduit."
+          }
+        }
+      }
+    },
     "Thriller" : {
       "localizations" : {
         "fr" : {
