@@ -35,5 +35,7 @@ struct MainTabView: View {
                 SearchView(service: service)
             }
         }
+        // Keeps the tab names readable over any picture.
+        .scrollEdgeEffectStyle(.hard, for: .bottom)
     }
 }
