@@ -20,6 +20,7 @@ extension UINavigationBar {
         let bar = appearance()
         bar.largeTitleTextAttributes = [.font: UIFont.rounded(.largeTitle, traits: .traitBold)]
         bar.titleTextAttributes = [.font: UIFont.rounded(.headline)]
+        UILabel.appearance(whenContainedInInstancesOf: [UISearchTextField.self]).textColor = UIColor(resource: .secondaryText)
     }
 }
 
