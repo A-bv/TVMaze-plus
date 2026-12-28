@@ -21,27 +21,39 @@ struct HeroScrollView<Overlay: View, Content: View>: View {
     @ViewBuilder let overlay: (_ scrollOffset: CGFloat) -> Overlay
     @ViewBuilder let content: () -> Content
 
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var overlayHeight: CGFloat = 0
 
     var body: some View {
-        StretchyHeaderScrollView(
-            headerHeight: max(HeroImage.height, overlayHeight + Constants.navigationBarClearance),
-            cardColor: .surface,
-            contentTopPadding: contentTopPadding
-        ) {
-            if let placeholderIcon {
-                HeroImage(url: imageURL, placeholderIcon: placeholderIcon)
-            } else {
-                HeroImage(url: imageURL)
-            }
-        } headerOverlay: { scrollOffset in
-            overlay(scrollOffset)
-                .fixedSize(horizontal: false, vertical: true)
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
-                    overlayHeight = height
+        GeometryReader { geometry in
+            let sideInset = max(geometry.safeAreaInsets.leading, geometry.safeAreaInsets.trailing)
+
+            StretchyHeaderScrollView(
+                headerHeight: max(HeroImage.height(in: verticalSizeClass), overlayHeight + Constants.navigationBarClearance),
+                cardColor: .surface,
+                contentTopPadding: contentTopPadding
+            ) {
+                Group {
+                    if let placeholderIcon {
+                        HeroImage(url: imageURL, placeholderIcon: placeholderIcon)
+                    } else {
+                        HeroImage(url: imageURL)
+                    }
                 }
-        } content: {
-            content()
+                .environment(\.heroSideInset, sideInset)
+            } headerOverlay: { scrollOffset in
+                overlay(scrollOffset)
+                    .environment(\.heroSideInset, sideInset)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
+                        overlayHeight = height
+                    }
+            } content: {
+                content()
+                    .padding(.horizontal, sideInset)
+            }
+            // The picture reaches both edges in landscape, but what is read stays clear of the camera.
+            .ignoresSafeArea(edges: .horizontal)
         }
     }
 }

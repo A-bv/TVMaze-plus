@@ -15,10 +15,11 @@ struct AdaptiveRow<Content: View>: View {
 
     @ViewBuilder let content: () -> Content
 
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
+        let layout = dynamicTypeSize.isAccessibilitySize && verticalSizeClass != .compact
             ? AnyLayout(VStackLayout(spacing: Constants.spacing))
             : AnyLayout(HStackLayout(spacing: Constants.spacing))
         layout {

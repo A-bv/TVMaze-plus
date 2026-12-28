@@ -18,15 +18,16 @@ struct HeroNavigationBar: ViewModifier {
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.isPresented) private var isPresented
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var isPastHeader = false
 
     func body(content: Content) -> some View {
         content
             .overlay(alignment: .top) {
-                if !isPastHeader { shade }
+                if !isPastHeader && verticalSizeClass != .compact { shade }
             }
-            .onScrollGeometryChange(for: Bool.self) { geometry in
-                geometry.contentOffset.y > HeroImage.height - Constants.barHeight
+            .onScrollGeometryChange(for: Bool.self) { [heroHeight = HeroImage.height(in: verticalSizeClass)] geometry in
+                geometry.contentOffset.y > heroHeight - Constants.barHeight
             } action: { _, isPast in
                 isPastHeader = isPast
             }
@@ -45,6 +46,12 @@ struct HeroNavigationBar: ViewModifier {
                         HeroBackButton(color: isPastHeader ? .primary : .white)
                     }
                     .sharedBackgroundVisibility(.hidden)
+                    if !isPastHeader && verticalSizeClass == .compact {
+                        // The header already shows the title, and the bar's one would cover its picture.
+                        ToolbarItem(placement: .principal) {
+                            Color.clear.accessibilityHidden(true)
+                        }
+                    }
                 }
             }
             .scrollEdgeEffectHidden(!isPastHeader, for: .top)

@@ -20,6 +20,7 @@ struct UpNextSection: View {
     let upNext: [UpNextItemModel]
 
     @Environment(\.tvMazeService) private var service
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @ScaledMetric(relativeTo: .title3) private var height = Constants.height
 
     var body: some View {
@@ -29,7 +30,7 @@ struct UpNextSection: View {
     }
 
     private var carousel: some View {
-        ParallaxCarousel(upNext, style: .card) { item in
+        ParallaxCarousel(upNext, style: .card(in: verticalSizeClass)) { item in
             PosterView(url: item.backgroundURL)
         } overlay: { item in
             NavigationLink {
@@ -41,6 +42,7 @@ struct UpNextSection: View {
             .buttonStyle(.plain)
             .accessibilityInputLabels([item.show.name])
         }
+        .scrollClipDisabled()
         .frame(height: height)
         .padding(.horizontal, Constants.horizontalBleed)
     }

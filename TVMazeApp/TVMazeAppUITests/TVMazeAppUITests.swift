@@ -70,6 +70,11 @@ final class TVMazeAppUITests: XCTestCase {
     }
 
     @MainActor
+    override func tearDown() async throws {
+        XCUIDevice.shared.orientation = .portrait
+    }
+
+    @MainActor
     func testTonightShowsTheEveningListingsOfTheChosenDay() {
         let app = launchedApp()
         XCTAssertTrue(listingsTitle(Constants.tonightTitle, in: app).waitForExistence(timeout: Constants.timeout))
@@ -330,6 +335,17 @@ final class TVMazeAppUITests: XCTestCase {
         openTab(Constants.favoritesTab, in: app)
         XCTAssertTrue(app.staticTexts[Constants.upNextTitle].waitForExistence(timeout: Constants.timeout))
         try auditAboveTabBar(app)
+    }
+
+    @MainActor
+    func testEpisodeOpensInLandscapeAtTheLargestTextSize() {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        let app = launchedApp(textSize: Constants.largestTextSize)
+
+        openEpisode(in: app)
+
+        XCTAssertGreaterThan(app.frame.width, app.frame.height)
+        XCTAssertTrue(app.buttons[Constants.heroBackButton].isHittable)
     }
 
     @MainActor

@@ -18,14 +18,19 @@ struct GallerySection: View {
 
     let gallery: [GalleryItemModel]
 
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
     var body: some View {
         DetailSection(title: Constants.title) {
             ParallaxCarousel(
                 gallery,
-                style: ParallaxCarouselStyle(parallaxDistance: Constants.parallaxDistance)
+                style: ParallaxCarouselStyle(
+                    cardWidthInset: ParallaxCarouselStyle.cardWidthInset(in: verticalSizeClass),
+                    parallaxDistance: Constants.parallaxDistance)
             ) { item in
                 PosterView(url: item.url)
             }
+            .scrollClipDisabled()
             .frame(height: Constants.height)
             .padding(.horizontal, Constants.horizontalBleed)
             .accessibilityElement(children: .ignore)

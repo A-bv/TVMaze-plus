@@ -97,6 +97,7 @@ struct FavoritesView: View {
                 Constants.emptyTitle,
                 systemImage: Constants.emptyIcon,
                 description: Text(Constants.emptyMessage).foregroundStyle(.secondaryText))
+                .scrollingMessage()
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: Constants.sectionSpacing) {

@@ -10,10 +10,13 @@ import SwiftUI
 struct PosterView: View {
     private enum Constants {
         static let placeholderIcon = "tv"
+        static let wholePictureCornerRadius: CGFloat = 12
     }
 
     let url: URL?
     var placeholderIcon = Constants.placeholderIcon
+    /// Shows the whole picture on the right, and nothing until it has loaded.
+    var showsWholePicture = false
 
     @Environment(\.dataSession) private var session
     @Environment(\.displayScale) private var displayScale
@@ -25,7 +28,15 @@ struct PosterView: View {
     var body: some View {
         Color.clear
             .overlay {
-                if let image, loadedURL == url {
+                if showsWholePicture {
+                    if let image, loadedURL == url {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFit()
+                            .clipShape(.rect(cornerRadius: Constants.wholePictureCornerRadius))
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+                } else if let image, loadedURL == url {
                     Image(uiImage: image).resizable().scaledToFill()
                 } else if hasFailed || url == nil {
                     Image(systemName: placeholderIcon)

@@ -11,7 +11,7 @@ import SwiftUI
 struct FavoritesGrid: View {
     private enum Constants {
         static let spacing: CGFloat = 14
-        static let columnCount = 3
+        static let minimumPosterWidth: CGFloat = 100
         static let posterAspectRatio: CGFloat = 2 / 3
         static let posterCornerRadius: CGFloat = 14
         static let badgeOffset: CGFloat = -8
@@ -25,7 +25,7 @@ struct FavoritesGrid: View {
 
     var body: some View {
         LazyVGrid(
-            columns: Array(repeating: GridItem(spacing: Constants.spacing), count: Constants.columnCount),
+            columns: [GridItem(.adaptive(minimum: Constants.minimumPosterWidth), spacing: Constants.spacing)],
             spacing: Constants.spacing
         ) {
             ForEach(favorites) { favorite in

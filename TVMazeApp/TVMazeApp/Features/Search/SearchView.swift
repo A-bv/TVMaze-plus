@@ -120,20 +120,24 @@ struct SearchView: View {
                 Constants.emptyPeopleTitle,
                 systemImage: Constants.emptyPeopleIcon,
                 description: Text(Constants.emptyPeopleMessage).foregroundStyle(.secondaryText))
+                .scrollingMessage()
         case .idle:
             ContentUnavailableView(
                 Constants.emptyTitle,
                 systemImage: Constants.emptyIcon,
                 description: Text(Constants.emptyMessage).foregroundStyle(.secondaryText))
+                .scrollingMessage()
         case .failed(let failure):
             LoadingErrorView(failure: failure) {
                 submitCount += 1
             }
+            .scrollingMessage()
         case .loading:
             ProgressView()
         case .loaded(let shows, let entry) where shows.isEmpty:
             ContentUnavailableView.search(text: entry)
                 .foregroundStyle(.primary, .secondaryText)
+                .scrollingMessage()
         case .loaded(let shows, _):
             ScrollView {
                 LazyVStack(spacing: Constants.rowSpacing) {
@@ -156,6 +160,7 @@ struct SearchView: View {
         case .loadedPeople(let people, let entry) where people.isEmpty:
             ContentUnavailableView.search(text: entry)
                 .foregroundStyle(.primary, .secondaryText)
+                .scrollingMessage()
         case .loadedPeople(let people, _):
             ScrollView {
                 LazyVStack(spacing: Constants.rowSpacing) {
