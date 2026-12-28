@@ -11,6 +11,8 @@ struct PosterView: View {
     private enum Constants {
         static let placeholderIcon = "tv"
         static let wholePictureCornerRadius: CGFloat = 12
+        static let placeholderIconOpacity = 0.3
+        static let fadeDuration = 0.4
     }
 
     let url: URL?
@@ -23,31 +25,35 @@ struct PosterView: View {
     @State private var pixelSize = CGSize.zero
     @State private var image: UIImage?
     @State private var loadedURL: URL?
-    @State private var hasFailed = false
+
+    private var loadedImage: UIImage? { loadedURL == url ? image : nil }
 
     var body: some View {
         Color.clear
             .overlay {
                 if showsWholePicture {
-                    if let image, loadedURL == url {
-                        Image(uiImage: image)
+                    if let loadedImage {
+                        Image(uiImage: loadedImage)
                             .resizable()
                             .scaledToFit()
                             .clipShape(.rect(cornerRadius: Constants.wholePictureCornerRadius))
                             .frame(maxWidth: .infinity, alignment: .trailing)
                     }
-                } else if let image, loadedURL == url {
-                    Image(uiImage: image).resizable().scaledToFill()
-                } else if hasFailed || url == nil {
-                    Image(systemName: placeholderIcon)
-                        .font(.largeTitle)
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(.quaternary)
                 } else {
-                    ProgressView()
+                    ZStack {
+                        Rectangle()
+                            .fill(Color.pictureBackdrop.gradient)
+                        if let loadedImage {
+                            Image(uiImage: loadedImage).resizable().scaledToFill()
+                        } else {
+                            Image(systemName: placeholderIcon)
+                                .font(.largeTitle)
+                                .foregroundStyle(.white.opacity(Constants.placeholderIconOpacity))
+                        }
+                    }
                 }
             }
+            .animation(.easeOut(duration: Constants.fadeDuration), value: loadedURL)
             .clipped()
             .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
                 pixelSize = CGSize(width: size.width * displayScale, height: size.height * displayScale)
@@ -60,16 +66,9 @@ struct PosterView: View {
 
     private func loadImage() async {
         guard let url, url != loadedURL else { return }
-        hasFailed = false
-
-        do {
-            let (data, _) = try await session.data(for: URLRequest(url: url))
-            image = await decodedImage(from: data)
-            loadedURL = url
-            hasFailed = image == nil
-        } catch {
-            hasFailed = !Task.isCancelled
-        }
+        guard let (data, _) = try? await session.data(for: URLRequest(url: url)) else { return }
+        image = await decodedImage(from: data)
+        loadedURL = url
     }
 
     private func decodedImage(from data: Data) async -> UIImage? {
