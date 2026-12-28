@@ -25,7 +25,7 @@ struct DetailSection<Content: View>: View {
                 .accessibilityAddTraits(.isHeader)
             content
         }
-        .accessibilityElement(children: .contain)
+        .modifier(SpokenSection())
     }
 
     private var header: some View {
@@ -37,6 +37,19 @@ struct DetailSection<Content: View>: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondaryText)
             }
+        }
+    }
+}
+
+/// Only for VoiceOver: a container would hide what it holds from the arrow keys.
+private struct SpokenSection: ViewModifier {
+    @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
+
+    func body(content: Content) -> some View {
+        if isVoiceOverOn {
+            content.accessibilityElement(children: .contain)
+        } else {
+            content
         }
     }
 }
