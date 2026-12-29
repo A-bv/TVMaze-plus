@@ -55,7 +55,7 @@ MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewMo
 | Design system | [Translation](https://developer.apple.com/documentation/translation) | translating a summary | Apple |
 | Design system | [NaturalLanguage](https://developer.apple.com/documentation/naturallanguage) | finding the language of a text | Apple |
 | Design system | [ImageIO](https://developer.apple.com/documentation/imageio) | loading pictures at a smaller size | Apple |
-| Design system | [UIKit](https://developer.apple.com/documentation/uikit) | the title font and the date picker for VoiceOver | Apple |
+| Design system | [UIKit](https://developer.apple.com/documentation/uikit) | the title font, the swipe to go back and the date picker for VoiceOver | Apple |
 | Local store | [UserDefaults](https://developer.apple.com/documentation/foundation/userdefaults) | the settings | Apple |
 | Web API | [TVmaze API](https://www.tvmaze.com/api) | the shows, the people and the listings | TVmaze |
 
