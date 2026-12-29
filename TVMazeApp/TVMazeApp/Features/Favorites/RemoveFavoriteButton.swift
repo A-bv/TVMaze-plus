@@ -29,7 +29,7 @@ struct RemoveFavoriteButton: View {
     var body: some View {
         switch style {
         case .menu:
-            Button(String(localized: Constants.title), systemImage: Constants.icon, role: .destructive) {
+            Button(String(localized: Constants.title), systemImage: Constants.icon) {
                 context.delete(favorite)
             }
         case .badge:
