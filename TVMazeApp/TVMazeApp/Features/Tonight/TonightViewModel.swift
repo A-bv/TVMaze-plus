@@ -18,8 +18,23 @@ final class TonightViewModel {
         static let tonightPick = String(localized: "Tonight's pick")
         static let countryCodeKey = "countryCode"
         static let separator = " · "
-        static let countryCodes = [
-            "AU", "BE", "BR", "CA", "CN", "DE", "DK", "FR", "GB", "JP", "KR", "MX", "NL", "RU", "TR", "US"
+        static let timeZoneNames = [
+            "AU": "Australia/Sydney",
+            "BE": "Europe/Brussels",
+            "BR": "America/Sao_Paulo",
+            "CA": "America/Toronto",
+            "CN": "Asia/Shanghai",
+            "DE": "Europe/Berlin",
+            "DK": "Europe/Copenhagen",
+            "FR": "Europe/Paris",
+            "GB": "Europe/London",
+            "JP": "Asia/Tokyo",
+            "KR": "Asia/Seoul",
+            "MX": "America/Mexico_City",
+            "NL": "Europe/Amsterdam",
+            "RU": "Europe/Moscow",
+            "TR": "Europe/Istanbul",
+            "US": "America/New_York"
         ]
     }
 
@@ -67,13 +82,14 @@ final class TonightViewModel {
         let savedCountryCode = defaults.string(forKey: Constants.countryCodeKey)
         let coveredCountryCode = [savedCountryCode, deviceCountryCode]
             .compactMap { $0 }
-            .first { Constants.countryCodes.contains($0) }
-        countryCode = coveredCountryCode ?? Constants.fallbackCountryCode
-        regions = Constants.countryCodes
+            .first { Constants.timeZoneNames.keys.contains($0) } ?? Constants.fallbackCountryCode
+        countryCode = coveredCountryCode
+        regions = Constants.timeZoneNames.keys
             .map { RegionItemModel(code: $0) }
             .sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
-        days = Self.week(from: now)
-        selectedDay = Calendar.current.startOfDay(for: now)
+        let today = Self.today(in: coveredCountryCode, now: now)
+        days = Self.week(from: today)
+        selectedDay = today
     }
 
     var isTonight: Bool {
@@ -171,18 +187,26 @@ final class TonightViewModel {
     }
 
     private func updateDays(now: Date) {
-        let week = Self.week(from: now)
-        guard week != days, let today = week.first else { return }
+        let today = Self.today(in: countryCode, now: now)
+        let week = Self.week(from: today)
+        guard week != days else { return }
         if isTonight || !week.contains(selectedDay) {
             selectedDay = today
         }
         days = week
     }
 
-    private static func week(from now: Date) -> [Date] {
-        let today = Calendar.current.startOfDay(for: now)
-        return (0..<Constants.dayCount).compactMap {
+    private static func week(from today: Date) -> [Date] {
+        (0..<Constants.dayCount).compactMap {
             Calendar.current.date(byAdding: .day, value: $0, to: today)
         }
+    }
+
+    /// The region's current day, which can be the day before or after the iPhone's.
+    private static func today(in countryCode: String, now: Date) -> Date {
+        var calendar = Calendar.current
+        calendar.timeZone = Constants.timeZoneNames[countryCode].flatMap(TimeZone.init(identifier:)) ?? .current
+        let day = calendar.dateComponents([.era, .year, .month, .day], from: now)
+        return Calendar.current.date(from: day) ?? Calendar.current.startOfDay(for: now)
     }
 }

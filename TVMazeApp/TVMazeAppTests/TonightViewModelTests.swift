@@ -20,6 +20,23 @@ struct TonightViewModelTests {
         #expect(sut.isTonight)
     }
 
+    @Test(arguments: [("US", 9), ("JP", 10)]) func viewModel_startsOnTheRegionsDay(countryCode: String, day: Int) {
+        let sut = makeSut(deviceCountryCode: countryCode, now: eveningInNewYork)
+
+        #expect(sut.days.first == makeDay(day))
+        #expect(sut.isTonight)
+    }
+
+    @Test func viewModel_whenAnotherRegionIsPicked_movesTonightToItsDay() async {
+        let sut = makeSut(deviceCountryCode: "JP", now: eveningInNewYork)
+
+        sut.countryCode = "US"
+        await sut.loadSchedule(now: eveningInNewYork)
+
+        #expect(sut.selectedDay == makeDay(9))
+        #expect(sut.isTonight)
+    }
+
     @Test func viewModel_whenScheduleLoads_isLoaded() async throws {
         let service = try makeService(scheduleCountryCode: "US")
         let sut = makeSut(service: service)
@@ -264,6 +281,15 @@ struct TonightViewModelTests {
 extension TonightViewModelTests {
     private var now: Date {
         Date(timeIntervalSince1970: 1_794_300_000)
+    }
+
+    /// 9 November at 19:00 in New York, and 10 November at 9:00 in Tokyo.
+    private var eveningInNewYork: Date {
+        Date(timeIntervalSince1970: 1_794_268_800)
+    }
+
+    private func makeDay(_ day: Int) -> Date? {
+        Calendar(identifier: .gregorian).date(from: DateComponents(year: 2026, month: 11, day: day))
     }
 
     @discardableResult
