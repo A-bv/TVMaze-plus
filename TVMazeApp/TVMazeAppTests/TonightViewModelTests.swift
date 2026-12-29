@@ -265,6 +265,20 @@ struct TonightViewModelTests {
         #expect(service.requestedCountryCodes == ["US", "US"])
     }
 
+    @Test func viewModel_whenTheListingsWereCached_loadsThemAgainNextTime() async throws {
+        let service = try makeService(scheduleCountryCode: "US")
+        service.isOffline = true
+        let sut = makeSut(service: service, now: now)
+
+        await sut.loadSchedule(now: now)
+        #expect(sut.state == .loaded(try makeTonight()))
+        service.isOffline = false
+        await sut.loadSchedule(now: now)
+        await sut.loadSchedule(now: now)
+
+        #expect(service.requestedCountryCodes == ["US", "US"])
+    }
+
     @Test func viewModel_whenARefreshFails_keepsTheListings() async throws {
         let service = try makeService(scheduleCountryCode: "US")
         let sut = makeSut(service: service, now: now)

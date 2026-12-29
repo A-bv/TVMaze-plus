@@ -15,7 +15,7 @@ protocol TVMazeAPIService: Sendable {
     func fetchCastCredits(personID: Int) async throws -> [PersonCastCreditModel]
     func fetchCrewCredits(personID: Int) async throws -> [PersonCrewCreditModel]
     func fetchGuestCredits(personID: Int) async throws -> [PersonGuestCreditModel]
-    func fetchSchedule(date: Date, countryCode: String) async throws -> [ScheduleEpisodeModel]
-    func fetchWebSchedule(date: Date) async throws -> [ScheduleEpisodeModel]
-    func fetchUpNext(showID: Int) async throws -> ShowUpNextModel
+    func fetchSchedule(date: Date, countryCode: String) async throws -> Answer<[ScheduleEpisodeModel]>
+    func fetchWebSchedule(date: Date) async throws -> Answer<[ScheduleEpisodeModel]>
+    func fetchUpNext(showID: Int) async throws -> Answer<ShowUpNextModel>
 }

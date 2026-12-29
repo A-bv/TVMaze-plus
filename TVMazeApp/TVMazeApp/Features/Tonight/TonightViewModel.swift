@@ -141,7 +141,7 @@ final class TonightViewModel {
             .joined(separator: Constants.separator)
     }
 
-    /// Loads the listings. Old ones stay on screen while they are refreshed.
+    /// Loads the listings. Old ones stay on screen while they are refreshed, and cached ones are refreshed next time.
     func loadSchedule(now: Date = .now) async {
         updateDays(now: now)
         let request = request
@@ -167,18 +167,23 @@ final class TonightViewModel {
             state = .failed(failure)
             return
         }
+        let tv = try? schedule.get()
+        let streaming = try? webSchedule.get()
         self.failures = failures
         state = .loaded(transformer.transform(
-            schedule: (try? schedule.get()) ?? [],
-            webSchedule: (try? webSchedule.get()) ?? [],
+            schedule: tv?.model ?? [],
+            webSchedule: streaming?.model ?? [],
             countryCode: request.countryCode))
         if failures.isEmpty {
             loadedRequest = request
-            loadedAt = now
+            let isCached = [tv, streaming].contains { $0?.isCached == true }
+            loadedAt = isCached ? .distantPast : now
         }
     }
 
-    private func result(of load: () async throws -> [ScheduleEpisodeModel]) async -> Result<[ScheduleEpisodeModel], Error> {
+    private func result(
+        of load: () async throws -> Answer<[ScheduleEpisodeModel]>
+    ) async -> Result<Answer<[ScheduleEpisodeModel]>, Error> {
         do {
             return .success(try await load())
         } catch {

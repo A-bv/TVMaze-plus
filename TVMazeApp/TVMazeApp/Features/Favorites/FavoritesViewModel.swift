@@ -38,6 +38,7 @@ final class FavoritesViewModel {
     private let transformer = UpNextTransformer()
     private let showTransformer = ShowTransformer()
     private var loadDates: [Int: Date] = [:]
+    private var cachedShowIDs: Set<Int> = []
     private var upNextByShow: [Int: UpNextItemModel] = [:]
 
     private(set) var upNext: [UpNextItemModel] = []
@@ -48,37 +49,42 @@ final class FavoritesViewModel {
         self.service = service
     }
 
-    /// Loads the shows never loaded, and those loaded too long ago.
+    /// Loads the shows never loaded, those loaded too long ago, and those read from the cache.
     func loadUpNext(showIDs: [Int], now: Date = .now) async {
         updateUpNext(showIDs: showIDs)
         hasRefreshFailed = false
         let outdatedShowIDs = showIDs.filter {
-            now.timeIntervalSince(loadDates[$0] ?? .distantPast) >= Constants.refreshInterval
+            cachedShowIDs.contains($0) || now.timeIntervalSince(loadDates[$0] ?? .distantPast) >= Constants.refreshInterval
         }
-        await withTaskGroup(of: (Int, ShowUpNextModel?).self) { group in
+        await withTaskGroup(of: (Int, Answer<ShowUpNextModel>?).self) { group in
             for (index, showID) in outdatedShowIDs.enumerated() {
-                if index >= Constants.simultaneousRequests, let (loadedID, model) = await group.next() {
-                    save(model, showID: loadedID, showIDs: showIDs, now: now)
+                if index >= Constants.simultaneousRequests, let (loadedID, answer) = await group.next() {
+                    save(answer, showID: loadedID, showIDs: showIDs, now: now)
                 }
                 group.addTask { (showID, await self.fetchUpNext(showID: showID)) }
             }
-            for await (showID, model) in group {
-                save(model, showID: showID, showIDs: showIDs, now: now)
+            for await (showID, answer) in group {
+                save(answer, showID: showID, showIDs: showIDs, now: now)
             }
         }
         if Task.isCancelled { return }
         hasRefreshFailed = outdatedShowIDs.contains { loadDates[$0] != now }
     }
 
-    private func fetchUpNext(showID: Int) async -> ShowUpNextModel? {
+    private func fetchUpNext(showID: Int) async -> Answer<ShowUpNextModel>? {
         try? await service.fetchUpNext(showID: showID)
     }
 
-    private func save(_ model: ShowUpNextModel?, showID: Int, showIDs: [Int], now: Date) {
-        guard let model, !Task.isCancelled else { return }
-        let show = showTransformer.transform(model.show)
+    private func save(_ answer: Answer<ShowUpNextModel>?, showID: Int, showIDs: [Int], now: Date) {
+        guard let answer, !Task.isCancelled else { return }
+        let show = showTransformer.transform(answer.model.show)
         loadDates[showID] = now
-        upNextByShow[showID] = transformer.transform(model)
+        if answer.isCached {
+            cachedShowIDs.insert(showID)
+        } else {
+            cachedShowIDs.remove(showID)
+        }
+        upNextByShow[showID] = transformer.transform(answer.model)
         refreshedShows.removeAll { $0.id == show.id }
         refreshedShows.append(show)
         updateUpNext(showIDs: showIDs)

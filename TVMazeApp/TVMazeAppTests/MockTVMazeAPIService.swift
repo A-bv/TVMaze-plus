@@ -23,6 +23,7 @@ final class MockTVMazeAPIService: TVMazeAPIService {
     var webScheduleError: Error?
     var webSchedule: [ScheduleEpisodeModel] = []
     var upNext: [Int: ShowUpNextModel] = [:]
+    var isOffline = false
     var pausedShowID: Int?
     var pausedEpisodeID: Int?
     var pausedDay: Date?
@@ -72,21 +73,21 @@ final class MockTVMazeAPIService: TVMazeAPIService {
         try respond(with: guestCredits)
     }
 
-    func fetchSchedule(date: Date, countryCode: String) async throws -> [ScheduleEpisodeModel] {
+    func fetchSchedule(date: Date, countryCode: String) async throws -> Answer<[ScheduleEpisodeModel]> {
         requestedCountryCodes.append(countryCode)
         while date == pausedDay {
             await Task.yield()
         }
         if let scheduleError { throw scheduleError }
-        return try respond(with: schedules[countryCode, default: []])
+        return Answer(model: try respond(with: schedules[countryCode, default: []]), isCached: isOffline)
     }
 
-    func fetchWebSchedule(date: Date) async throws -> [ScheduleEpisodeModel] {
+    func fetchWebSchedule(date: Date) async throws -> Answer<[ScheduleEpisodeModel]> {
         if let webScheduleError { throw webScheduleError }
-        return try respond(with: webSchedule)
+        return Answer(model: try respond(with: webSchedule), isCached: isOffline)
     }
 
-    func fetchUpNext(showID: Int) async throws -> ShowUpNextModel {
+    func fetchUpNext(showID: Int) async throws -> Answer<ShowUpNextModel> {
         simultaneousUpNextCount += 1
         defer { simultaneousUpNextCount -= 1 }
         maxSimultaneousUpNextCount = max(maxSimultaneousUpNextCount, simultaneousUpNextCount)
@@ -94,7 +95,7 @@ final class MockTVMazeAPIService: TVMazeAPIService {
         while showID == pausedShowID, !Task.isCancelled {
             await Task.yield()
         }
-        return try respond(with: upNext[showID])
+        return Answer(model: try respond(with: upNext[showID]), isCached: isOffline)
     }
 
     private func respond<Model>(with model: Model?) throws -> Model {

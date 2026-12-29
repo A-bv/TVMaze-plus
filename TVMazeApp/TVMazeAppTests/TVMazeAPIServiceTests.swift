@@ -158,7 +158,7 @@ struct TVMazeAPIServiceTests {
         let mockedSession = MockedURLSession(fakeData: try Fixtures.data(named: "schedule_response"), statusCode: 200)
         let sut = makeSut(session: mockedSession)
 
-        let schedule = try await sut.fetchSchedule(date: try makeDay(), countryCode: "US")
+        let schedule = try await sut.fetchSchedule(date: try makeDay(), countryCode: "US").model
 
         #expect(mockedSession.requestedURL?.absoluteString == "https://api.tvmaze.com/schedule?date=2026-11-09&country=US")
         #expect(schedule.count == 4)
@@ -172,7 +172,7 @@ struct TVMazeAPIServiceTests {
         let mockedSession = MockedURLSession(fakeData: try Fixtures.data(named: "web_schedule_response"), statusCode: 200)
         let sut = makeSut(session: mockedSession)
 
-        let schedule = try await sut.fetchWebSchedule(date: try makeDay())
+        let schedule = try await sut.fetchWebSchedule(date: try makeDay()).model
 
         #expect(mockedSession.requestedURL?.absoluteString == "https://api.tvmaze.com/schedule/web?date=2026-11-09")
         #expect(schedule.count == 5)
@@ -185,7 +185,7 @@ struct TVMazeAPIServiceTests {
         let mockedSession = MockedURLSession(fakeData: try Fixtures.data(named: "show_up_next_response"), statusCode: 200)
         let sut = makeSut(session: mockedSession)
 
-        let upNext = try await sut.fetchUpNext(showID: 55350)
+        let upNext = try await sut.fetchUpNext(showID: 55350).model
 
         let expectedURL = "https://api.tvmaze.com/shows/55350?embed%5B%5D=nextepisode&embed%5B%5D=images"
         #expect(mockedSession.requestedURL?.absoluteString == expectedURL)
@@ -201,7 +201,7 @@ struct TVMazeAPIServiceTests {
         let mockedSession = MockedURLSession(fakeData: try JSONSerialization.data(withJSONObject: json), statusCode: 200)
         let sut = makeSut(session: mockedSession)
 
-        let upNext = try await sut.fetchUpNext(showID: 55350)
+        let upNext = try await sut.fetchUpNext(showID: 55350).model
 
         #expect(upNext.embedded.nextepisode == nil)
     }
@@ -212,6 +212,16 @@ struct TVMazeAPIServiceTests {
 
         #expect(try await sut.fetchShows(name: "girls") == [])
         #expect(mockedSession.cachePolicies == [.useProtocolCachePolicy, .returnCacheDataDontLoad])
+    }
+
+    @Test(arguments: [nil, URLError(.notConnectedToInternet)])
+    func service_saysWhetherItsAnswerWasCached(networkError: URLError?) async throws {
+        let mockedSession = MockedURLSession(fakeData: Data("[]".utf8), statusCode: 200, networkError: networkError)
+        let sut = makeSut(session: mockedSession)
+
+        let answer = try await sut.fetchWebSchedule(date: try makeDay())
+
+        #expect(answer.isCached == (networkError != nil))
     }
 
     @Test func service_whenTheRequestIsCancelled_doesNotReadTheCache() async {

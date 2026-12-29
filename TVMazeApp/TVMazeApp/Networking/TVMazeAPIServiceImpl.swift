@@ -76,8 +76,8 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
         try await fetchPersonCredits(personID: personID, path: Constants.guestCreditsPath, embed: Constants.episodeEmbed)
     }
 
-    func fetchSchedule(date: Date, countryCode: String) async throws -> [ScheduleEpisodeModel] {
-        try await fetch(
+    func fetchSchedule(date: Date, countryCode: String) async throws -> Answer<[ScheduleEpisodeModel]> {
+        try await fetchAnswer(
             path: Constants.schedulePath,
             queryItems: [
                 URLQueryItem(name: Constants.dateQueryName, value: formatDay(date)),
@@ -85,14 +85,14 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
             ])
     }
 
-    func fetchWebSchedule(date: Date) async throws -> [ScheduleEpisodeModel] {
-        try await fetch(
+    func fetchWebSchedule(date: Date) async throws -> Answer<[ScheduleEpisodeModel]> {
+        try await fetchAnswer(
             path: Constants.webSchedulePath,
             queryItems: [URLQueryItem(name: Constants.dateQueryName, value: formatDay(date))])
     }
 
-    func fetchUpNext(showID: Int) async throws -> ShowUpNextModel {
-        try await fetch(path: Constants.showPath + String(showID), queryItems: embedQueryItems(Constants.upNextEmbeds))
+    func fetchUpNext(showID: Int) async throws -> Answer<ShowUpNextModel> {
+        try await fetchAnswer(path: Constants.showPath + String(showID), queryItems: embedQueryItems(Constants.upNextEmbeds))
     }
 
     private func formatDay(_ date: Date) -> String {
@@ -110,13 +110,17 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
     }
 
     private func fetch<Model: Decodable & Sendable>(path: String, queryItems: [URLQueryItem]) async throws -> Model {
+        try await fetchAnswer(path: path, queryItems: queryItems).model
+    }
+
+    private func fetchAnswer<Model: Decodable & Sendable>(path: String, queryItems: [URLQueryItem]) async throws -> Answer<Model> {
         guard let endpoint = URL(string: Constants.baseURL + path) else {
             throw TVMazeAPIServiceError.invalidURL
         }
 
         let url = endpoint.appending(queryItems: queryItems)
-        let data = try await data(from: url)
-        return try await decode(data)
+        let answer = try await data(from: url)
+        return Answer(model: try await decode(answer.model), isCached: answer.isCached)
     }
 
     @concurrent
@@ -128,14 +132,14 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
         }
     }
 
-    private func data(from url: URL) async throws -> Data {
+    private func data(from url: URL) async throws -> Answer<Data> {
         do {
-            return try await load(URLRequest(url: url))
+            return Answer(model: try await load(URLRequest(url: url)), isCached: false)
         } catch where canUseCache(after: error) {
             guard let cachedData = try? await load(URLRequest(url: url, cachePolicy: .returnCacheDataDontLoad)) else {
                 throw error
             }
-            return cachedData
+            return Answer(model: cachedData, isCached: true)
         }
     }
 

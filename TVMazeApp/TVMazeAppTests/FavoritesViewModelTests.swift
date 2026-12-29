@@ -83,6 +83,22 @@ struct FavoritesViewModelTests {
         #expect(sut.refreshedShows.map(\.id) == [55350])
     }
 
+    @Test func viewModel_whenAShowWasCached_loadsItAgainNextTime() async throws {
+        let service = MockTVMazeAPIService()
+        service.upNext = [55350: try Fixtures.decode(ShowUpNextModel.self, named: "show_up_next_response")]
+        service.isOffline = true
+        let sut = FavoritesViewModel(service: service)
+
+        await sut.loadUpNext(showIDs: [55350])
+        #expect(sut.upNext.map(\.show.name) == ["Abbott Elementary"])
+        #expect(!sut.hasRefreshFailed)
+        service.isOffline = false
+        await sut.loadUpNext(showIDs: [55350])
+        await sut.loadUpNext(showIDs: [55350])
+
+        #expect(service.fetchCallCount == 2)
+    }
+
     @Test func viewModel_whenAShowIsRemoved_dropsItsNextEpisode() async throws {
         let service = MockTVMazeAPIService()
         service.upNext = [55350: try Fixtures.decode(ShowUpNextModel.self, named: "show_up_next_response")]
