@@ -135,7 +135,7 @@ struct TonightView: View {
     private var sections: some View {
         switch viewModel.state {
         case .loading:
-            ProgressView()
+            LoadingIndicator()
                 .frame(maxWidth: .infinity)
         case .failed(let failure):
             loadingError(failure)

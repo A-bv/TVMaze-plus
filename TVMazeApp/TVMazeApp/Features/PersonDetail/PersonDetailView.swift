@@ -65,7 +65,7 @@ struct PersonDetailView: View {
     private var sections: some View {
         switch viewModel.state {
         case .loading:
-            ProgressView()
+            LoadingIndicator()
                 .frame(maxWidth: .infinity)
         case .failed(let failure):
             LoadingErrorView(failure: failure) {

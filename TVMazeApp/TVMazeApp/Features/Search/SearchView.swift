@@ -133,7 +133,7 @@ struct SearchView: View {
             }
             .scrollingMessage()
         case .loading:
-            ProgressView()
+            LoadingIndicator()
         case .loaded(let shows, let entry) where shows.isEmpty:
             ContentUnavailableView.search(text: entry)
                 .foregroundStyle(.primary, .secondaryText)
