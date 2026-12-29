@@ -11,7 +11,7 @@ struct PosterView: View {
     private enum Constants {
         static let placeholderIcon = "tv"
         static let wholePictureCornerRadius: CGFloat = 12
-        static let placeholderIconOpacity = 0.3
+        static let placeholderIconOpacity = 0.15
     }
 
     let url: URL?

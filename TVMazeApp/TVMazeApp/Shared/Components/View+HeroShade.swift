@@ -35,8 +35,12 @@ struct HeroShade: ViewModifier {
             .background {
                 // In landscape, the blurred picture is already dark enough.
                 if !isLandscape {
-                    LinearGradient(colors: [.clear, shade, shade, shade], startPoint: .top, endPoint: .bottom)
-                        .pictureShade(isShown: isPictureShown)
+                    VStack(spacing: 0) {
+                        LinearGradient(colors: [.clear, shade], startPoint: .top, endPoint: .bottom)
+                            .frame(height: Constants.topPadding)
+                        shade
+                    }
+                    .pictureShade(isShown: isPictureShown)
                 }
             }
     }
