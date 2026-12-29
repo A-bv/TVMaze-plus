@@ -36,6 +36,13 @@ struct ShowTransformerTests {
         #expect(transformedShow.websiteURL == URL(string: "www.maze-url.com"))
     }
 
+    @Test func transformer_withEmptyOfficialSite_linksToTVmaze() {
+        let sut = makeSut()
+        let show = makeShow(status: "Running", premiered: "2025-01-10", ended: nil, officialSite: "")
+
+        #expect(sut.transform(show).websiteURL == URL(string: "www.maze-url.com"))
+    }
+
     @Test func transformer_withEmptySummary_saysThereIsNone() {
         let sut = makeSut()
         let show = makeShow(status: "Running", premiered: "2025-01-10", ended: nil, summary: "<p></p>")
@@ -98,7 +105,7 @@ extension ShowTransformerTests {
         try #require(FakeShowSearchData.makeShows(withNilValues: withNilValues, isUpcoming: isUpcoming).first).show
     }
 
-    private func makeShow(status: String, premiered: String, ended: String?, summary: String? = nil, network: Channel? = nil) -> Show {
+    private func makeShow(status: String, premiered: String, ended: String?, officialSite: String? = nil, summary: String? = nil, network: Channel? = nil) -> Show {
         Show(
             id: 0,
             url: "www.maze-url.com",
@@ -110,7 +117,7 @@ extension ShowTransformerTests {
             averageRuntime: nil,
             premiered: premiered,
             ended: ended,
-            officialSite: nil,
+            officialSite: officialSite,
             rating: Rating(average: nil),
             weight: 0,
             network: network,

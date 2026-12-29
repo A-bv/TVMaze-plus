@@ -65,7 +65,7 @@ struct ShowTransformer {
             summary: cleanSummary(htmlSummary: show.summary),
             type: show.type,
             language: show.language ?? "",
-            websiteURL: URL(string: show.officialSite ?? show.url),
+            websiteURL: makeURL(string: show.officialSite) ?? makeURL(string: show.url),
             lastUpdated: Date(timeIntervalSince1970: TimeInterval(show.updated)))
     }
 
