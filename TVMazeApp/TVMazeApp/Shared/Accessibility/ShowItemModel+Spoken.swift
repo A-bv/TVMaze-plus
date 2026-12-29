@@ -37,6 +37,6 @@ extension ShowItemModel {
     }
 
     private func spokenRating(in locale: Locale) -> AttributedString? {
-        rating.map { AttributedString(String(localized: "Rating: \($0)", in: locale)) }
+        rating.map { AttributedString(String(localized: "Rating: \($0.ratingText(in: locale))", in: locale)) }
     }
 }

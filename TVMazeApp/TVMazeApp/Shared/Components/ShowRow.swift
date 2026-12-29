@@ -40,7 +40,7 @@ struct ShowRow: View {
                     Text(channel)
                 }
                 if let rating = show.rating {
-                    Label(rating, systemImage: Constants.ratingIcon)
+                    Label(rating.ratingText(), systemImage: Constants.ratingIcon)
                         .labelStyle(.titleAndIcon)
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.tint)

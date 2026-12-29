@@ -36,7 +36,7 @@ struct EpisodeRow: View {
                         .foregroundStyle(.secondaryText)
                 }
                 if let rating = episode.rating {
-                    Label(rating, systemImage: Constants.ratingIcon)
+                    Label(rating.ratingText(), systemImage: Constants.ratingIcon)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.tint)
                 }

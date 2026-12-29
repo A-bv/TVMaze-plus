@@ -22,7 +22,7 @@ extension EpisodeItemModel {
         return .spoken([
             number.map { AttributedString(String(localized: "Episode \(String($0))", in: locale)) },
             details.isEmpty ? nil : AttributedString(details),
-            rating.map { AttributedString(String(localized: "Rating: \($0)", in: locale)) }
+            rating.map { AttributedString(String(localized: "Rating: \($0.ratingText(in: locale))", in: locale)) }
         ])
     }
 

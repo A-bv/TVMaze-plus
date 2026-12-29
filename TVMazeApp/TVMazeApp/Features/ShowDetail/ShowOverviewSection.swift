@@ -37,7 +37,7 @@ struct ShowOverviewSection: View {
             AdaptiveRow {
                 StatTile(
                     title: Constants.ratingTitle,
-                    value: show.rating,
+                    value: show.rating?.ratingText(),
                     icon: Constants.ratingIcon)
                 StatTile(
                     title: Constants.episodesTitle,

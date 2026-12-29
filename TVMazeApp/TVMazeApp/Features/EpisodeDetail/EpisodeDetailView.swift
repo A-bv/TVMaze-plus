@@ -89,7 +89,7 @@ struct EpisodeDetailView: View {
         return AdaptiveRow {
             StatTile(
                 title: Constants.ratingTitle,
-                value: episode.rating,
+                value: episode.rating?.ratingText(),
                 icon: Constants.ratingIcon)
             StatTile(
                 title: Constants.runtimeTitle,

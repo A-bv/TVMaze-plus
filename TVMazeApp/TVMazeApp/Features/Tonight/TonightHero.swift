@@ -65,7 +65,7 @@ struct TonightHero: View {
     @ViewBuilder
     private var chipList: some View {
         if let rating = pick.show.rating {
-            GlassChip(text: rating, icon: Constants.ratingIcon)
+            GlassChip(text: rating.ratingText(), icon: Constants.ratingIcon)
         }
         if let channel = pick.show.channel {
             GlassChip(text: channel)
