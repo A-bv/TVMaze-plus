@@ -120,7 +120,7 @@ An object receives what it needs, instead of creating it.
 
 - **Unit tests (Swift Testing):** the logic of the screens, the calls to the API and the saved favorites.
 - **UI tests (XCTest):** the main actions, empty results and errors.
-- **Accessibility tests (XCTest):** Apple's audit on every main screen, and on two of them at the largest text size.
+- **Accessibility tests (XCTest):** Apple's audit on every main screen, and on two of them at the largest text size, except for a few checks.
 - **CI:** GitHub Actions runs them all when the code changes.
 
 The tests use answers recorded from the real API, so they never need the internet.
