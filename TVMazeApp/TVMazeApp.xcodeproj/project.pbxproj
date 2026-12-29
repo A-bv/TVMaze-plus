@@ -71,6 +71,11 @@
 			path = TVMazeAppUITestHost;
 			sourceTree = "<group>";
 		};
+		02D7D8BA306D515000578383 /* RecordedAnswers */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RecordedAnswers;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -116,6 +121,7 @@
 				02D7D87F306D515000578383 /* TVMazeAppTests */,
 				02D7D89C306D515000578383 /* TVMazeAppUITests */,
 				02D7D8B2306D515000578383 /* TVMazeAppUITestHost */,
+				02D7D8BA306D515000578383 /* RecordedAnswers */,
 				02D7D85E3067AF4700578383 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -173,6 +179,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				02D7D87F306D515000578383 /* TVMazeAppTests */,
+				02D7D8BA306D515000578383 /* RecordedAnswers */,
 			);
 			name = TVMazeAppTests;
 			packageProductDependencies = (
@@ -219,6 +226,7 @@
 			fileSystemSynchronizedGroups = (
 				02D7D85F3067AF4700578383 /* TVMazeApp */,
 				02D7D8B2306D515000578383 /* TVMazeAppUITestHost */,
+				02D7D8BA306D515000578383 /* RecordedAnswers */,
 			);
 			name = TVMazeAppUITestHost;
 			packageProductDependencies = (
