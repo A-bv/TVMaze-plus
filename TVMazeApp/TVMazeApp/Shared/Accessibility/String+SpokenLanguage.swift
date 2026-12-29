@@ -9,8 +9,8 @@ import Foundation
 import NaturalLanguage
 
 extension String {
-    /// Short English titles can look French ("60 Minutes"), so another language has to be likely enough.
-    private static let minimumConfidence = 0.75
+    /// Short English titles can look French ("60 Minutes", "Alcatraz"), so another language has to be likely enough.
+    private static let minimumConfidence = 0.9
     private static let recognizer = NLLanguageRecognizer()
     private static var knownLanguages: [String: String?] = [:]
 
@@ -39,5 +39,12 @@ extension String {
         guard let language = recognizer.dominantLanguage else { return nil }
         let confidence = recognizer.languageHypotheses(withMaximum: 1)[language] ?? 0
         return confidence >= Self.minimumConfidence ? language.rawValue : NLLanguage.english.rawValue
+    }
+}
+
+extension String? {
+    /// A title that is only a date or a number has no language of its own.
+    static func firstWithLanguage(_ texts: String?...) -> String? {
+        texts.compactMap { $0 }.first { $0.spokenLanguage != nil }
     }
 }

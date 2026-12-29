@@ -15,6 +15,7 @@ struct HeroNavigationBar: ViewModifier {
     }
 
     let title: String
+    let showName: String?
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.isPresented) private var isPresented
@@ -40,7 +41,10 @@ struct HeroNavigationBar: ViewModifier {
             .toolbarColorScheme(isPastHeader ? colorScheme : .dark, for: .navigationBar)
             .navigationBarBackButtonHidden()
             .background {
-                if isPresented { SwipeBack() }
+                if isPresented {
+                    SwipeBack()
+                    SpokenBarTitle(locale: String?.firstWithLanguage(title, showName)?.spokenLocale ?? .current)
+                }
             }
             .toolbar {
                 if isPresented {
@@ -70,7 +74,7 @@ struct HeroNavigationBar: ViewModifier {
 }
 
 extension View {
-    func heroNavigationBar(title: String) -> some View {
-        modifier(HeroNavigationBar(title: title))
+    func heroNavigationBar(title: String, showName: String? = nil) -> some View {
+        modifier(HeroNavigationBar(title: title, showName: showName))
     }
 }

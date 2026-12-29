@@ -8,9 +8,10 @@
 import SwiftUI
 
 extension View {
-    /// Reads a title with its details in one go. Without a title, the show's name gives the language.
+    /// Reads a title with its details in one go. Without a title, or with one that has no words, such as a date,
+    /// the show's name gives the language.
     func spokenTitle(_ title: String?, showName: String? = nil, details: (Locale) -> AttributedString) -> some View {
-        spokenLabel(languageOf: title ?? showName) { locale in
+        spokenLabel(languageOf: .firstWithLanguage(title, showName)) { locale in
             .spoken([title.map { AttributedString($0) }, details(locale)])
         }
     }

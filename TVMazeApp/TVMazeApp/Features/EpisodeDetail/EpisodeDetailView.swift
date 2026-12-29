@@ -74,7 +74,7 @@ struct EpisodeDetailView: View {
         }
         .id(episode.id)
         .background(.surface)
-        .heroNavigationBar(title: episode.name)
+        .heroNavigationBar(title: episode.name, showName: showName)
         .onChange(of: episode.id) {
             AccessibilityNotification.ScreenChanged().post()
         }
