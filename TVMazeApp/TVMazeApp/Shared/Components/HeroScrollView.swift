@@ -16,6 +16,7 @@ struct HeroScrollView<Overlay: View, Content: View>: View {
     }
 
     let imageURL: URL?
+    let previewURL: URL?
     var placeholderIcon: String?
     var contentTopPadding = Constants.contentTopPadding
     @ViewBuilder let overlay: (_ scrollOffset: CGFloat) -> Overlay
@@ -23,6 +24,9 @@ struct HeroScrollView<Overlay: View, Content: View>: View {
 
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var overlayHeight: CGFloat = 0
+    @State private var shownURLs: Set<URL> = []
+
+    private var isPictureShown: Bool { imageURL.map(shownURLs.contains) ?? false }
 
     var body: some View {
         GeometryReader { geometry in
@@ -35,9 +39,9 @@ struct HeroScrollView<Overlay: View, Content: View>: View {
             ) {
                 Group {
                     if let placeholderIcon {
-                        HeroImage(url: imageURL, placeholderIcon: placeholderIcon)
+                        HeroImage(url: imageURL, previewURL: previewURL, shownURLs: $shownURLs, placeholderIcon: placeholderIcon)
                     } else {
-                        HeroImage(url: imageURL)
+                        HeroImage(url: imageURL, previewURL: previewURL, shownURLs: $shownURLs)
                     }
                 }
                 .environment(\.heroSideInset, sideInset)
@@ -54,6 +58,8 @@ struct HeroScrollView<Overlay: View, Content: View>: View {
             }
             // The picture reaches both edges in landscape, but what is read stays clear of the camera.
             .ignoresSafeArea(edges: .horizontal)
+            .environment(\.isHeroPictureShown, isPictureShown)
+            .preference(key: HeroPictureShownKey.self, value: isPictureShown)
         }
     }
 }

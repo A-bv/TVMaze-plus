@@ -12,28 +12,32 @@ struct PosterView: View {
         static let placeholderIcon = "tv"
         static let wholePictureCornerRadius: CGFloat = 12
         static let placeholderIconOpacity = 0.3
-        static let fadeDuration = 0.4
     }
 
     let url: URL?
+    /// A small version of the same picture, shown while the large one loads.
+    var previewURL: URL?
     var placeholderIcon = Constants.placeholderIcon
     /// Shows the whole picture on the right, and nothing until it has loaded.
     var showsWholePicture = false
+    /// Tells which pictures are on screen, so the shade behind a title only comes with its picture.
+    var shownURLs: Binding<Set<URL>>?
 
     @Environment(\.dataSession) private var session
     @Environment(\.displayScale) private var displayScale
     @State private var pixelSize = CGSize.zero
     @State private var image: UIImage?
+    @State private var shownURL: URL?
     @State private var loadedURL: URL?
 
-    private var loadedImage: UIImage? { loadedURL == url ? image : nil }
+    private var shownImage: UIImage? { shownURL == url ? image : nil }
 
     var body: some View {
         Color.clear
             .overlay {
                 if showsWholePicture {
-                    if let loadedImage {
-                        Image(uiImage: loadedImage)
+                    if let shownImage {
+                        Image(uiImage: shownImage)
                             .resizable()
                             .scaledToFit()
                             .clipShape(.rect(cornerRadius: Constants.wholePictureCornerRadius))
@@ -43,8 +47,8 @@ struct PosterView: View {
                     ZStack {
                         Rectangle()
                             .fill(Color.pictureBackdrop.gradient)
-                        if let loadedImage {
-                            Image(uiImage: loadedImage).resizable().scaledToFill()
+                        if let shownImage {
+                            Image(uiImage: shownImage).resizable().scaledToFill()
                         } else {
                             Image(systemName: placeholderIcon)
                                 .font(.largeTitle)
@@ -53,12 +57,16 @@ struct PosterView: View {
                     }
                 }
             }
-            .animation(.easeOut(duration: Constants.fadeDuration), value: loadedURL)
+            .animation(.pictureFade, value: shownURL)
             .clipped()
             .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
                 pixelSize = CGSize(width: size.width * displayScale, height: size.height * displayScale)
             }
             .accessibilityHidden(true)
+            .onChange(of: shownURL == url ? url : nil) { oldURL, newURL in
+                if let oldURL { shownURLs?.wrappedValue.remove(oldURL) }
+                if let newURL { shownURLs?.wrappedValue.insert(newURL) }
+            }
             .task(id: url) {
                 await loadImage()
             }
@@ -66,9 +74,20 @@ struct PosterView: View {
 
     private func loadImage() async {
         guard let url, url != loadedURL else { return }
-        guard let (data, _) = try? await session.data(for: URLRequest(url: url)) else { return }
-        image = await decodedImage(from: data)
+        async let largeImage = image(at: url)
+        if let previewURL, let preview = await image(at: previewURL) {
+            image = preview
+            shownURL = url
+        }
+        guard let largeImage = await largeImage else { return }
+        image = largeImage
+        shownURL = url
         loadedURL = url
+    }
+
+    private func image(at url: URL) async -> UIImage? {
+        guard let (data, _) = try? await session.data(for: URLRequest(url: url)) else { return nil }
+        return await decodedImage(from: data)
     }
 
     private func decodedImage(from data: Data) async -> UIImage? {

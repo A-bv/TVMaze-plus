@@ -36,6 +36,7 @@ struct TonightView: View {
             ZStack {
                 HeroScrollView(
                     imageURL: viewModel.pick?.show.largePosterURL,
+                    previewURL: viewModel.pick?.show.posterURL,
                     contentTopPadding: Constants.contentTopPadding
                 ) { scrollOffset in
                     header(scrollOffset: scrollOffset)

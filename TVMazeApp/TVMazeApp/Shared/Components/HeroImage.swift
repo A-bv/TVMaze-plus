@@ -25,9 +25,12 @@ struct HeroImage: View {
     }
 
     let url: URL?
+    var previewURL: URL?
+    @Binding var shownURLs: Set<URL>
     var placeholderIcon = Constants.placeholderIcon
 
     @Environment(\.heroSideInset) private var sideInset
+    @Environment(\.isHeroPictureShown) private var isPictureShown
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
@@ -35,25 +38,29 @@ struct HeroImage: View {
         if verticalSizeClass == .compact {
             landscapePicture
         } else {
-            PosterView(url: url, placeholderIcon: placeholderIcon)
+            PosterView(url: url, previewURL: previewURL, placeholderIcon: placeholderIcon, shownURLs: $shownURLs)
                 .overlay {
                     LinearGradient(
                         colors: [.clear, .black.opacity(Constants.shadeOpacity)],
                         startPoint: .center,
                         endPoint: .bottom)
+                        .pictureShade(isShown: isPictureShown)
                 }
         }
     }
 
     /// A tall poster would lose most of itself in a wide header: it is shown whole, over a blurred copy.
     private var landscapePicture: some View {
-        PosterView(url: url, placeholderIcon: placeholderIcon)
+        PosterView(url: url, previewURL: previewURL, placeholderIcon: placeholderIcon, shownURLs: $shownURLs)
             .blur(radius: url == nil ? 0 : Constants.landscapeBlurRadius, opaque: true)
             .clipped()
-            .overlay(.black.opacity(Constants.landscapeShadeOpacity))
+            .overlay {
+                Color.black.opacity(Constants.landscapeShadeOpacity)
+                    .pictureShade(isShown: isPictureShown)
+            }
             .overlay(alignment: .topTrailing) {
                 if !dynamicTypeSize.isAccessibilitySize {
-                    PosterView(url: url, showsWholePicture: true)
+                    PosterView(url: url, previewURL: previewURL, showsWholePicture: true)
                         .frame(width: HeroShade.landscapePictureWidth, height: Constants.landscapePictureHeight)
                         .padding(.top, Constants.landscapePictureTopPadding)
                         .padding(.trailing, sideInset + Constants.landscapePictureTrailingPadding)

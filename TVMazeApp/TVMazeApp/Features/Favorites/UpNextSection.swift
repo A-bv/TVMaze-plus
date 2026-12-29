@@ -22,6 +22,7 @@ struct UpNextSection: View {
     @Environment(\.tvMazeService) private var service
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @ScaledMetric(relativeTo: .title3) private var height = Constants.height
+    @State private var shownURLs: Set<URL> = []
 
     var body: some View {
         DetailSection(title: Constants.title) {
@@ -31,7 +32,7 @@ struct UpNextSection: View {
 
     private var carousel: some View {
         ParallaxCarousel(upNext, style: .card(in: verticalSizeClass)) { item in
-            PosterView(url: item.backgroundURL)
+            PosterView(url: item.backgroundURL, shownURLs: $shownURLs)
         } overlay: { item in
             NavigationLink {
                 EpisodeDetailView(episode: item.episode, show: item.show, service: service)
@@ -69,7 +70,7 @@ struct UpNextSection: View {
             }
             .foregroundStyle(.white)
             .padding([.horizontal, .bottom])
-            .cardShade()
+            .cardShade(isShown: item.backgroundURL.map(shownURLs.contains) ?? false)
         }
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)

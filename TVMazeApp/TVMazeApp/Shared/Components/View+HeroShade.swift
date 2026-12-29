@@ -19,6 +19,7 @@ struct HeroShade: ViewModifier {
     }
 
     @Environment(\.heroSideInset) private var sideInset
+    @Environment(\.isHeroPictureShown) private var isPictureShown
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
@@ -35,6 +36,7 @@ struct HeroShade: ViewModifier {
                 // In landscape, the blurred picture is already dark enough.
                 if !isLandscape {
                     LinearGradient(colors: [.clear, shade, shade, shade], startPoint: .top, endPoint: .bottom)
+                        .pictureShade(isShown: isPictureShown)
                 }
             }
     }
@@ -43,6 +45,16 @@ struct HeroShade: ViewModifier {
 extension EnvironmentValues {
     /// Keeps what the header shows clear of the camera in landscape.
     @Entry var heroSideInset: CGFloat = 0
+    @Entry var isHeroPictureShown = false
+}
+
+/// Tells the navigation bar, which is outside the header, that the header's picture is on screen.
+struct HeroPictureShownKey: PreferenceKey {
+    static let defaultValue = false
+
+    static func reduce(value: inout Bool, nextValue: () -> Bool) {
+        value = value || nextValue()
+    }
 }
 
 extension View {

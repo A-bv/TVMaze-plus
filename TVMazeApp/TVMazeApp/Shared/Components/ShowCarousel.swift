@@ -23,10 +23,11 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
 
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @ScaledMetric(relativeTo: .headline) private var height = Constants.height
+    @State private var shownURLs: Set<URL> = []
 
     var body: some View {
         ParallaxCarousel(items, style: .card(in: verticalSizeClass)) { item in
-            PosterView(url: show(item).largePosterURL)
+            PosterView(url: show(item).largePosterURL, previewURL: show(item).posterURL, shownURLs: $shownURLs)
         } overlay: { item in
             NavigationLink {
                 destination(item)
@@ -40,7 +41,7 @@ struct ShowCarousel<Item: Identifiable, Destination: View>: View {
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.leading)
                 .padding()
-                .cardShade()
+                .cardShade(isShown: show(item).largePosterURL.map(shownURLs.contains) ?? false)
                 .frame(maxHeight: .infinity, alignment: .bottom)
                 .contentShape(.rect)
                 .spokenTitle(show(item).name) { spokenDetails(item, $0) }

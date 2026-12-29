@@ -26,7 +26,7 @@ struct ShowDetailView: View {
     }
 
     var body: some View {
-        HeroScrollView(imageURL: show.largePosterURL) { scrollOffset in
+        HeroScrollView(imageURL: show.largePosterURL, previewURL: show.posterURL) { scrollOffset in
             StretchyHeaderTitle(title: show.name, subtitle: viewModel.subtitle(of: show), scrollOffset: scrollOffset)
                 .spokenTitle(show.name, details: show.spokenHeaderDetails(in:))
                 .heroShade()

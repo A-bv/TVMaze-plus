@@ -23,8 +23,10 @@ struct HeroNavigationBar: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .overlay(alignment: .top) {
-                if !isPastHeader && verticalSizeClass != .compact { shade }
+            .overlayPreferenceValue(HeroPictureShownKey.self, alignment: .top) { isPictureShown in
+                if !isPastHeader && verticalSizeClass != .compact {
+                    shade.pictureShade(isShown: isPictureShown)
+                }
             }
             .onScrollGeometryChange(for: Bool.self) { [heroHeight = HeroImage.height(in: verticalSizeClass)] geometry in
                 geometry.contentOffset.y > heroHeight - Constants.barHeight

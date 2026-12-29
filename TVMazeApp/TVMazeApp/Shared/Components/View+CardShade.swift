@@ -14,7 +14,7 @@ private enum CardShadeConstants {
 
 extension View {
     /// Darkens the picture behind a card's white text, so it stays readable over a light one.
-    func cardShade() -> some View {
+    func cardShade(isShown: Bool) -> some View {
         let shade = Color.black.opacity(CardShadeConstants.opacity)
         return frame(maxWidth: .infinity, alignment: .leading)
             .background {
@@ -24,6 +24,7 @@ extension View {
                     shade
                 }
                 .padding(.top, -CardShadeConstants.fadeHeight)
+                .pictureShade(isShown: isShown)
             }
     }
 }
