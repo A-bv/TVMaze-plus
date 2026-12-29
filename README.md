@@ -127,9 +127,7 @@ The tests use answers recorded from the real API, so they never need the interne
 
 ## Accessibility
 
-**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 28, 2026, with no known problem left.
-
-**To reach 3/3:** listen to the app with VoiceOver.
+**Grade: 3/3.** Every WCAG 2.1 AA criterion met, self-assessed on December 29, 2026.
 
 ## Privacy
 
