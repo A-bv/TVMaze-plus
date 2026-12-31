@@ -32,6 +32,8 @@ The screens you have already opened still work offline.
 
 ## Architecture
 
+MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewModel** (the logic behind a screen).
+
 <p align="center">
   <a href="docs/architecture-dark.png">
     <picture>
@@ -43,21 +45,58 @@ The screens you have already opened still work offline.
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
 
-MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewModel** (the logic behind a screen).
-
 <details>
 <summary><b>Built with</b></summary>
 
-| Part | Name | Used for | From |
-| --- | --- | --- | --- |
-| Design system | [NeumorphicSwiftUI](https://github.com/A-bv/NeumorphicSwiftUI) | raised and pressed shapes | Custom |
-| Design system | [ParallaxKit](https://github.com/A-bv/ParallaxKit) | pictures that move with the scroll | Custom |
-| Design system | [Translation](https://developer.apple.com/documentation/translation) | translating a summary | Apple |
-| Design system | [NaturalLanguage](https://developer.apple.com/documentation/naturallanguage) | finding the language of a text | Apple |
-| Design system | [ImageIO](https://developer.apple.com/documentation/imageio) | loading pictures at a smaller size | Apple |
-| Design system | [UIKit](https://developer.apple.com/documentation/uikit) | the title font, the swipe to go back and the date picker for VoiceOver | Apple |
-| Local store | [UserDefaults](https://developer.apple.com/documentation/foundation/userdefaults) | the settings | Apple |
-| Web API | [TVmaze API](https://www.tvmaze.com/api) | the shows, the people and the listings | TVmaze |
+**Library:** imported code the app calls. **Framework:** imported code that calls the app. **External:** a service outside the app.
+
+<table>
+  <tr><th>From</th><th>Kind</th><th>Part</th><th>Name</th><th>Used for</th></tr>
+  <tr>
+    <th rowspan="2"><a href="https://github.com/A-bv"><img src="https://github.com/A-bv.png?size=96" width="48" height="48" alt=""><br>A&#8209;bv</a></th>
+    <td rowspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/library-dark.svg"><img src="docs/tags/library-light.svg" alt="Library"></picture></td>
+    <td rowspan="2">Design system</td>
+    <td><a href="https://github.com/A-bv/NeumorphicSwiftUI">NeumorphicSwiftUI</a></td>
+    <td>Makes shapes look raised or pressed.</td>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/A-bv/ParallaxKit">ParallaxKit</a></td>
+    <td>Moves the pictures with the scroll.</td>
+  </tr>
+  <tr>
+    <th rowspan="5">Apple</th>
+    <td rowspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/library-dark.svg"><img src="docs/tags/library-light.svg" alt="Library"></picture></td>
+    <td rowspan="3">Design system</td>
+    <td><a href="https://developer.apple.com/documentation/translation">Translation</a></td>
+    <td>Translates a summary.</td>
+  </tr>
+  <tr>
+    <td><a href="https://developer.apple.com/documentation/naturallanguage">NaturalLanguage</a></td>
+    <td>Finds the language of a text.</td>
+  </tr>
+  <tr>
+    <td><a href="https://developer.apple.com/documentation/imageio">ImageIO</a></td>
+    <td>Loads pictures at a smaller size.</td>
+  </tr>
+  <tr>
+    <td>Local store</td>
+    <td><a href="https://developer.apple.com/documentation/foundation/userdefaults">UserDefaults</a></td>
+    <td>Saves the settings.</td>
+  </tr>
+  <tr>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/framework-dark.svg"><img src="docs/tags/framework-light.svg" alt="Framework"></picture></td>
+    <td>Design system</td>
+    <td><a href="https://developer.apple.com/documentation/uikit">UIKit</a></td>
+    <td>Sets the font of the titles, and adds the swipe to go back and a date picker for VoiceOver.</td>
+  </tr>
+  <tr>
+    <th>TVmaze</th>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/external-dark.svg"><img src="docs/tags/external-light.svg" alt="External"></picture></td>
+    <td>Web API</td>
+    <td><a href="https://www.tvmaze.com/api">TVmaze API</a></td>
+    <td>Provides the shows, the people and the listings.</td>
+  </tr>
+</table>
 
 </details>
 
