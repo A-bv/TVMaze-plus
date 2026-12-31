@@ -25,7 +25,7 @@ See also the [design prototype](docs/design-prototype.pdf).
 
 - **Guide:** see what's on tonight and in the next six days, in the region you choose.
 - **Search:** find a show or a person, then explore episodes, cast and pictures.
-- **Favorites:** save the shows you like and see when the next episode airs.
+- **Favorites:** save the shows you like and see when the next episode arrives.
 - **Translation:** read a summary in English or French, translated on the iPhone.
 
 The screens you have already opened still work offline.
